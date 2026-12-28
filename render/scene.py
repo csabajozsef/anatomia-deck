@@ -7,7 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 from bpy_extras.object_utils import world_to_camera_view
 
-D = '/home/claude/kevin-mattheus-moerman/bodyparts3d/assets/BodyParts3D_data/stl/'
+D = os.environ.get('BP3D_DIR', 'render/bodyparts3d/assets/BodyParts3D_data/stl').rstrip('/') + '/'  # a BodyParts3D STL-mappája
 STYLE = sys.argv[1] if len(sys.argv) > 1 else 'shaded'
 PAL = sys.argv[2] if len(sys.argv) > 2 else 'oi'
 OUT = sys.argv[3] if len(sys.argv) > 3 else '/home/claude/r3d/out'
