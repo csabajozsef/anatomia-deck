@@ -1,0 +1,11 @@
+# a letöltött doksi (személyes jegyzetek) nem kerül a tárolóba
+.cache/
+reports/
+_site/
+__pycache__/
+.pytest_cache/
+node_modules/
+# a 3D-s renderelés nyers kimenete
+render/out/
+render/bodyparts3d/
+site/status/

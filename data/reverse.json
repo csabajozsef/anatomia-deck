@@ -1,0 +1,12 @@
+[
+ {"id": "supraglenoidale", "q": "Melyik izom ered a vállízületi árok felett (tuberculum supraglenoidale)?", "a": ["a kétfejű karizom hosszú feje"], "tips": ["Párja: a vállízületi árok alatt a háromfejű karizom hosszú feje ered."], "source": "Összesítő, 6. tétel"},
+ {"id": "infraglenoidale", "q": "Melyik izom ered a vállízületi árok alatt (tuberculum infraglenoidale)?", "a": ["a háromfejű karizom hosszú feje"], "tips": ["Párja: a vállízületi árok felett a kétfejű karizom hosszú feje ered."], "source": "Összesítő, 5. tétel"},
+ {"id": "coracoideus", "q": "Mely izmok kapcsolódnak a lapocka hollócsőrnyúlványához (processus coracoideus)?", "a": ["ered: a kétfejű karizom rövid feje", "ered: a hollócsőr-karizom", "tapad: a kis mellizom"], "source": "Összesítő 6. tétel; A többi izom"},
+ {"id": "bicepsz-arok", "q": "Mi tapad a bicepszín-árok külső, és mi a belső szélén?", "a": ["külső szél (crista tuberculi majoris): a nagy mellizom", "belső szél (crista tuberculi minoris): a széles hátizom"], "source": "Összesítő, 1. és 3. tétel"},
+ {"id": "ulocsont", "q": "Mely izmok erednek az ülőcsontról?", "a": ["féligínas izom", "félighártyás izom", "a kétfejű combizom hosszú feje", "nagy combközelítő izom"], "tips": ["A kétfejű combizom rövid feje a combcsontról ered, ezért csak a térdet hidalja át."], "source": "Mindenképp tanuld meg; A többi izom"},
+ {"id": "szeremcsont", "q": "Mely izmok erednek a szeméremcsontról?", "a": ["a combközelítők: fésűizom, hosszú, rövid és nagy combközelítő izom, karcsú izom"], "source": "A többi izom – Combközelítők"},
+ {"id": "nagytompor", "q": "Mely izmok tapadnak a combcsont nagytomporán (trochanter major)?", "a": ["középső farizom", "kis farizom"], "source": "A többi izom – Farizmok"},
+ {"id": "kistompor", "q": "Melyik izom tapad a combcsont kistomporán (trochanter minor)?", "a": ["a csípő-horpaszizom"], "source": "Mindenképp tanuld meg"},
+ {"id": "sipcsont-erdesseg", "q": "Mely izmok tapadnak a sípcsont érdességén vagy mellette?", "a": ["a négyfejű combizom (a térdkalácson és a térdkalácsszalagon át)", "a háromosztatú ín (pes anserinus): szabóizom, karcsú izom, féligínas izom"], "source": "Összesítő 2. tétel; A többi izom"},
+ {"id": "sarokgumo", "q": "Melyik izom tapad az Achilles-ínnal a sarokcsont gumóján?", "a": ["a háromfejű lábikraizom (két lábikrafej + gázlóizom)"], "source": "Mindenképp tanuld meg"}
+]

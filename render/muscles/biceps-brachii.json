@@ -1,0 +1,20 @@
+{
+  "_megjegyzes": "Az első, kézzel beállított izom. A render/scene.py most még csak ezt tudja; az általánosítás (PLAN.md, 3. szakasz) ebből a mezőkészletből indul.",
+  "muscle": "m. biceps brachii",
+  "hu": "Kétfejű karizom",
+  "shape": "spindle",
+  "models": {
+    "muscle": ["FMA37686", "FMA37684"],
+    "fixed_bones": ["FMA13395", "FMA23130", "FMA13322", "BP28", "FMA7486", "FMA7487", "FMA7488"],
+    "context": ["FMA7857", "FMA7882", "FMA7909", "FMA7957", "FMA8066", "FMA8175", "FMA8229", "FMA8283", "FMA8364", "FMA8445", "FMA9165", "FMA9187", "FMA9209", "FMA9248", "FMA9922", "FMA9945", "FMA9968", "FMA9991"],
+    "moving_bones": ["FMA23464", "FMA23467", "hand:*"]
+  },
+  "joint": {"name": "könyök", "axis_from": "FMA23130:distal_condyles", "motion": "flexio", "range_deg": [0, 120], "anterior": "-y"},
+  "origin": [{"label": "hosszú fej", "model": "FMA37686", "pick": "top"}, {"label": "rövid fej", "model": "FMA37684", "pick": "top"}],
+  "insertion": [{"label": "orsócsont érdessége", "model": "FMA37686", "pick": "bottom", "patch_on": "FMA23464"}],
+  "deform": {"fixed_until_z": 1262, "tendon_fraction": 0.2, "bulge": 1.25},
+  "camera": {"view": "3/4 elöl-oldalt", "target": [-190, -100, 1135], "offset": [-850, -800, 300], "lens": 66},
+  "mini": "arm",
+  "frames": 17,
+  "status": "kész (kártyalabor)"
+}

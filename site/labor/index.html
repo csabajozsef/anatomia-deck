@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatómia kártyalabor</title>
+<meta name="claude:search" content="Interaktív prototípus anatómiai tanulókártyákhoz: öt kártyaváltozat (felismerés, eredés–tapadás, bökd meg, funkció animációval, tétel-kártya) három izommal próbálható ki. Sematikus csontrudas ábra, kék eredés- és narancs tapadásjelölés, megállítható, csúszkával léptethető ízületi mozgásanimáció. Telefonos és asztali nézet egy oldalon, átkapcsolható. Flashcard, spaced repetition, Anki-szerű kártyaminta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceeeb,#111315);--card:light-dark(#ffffff,#1b1e21);--ink:light-dark(#15181b,#eceef0);--mut:light-dark(#555d65,#a6aeb6);--line:light-dark(#d5d9d6,#30353a);--bone:light-dark(#f3f1eb,#2a2e33);--bl:light-dark(#7a8188,#8e969e);--mus:#c64536;--musd:#8f2a1f;--ant:#b55d93;--antd:#7d3a63;--org:#0072B2;--ins:#E69F00;--acc:light-dark(#0b5d63,#5cc3c9);--warnb:light-dark(#fff0d1,#3a2e12);--warnt:light-dark(#674700,#f3cf7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.ab{--org:#2f5bd3;--ins:#2e9e4f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(16px,4vw) 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<style>
+.modebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;margin:0 0 18px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{min-height:40px;padding:6px 18px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.modebar small{color:var(--mut);font-size:14px}
+#view.framed{width:414px;height:min(880px,calc(100vh - 110px));min-height:560px;margin:0 auto;border:12px solid #1a1d20;border-radius:48px;overflow:hidden;background:var(--bg);box-shadow:0 24px 60px rgba(0,0,0,.18)}
+#view.framed #screen{height:100%;overflow-y:auto;overscroll-behavior:contain}
+#view.scaled{overflow:hidden}
+#view.wide{overflow-x:auto;overscroll-behavior-x:contain}
+#view.wide #screen{width:1180px}
+#mZoom{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14px}
+#view.scaled #screen{width:1180px;transform-origin:0 0}
+#screen.ph{max-width:430px;margin:0 auto;padding:18px 14px 40px}
+#screen.dt{padding:4px 0 40px}
+h1{line-height:1.05;margin:0 0 8px;font-weight:700;letter-spacing:-.015em}
+.lede{color:var(--mut);margin:0 0 18px;max-width:64ch}
+.dt h1{font-size:46px}.ph h1{font-size:28px}.ph .lede{font-size:15px;margin-bottom:14px}
+.grp b{display:block;font-weight:600;font-size:14px;color:var(--mut);margin:0 0 6px}
+.row{display:flex;gap:8px}
+.chip{min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;flex:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.ph .pick{display:grid;gap:12px;margin-bottom:16px}
+.ph .row{scroll-padding-inline:14px;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding:0 14px 2px;scroll-snap-type:x proximity}
+.ph .row::-webkit-scrollbar{display:none}
+.ph .chip{scroll-snap-align:start}
+.dt .lay{display:grid;grid-template-columns:210px minmax(0,460px) minmax(0,1fr);gap:34px;align-items:start;margin-top:10px}
+.dt .pick{display:grid;gap:22px;position:sticky;top:12px}
+.dt .row{flex-direction:column;gap:6px}
+.dt .chip{text-align:left;border-radius:12px;width:100%}
+.keys{display:none;font-size:13px;color:var(--mut);margin:0;line-height:2.2}
+.dt .keys{display:block}
+.keys kbd{font:600 12px/1 "DM Sans",sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--card)}
+.dt .card{max-width:460px}
+.ph .card{border-radius:20px}
+.ph .notes{margin-top:20px}
+.nd{background:var(--card);border-radius:16px;padding:4px 16px}
+.nd summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.nd[open]{padding-bottom:14px}
+.ph .notes h2{font-size:24px}
+.ph .band h2{font-size:22px}
+.ph .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ph .acc div{grid-template-columns:minmax(0,1fr);gap:2px}
+.ph .kv{grid-template-columns:minmax(0,1fr);gap:2px 0}
+.ph .kv dd{margin-bottom:8px}
+</style>
+<div class="modebar">
+  <div class="seg" role="group" aria-label="Nézet"><button type="button" id="mPh" aria-pressed="false">Telefonos nézet</button><button type="button" id="mDt" aria-pressed="false">Asztali nézet</button></div>
+  <small id="mNote"></small><button type="button" id="mZoom" hidden>Valódi méret</button>
+</div>
+<div id="view"><div id="screen">
+<header>
+<h1>Anatómia kártyalabor</h1>
+<p class="lede">Öt kártyaváltozat, élesben kipróbálva. Válassz változatot és izmot, fordítsd meg a kártyát, értékeld, és nézd meg, melyik segít a legjobban a vizsgafeleletben.</p>
+</header>
+<style>
+.card{background:var(--card);border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 36px rgba(0,0,0,.09);overflow:hidden;width:100%;max-width:430px;margin-inline:auto}
+.face{animation:fade .25s ease}
+@keyframes fade{from{opacity:.15;transform:translateY(4px)}}
+.top{display:flex;gap:6px;flex-wrap:wrap;padding:14px 16px 0}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bone);color:var(--mut)}
+.tag.w{background:var(--warnb);color:var(--warnt)}
+.fig{padding:2px 8px 0}
+.fig svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.fig.tapme svg{cursor:crosshair}
+.txt{padding:2px 18px 16px}
+.q{font-size:20px;font-weight:700;line-height:1.25;margin:0 0 4px}
+.sub{color:var(--mut);margin:0;font-size:15px}
+.nm{font-size:24px;font-weight:700;margin:0;line-height:1.2}
+.la{font-style:italic;color:var(--mut);margin:0 0 6px}
+.ans h3{font-size:14px;color:var(--mut);margin:12px 0 2px;font-weight:600;display:flex;align-items:center;gap:7px}
+.ans ul{margin:0;padding-left:18px}
+.ans li{margin:2px 0}
+.sw{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:700;color:#fff;flex:none}
+.sw.o{background:var(--org)}.sw.i{background:var(--ins);color:#1a1a1a;border-radius:5px}
+:root.ab .sw.i{color:#fff}
+.sw.a{background:var(--mus)}.sw.n{background:var(--ant)}.sw.s{background:var(--bl)}
+.res{font-weight:600;margin:0 0 4px}
+.res.ok{color:var(--acc)}.res.no{color:light-dark(#b3261e,#ff8a80)}
+.flag{margin:12px 0 0;padding:9px 12px;border-radius:12px;background:var(--warnb);color:var(--warnt);font-size:14px}
+.ctl{display:flex;gap:10px;align-items:center;padding:2px 16px 10px;flex-wrap:wrap}
+.ctl button{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600}
+.ctl input[type=range]{flex:1 1 130px;accent-color:var(--mus);min-height:44px}
+.ctl label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);min-height:44px;cursor:pointer}
+.ctl input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.flip{display:block;width:100%;min-height:54px;border:0;border-top:1px solid var(--line);background:none;font-weight:700;cursor:pointer;font-size:16px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.rate button{min-height:60px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:15px;line-height:1.2}
+.rate button+button{border-left:1px solid var(--line)}
+.rate small{font-weight:400;color:var(--mut);font-size:13px}
+.rate .r1{color:light-dark(#b3261e,#ff8a80)}.rate .r4{color:var(--acc)}
+.status{min-height:24px;font-size:14px;color:var(--mut);text-align:center;margin:12px auto 0;max-width:430px}
+.vaz{font-size:13px;color:var(--mut);text-align:center;margin:6px auto 0;max-width:430px}
+svg .b{fill:var(--bone);stroke:var(--bl);stroke-width:1.6}
+.pf{position:relative;margin:4px 10px 0;border-radius:14px;overflow:hidden;background:#fff;aspect-ratio:1/1}
+.pf img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pf img.gst{opacity:.28}
+.pf img.cur{mix-blend-mode:multiply}
+.pf .ov{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.pf.tapme .ov{cursor:crosshair}
+.ov .pl{font-size:27px;fill:#1a1a1a;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.ov .mk text{font-size:19px}
+.ov .org circle,.ov .ins rect{stroke:#fff;stroke-width:2.5}
+.ov .mini rect,.ov .mini circle{fill:#f3f1eb;stroke:#7a8188}
+.ov .tapd{stroke:#15181b}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 10px 0}
+.strip figure{margin:0;background:#fff;border-radius:12px;overflow:hidden;position:relative}
+.strip figure.sv{background:var(--card)}
+.strip img,.strip svg{width:100%;height:auto;display:block}
+.strip img{aspect-ratio:3/4;object-fit:cover;object-position:28% 45%}
+.strip figcaption{font-size:13px;text-align:center;padding:4px 2px 6px;color:#555d65;background:#fff}
+.strip figure.sv figcaption{background:var(--card);color:var(--mut)}
+.styn{font-size:13px;color:var(--mut);text-align:center;margin:6px auto 0;max-width:430px}
+.styn.fb{color:var(--warnt);background:var(--warnb);border-radius:10px;padding:6px 10px}
+svg .gh{opacity:.22}
+svg .bt{font-size:11px;fill:var(--mut)}
+svg .mu{fill:var(--mus);fill-opacity:.9;stroke:var(--musd);stroke-width:1.2}
+svg .mu.ant{fill:var(--ant);stroke:var(--antd);fill-opacity:.85}
+svg .fib{fill:none;stroke:#fff;stroke-opacity:.38;stroke-width:1}
+svg .td{fill:none;stroke:light-dark(#dfa192,#c98a7e);stroke-width:3.2;stroke-linecap:round}
+svg .mini rect,svg .mini circle,svg .mini path{fill:var(--bone);stroke:var(--bl);stroke-width:1.2}
+svg .nmu{stroke:var(--mus);stroke-linecap:round}
+svg .nmu.ant{stroke:var(--ant)}
+svg .mk text{font-size:10px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+svg .org circle{fill:var(--org);stroke:var(--card);stroke-width:1.5}
+svg .org text{fill:#fff}
+svg .ins rect{fill:var(--ins);stroke:var(--card);stroke-width:1.5}
+svg .ins text{fill:#1a1a1a}
+:root.ab svg .ins text{fill:#fff}
+svg .ml{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3.5px;stroke-linejoin:round}
+svg .arc{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:4 4;opacity:.55}
+svg .ah{fill:var(--ink);opacity:.7}
+svg .bar{fill:none;stroke:var(--ink);stroke-width:4}
+svg .barc{fill:var(--ink)}
+svg .tapd{fill:none;stroke:var(--ink);stroke-width:2.5}
+</style>
+<div class="lay">
+  <div class="pick">
+    <div class="grp"><b>Kártyaváltozat</b><div class="row" id="vars"></div></div>
+    <div class="grp"><b>Izom</b><div class="row" id="mus"></div></div>
+    <div class="grp"><b>Rajzstílus</b><div class="row" id="stys"></div></div>
+    <div class="grp"><b>Eredés / tapadás színei</b><div class="row" id="pals"></div></div>
+    <p class="keys"><kbd>Szóköz</kbd> fordítás<br><kbd>1</kbd>–<kbd>4</kbd> értékelés<br><kbd>←</kbd> <kbd>→</kbd> változat</p>
+  </div>
+  <div class="mid">
+    <article class="card" id="card" aria-live="polite"></article>
+    <p class="status" id="status"></p>
+    <p class="styn" id="styn"></p>
+  </div>
+  <aside class="notes" id="notes"></aside>
+</div>
+<style>
+.notes h2{font-size:34px;line-height:1.08;margin:0 0 4px}
+.notes .t{color:var(--mut);margin:0 0 14px}
+.kv{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px 16px;margin:0 0 20px}
+.kv dt{color:var(--mut);font-size:14px;padding-top:2px}
+.kv dd{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 18px;padding:0;list-style:none}
+.flow li{font-size:14px;padding:6px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.flow li.on{background:var(--mus);border-color:var(--mus);color:#fff;font-weight:600}
+.flow .ar{border:0;background:none;padding:0 1px;color:var(--mut)}
+.fl{font-size:14px;color:var(--mut);margin:0 0 6px}
+.fav{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.fav[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+</style>
+<style>
+.band{margin-top:40px;border-top:2px solid var(--ink);padding-top:18px}
+.band summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.band summary::-webkit-details-marker{display:none}
+.band summary::after{content:"+";font-size:28px;font-weight:400;line-height:1;color:var(--mut)}
+.band[open] summary::after{content:"–"}
+.band h2{font-size:30px;line-height:1.1;margin:0}
+.band p{margin-top:8px!important;color:var(--mut);margin:0 0 18px;max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--card);border-radius:16px;padding:14px 16px}
+.steps b{display:block;font-size:18px;margin-bottom:2px}
+.steps span{color:var(--mut);font-size:15px}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;font-size:14px;margin-bottom:8px}
+.rules{margin:18px 0 0;padding-left:20px;max-width:75ch}
+.rules li{margin:4px 0}
+.acc{display:grid;gap:0;margin:0}
+.acc div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.acc dt{font-weight:700}
+.acc dd{margin:0}
+.copy{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.copy button{min-height:48px;padding:10px 20px;border-radius:999px;border:0;background:var(--ink);color:var(--card);font-weight:700;cursor:pointer}
+.copy output{color:var(--mut);font-size:15px}
+</style>
+<details class="band" id="b1"><summary><h2>Az anatobase logikája, saját rajzzal</h2></summary>
+  
+  <p>Az anatobase rajzait és animációit nem vesszük át, csak a felépítést: előbb a csont, aztán az izom, a funkció és végül a mozgás.</p>
+  <ol class="steps">
+    <li><i>1</i><b>Csont</b><span>Előbb a csontpont, mert erre „tapad” minden más.</span></li>
+    <li><i>2</i><b>Izom</b><span>Csak a vizsgált izom színes, minden más szürke vonal.</span></li>
+    <li><i>3</i><b>Funkció</b><span>Egy ízület, egy mozgás, magyarul és latinul.</span></li>
+    <li><i>4</i><b>Mozgás</b><span>Az eredés áll, a tapadás mozog, az izom rövidül és vastagodik.</span></li>
+  </ol>
+  <ul class="rules">
+    <li>Lassú, 2–3 másodperces oda-vissza mozgás, szünettel és csúszkával léptethető.</li>
+    <li>A kezdő- és véghelyzet halvány állóképként látszik, a szaggatott ív az irányt mutatja.</li>
+    <li>A sarokban egy kis egész alakos figura ugyanazt a mozgást végzi, rajta csak a vizsgált izom színes.</li>
+    <li>Az ín világosabb és nem rövidül; az izomhas rövidül, gömbölyödik, a rostok követik az alakját.</li>
+    <li>Csökkentett mozgás beállításnál nincs automatikus lejátszás, csak a két állókép és a csúszka.</li>
+    <li>Az eredés és a tapadás színe mellett betű (E / T) és forma (kör / négyzet) is jelöl, így színtévesztéssel is olvasható.</li>
+  </ul>
+</details>
+<details class="band" id="b2"><summary><h2>Így lesz anatómiailag pontos</h2></summary>
+  
+  <dl class="acc">
+    <div><dt>Forrássorrend</dt><dd>1. IWI-diasor (Ungvári Máté), mert a vizsga ezt kéri. 2. Tankönyv: Gray's, Sobotta, Netter, Szentágothai. 3. Kenhub és TeachMeAnatomy gyors keresztellenőrzésre.</dd></div>
+    <div><dt>Ábraalap</dt><dd>Gray's Anatomy 1918-as táblái (közkincs) és BodyParts3D-renderek (CC BY 4.0). MI nem rajzol anatómiát, csak foltot, nyilat és forgáspontot tesz egy ellenőrzött alapra.</dd></div>
+    <div><dt>Jelölés a kártyán</dt><dd>„IWI összesítő” címke a forrással, „Ellenőrizendő” címke, ha a tankönyv eltér. A kártya ilyenkor is az IWI-alakot tanítja, mert a vizsgán az számít.</dd></div>
+    <div><dt>Adat</dt><dd>A doksi végi összesítő táblából; minden kártya kap forrás- és eltérésmezőt.</dd></div>
+  </dl>
+  
+</details>
+<div class="copy">
+    <button type="button" id="cp">Választásom másolása</button>
+    <output id="cpo">Jelöld meg a kedvenc változatokat, aztán másold be a csetbe.</output>
+  </div>
+</div></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const EXAM=new Date(2027,0,12);
+const f1=n=>(+n).toFixed(1);
+const f2=p=>f1(p[0])+','+f1(p[1]);
+const R=(p,a)=>{const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[p[0]*c-p[1]*s,p[0]*s+p[1]*c]};
+
+const RIGS={
+ arm:{piv:[150,244],
+  fixed:`<path class="b" d="M118 28 L162 46 L158 66 L134 142 L110 118 Z"/><path class="b" d="M160 52 q16 -9 23 3 q-6 3 -11 7 Z"/><rect class="b" x="143" y="72" width="14" height="168" rx="7"/><circle class="b" cx="150" cy="72" r="15"/><ellipse class="b" cx="150" cy="242" rx="15" ry="9"/><text class="bt" x="106" y="116" text-anchor="end">lapocka</text><text class="bt" x="137" y="210" text-anchor="end">felkarcsont</text>`,
+  moving:`<rect class="b" x="-7" y="-2" width="9" height="128" rx="4.5"/><rect class="b" x="0" y="4" width="8" height="122" rx="4"/><circle class="b" cx="-10" cy="-6" r="7"/><ellipse class="b" cx="0" cy="140" rx="11" ry="15"/>`,
+  bar:`<circle class="bar" cx="0" cy="140" r="14"/><circle class="barc" cx="0" cy="140" r="4"/>`,
+  arcR:104,
+  mini:{piv:[64.5,313],
+   fixed:`<g class="mini"><rect x="51" y="322" width="10" height="66" rx="5"/><rect x="63" y="322" width="10" height="66" rx="5"/><rect x="50" y="270" width="24" height="56" rx="10"/><circle cx="62" cy="258" r="9"/><rect x="60" y="274" width="9" height="42" rx="4.5"/></g>`,
+   moving:`<rect x="-4.5" y="-2" width="9" height="34" rx="4.5"/><circle cx="0" cy="36" r="5"/>`}},
+ leg:{piv:[150,236],
+  fixed:`<path class="b" d="M96 30 Q138 10 166 30 L176 56 Q172 66 162 70 L156 92 Q136 114 114 92 Q103 66 96 30 Z"/><circle class="b" cx="150" cy="88" r="13"/><rect class="b" x="143" y="92" width="14" height="136" rx="7"/><ellipse class="b" cx="150" cy="232" rx="16" ry="10"/><text class="bt" x="98" y="66" text-anchor="end">medence</text><text class="bt" x="138" y="196" text-anchor="end">combcsont</text>`,
+  moving:`<rect class="b" x="-14" y="10" width="5" height="118" rx="2.5"/><rect class="b" x="-8" y="0" width="15" height="132" rx="7"/><circle class="b" cx="8" cy="20" r="4"/><path class="b" d="M-8 130 L-10 148 L38 152 Q44 144 28 138 L8 130 Z"/>`,
+  bar:'',arcR:108,
+  mini:{piv:[256,370],
+   fixed:`<g class="mini"><rect x="240" y="344" width="10" height="50" rx="5"/><rect x="251" y="344" width="10" height="28" rx="5"/><rect x="239" y="302" width="22" height="46" rx="9"/><circle cx="250" cy="292" r="8"/><rect x="247" y="306" width="8" height="36" rx="4"/></g>`,
+   moving:`<rect x="-5" y="-1" width="10" height="24" rx="5"/><rect x="-5" y="20" width="15" height="5" rx="2"/>`}}
+};
+
+const MU={
+ biceps:{hu:'Kétfejű karizom',lo:'kétfejű karizom',la:'m. biceps brachii',rig:'arm',jt:'váll, könyök, alkar',
+  p0:[165,70],side:1,w0:12,tl:30,nm:[[69,279],[69,309]],ins:[7,26],il:[12,4],ia:'start',anim:[0,-120],
+  org:[[157,56,'hosszú fej',157,40,'middle'],[179,57,'rövid fej',191,61,'start']],td:[[157,56],[179,57]],insL:'orsócsont érdessége',
+  E:['Hosszú fej: lapocka, a vállízületi árok felett (<i>tuberculum supraglenoidale</i>)','Rövid fej: lapocka hollócsőrnyúlványa (<i>processus coracoideus</i>)'],
+  T:['Orsócsont érdessége (<i>tuberositas radii</i>) + bőnye (<i>lacertus fibrosus</i>) az alkarpólyába'],
+  F:['Könyökhajlítás (flexio)','Hanyintás (supinatio)','Vállhajlítás (anteflexio)'],
+  flag:'A doksi a váll befelé forgatását is felsorolja. A legtöbb tankönyv ezt nem sorolja a fő funkciók közé: ellenőrizendő.',
+  mot:'könyökhajlítás',
+  tetel:{n:6,ex:'Karhajlítás rúddal, állva',ag:'kétfejű karizom (<i>m. biceps brachii</i>)',syn:['karizom (<i>m. brachialis</i>)','karorsói izom (<i>m. brachioradialis</i>)'],ant:['háromfejű karizom (<i>m. triceps brachii</i>)'],antK:'triceps',bar:true}},
+ triceps:{hu:'Háromfejű karizom',lo:'háromfejű karizom',la:'m. triceps brachii',rig:'arm',jt:'váll, könyök',
+  p0:[139,90],side:-1,w0:12,tl:22,nm:[[60,279],[60,309]],ins:[-10,-6],il:[-12,4],ia:'end',anim:[-120,0],
+  org:[[138,82,'hosszú fej',126,86,'end'],[140,150,'külső és belső fej',128,154,'end']],td:[[138,82]],insL:'könyöknyúlvány',
+  E:['Hosszú fej: lapocka, a vállízületi árok alatt (<i>tuberculum infraglenoidale</i>)','Külső és belső fej: a felkarcsont hátsó felszíne'],
+  T:['Singcsont könyöknyúlványa (<i>olecranon</i>)'],
+  F:['Könyökfeszítés (extensio)','Hosszú fej: vállfeszítés (extensio) is'],
+  flag:'',mot:'könyökfeszítés',
+  tetel:{n:5,ex:'Homlokra engedés rúddal',ag:'háromfejű karizom (<i>m. triceps brachii</i>)',syn:['kampóizom (<i>m. anconeus</i>)'],ant:['kétfejű karizom (<i>m. biceps brachii</i>)'],antK:'biceps',bar:true}},
+ quad:{hu:'Négyfejű combizom',lo:'négyfejű combizom',la:'m. quadriceps femoris',rig:'leg',jt:'csípő, térd',
+  p0:[166,72],side:1,w0:11,tl:0,nm:[[261.5,350],[261.5,369]],ins:[8,20],il:[12,4],ia:'start',anim:[70,0],
+  org:[[173,60,'egyenes combizom',185,54,'start'],[158,140,'vaskos izmok',196,144,'start']],td:[[173,60]],insL:'sípcsont érdessége',
+  E:['Egyenes combizom: elülső alsó csípőtövis (<i>spina iliaca anterior inferior</i>)','Belső, középső és külső vaskos izom: a combcsont felszíne'],
+  T:['Térdkalácson és térdkalácsszalagon át a sípcsont érdessége (<i>tuberositas tibiae</i>)'],
+  F:['Térdfeszítés (extensio)','Egyenes combizom: csípőhajlítás (flexio) is'],
+  flag:'',mot:'térdfeszítés',
+  tetel:{n:2,ex:'Guggolás rúddal',ag:'négyfejű combizom (<i>m. quadriceps femoris</i>) + nagy farizom (<i>m. gluteus maximus</i>)',syn:['térdhajlítók (hamstrings)','háromfejű lábikraizom','nagy combközelítő izom'],ant:['csípő-horpaszizom (<i>m. iliopsoas</i>)'],antK:null,bar:false}}
+};
+const MK=Object.keys(MU);
+
+const VAR={
+ rec:{name:'Felismerés',t:'Kép → név',what:'Az izom felismerése a kiemelt ábráról, magyar és latin névvel.',plus:'Gyors; egy új izom első napján bevezeti a nevet és a helyet.',minus:'Csak felismerés, a vizsgán viszont fel kell idézni.',ev:'Kiemelési elv (Mayer): csak a vizsgált izom színes, minden más szürke vonal.'},
+ orig:{name:'Eredés–tapadás',t:'Név → hely',what:'A vizsgafelelet magja: honnan ered és hova tapad.',plus:'Pontosan azt kérdezi, amit a vizsgán mondani kell, ábrával és szöveggel együtt.',minus:'Hosszú válasz. A végleges deckben az eredés és a tapadás külön kártya.',ev:'Kettős kódolás: kép és szöveg együtt jobban rögzül, mint csak a szöveg.'},
+ tap:{name:'Bökd meg',t:'Hely előhívása',what:'Üres vázon kell megmutatni, hol ered az izom.',plus:'Erősebb felidézés, mint a felismerés: magadnak kell előhozni a helyet.',minus:'Csak pontos ábrával működik. Telefonon kicsi a célpont, ezért tűréshatárral számol.',ev:'A visszahívásos tanulásból levont gyakorlati következtetés, ez a kártyatípus közvetlenül nincs tesztelve.'},
+ func:{name:'Funkció',t:'Mozgás → funkció',what:'Az izom működése megállítható ízületi animációval.',plus:'Látszik a funkció logikája: az eredés áll, a tapadás közeledik, az izom rövidül és vastagodik.',minus:'Csak egyszerű, lassú, megállítható animáció segít; a gyors vagy zsúfolt nem.',ev:'Höffler–Leutner metaanalízis: animáció állóképpel szemben átlagosan d ≈ 0,37. Tversky: legyen kontrollálható.'},
+ tetel:{name:'Tétel',t:'Gyakorlat → izmok',what:'A tétel gyakorlatához az agonista, a szinergisták és az antagonisták.',plus:'A vizsgafelelet szerkezetét gyakoroltatja, a gyakorlat mozgásával együtt.',minus:'Csak akkor jön, ha az érintett izomkártyák már mennek.',ev:'Előtanítási elv (Mayer): előbb az elemek, utána az összefüggés.'}
+};
+const VK=Object.keys(VAR);
+const PAL={oi:'Kék–narancs (színtévesztő-biztos)',ab:'Kék–zöld (anatobase)'};
+const STY={
+ s1:{name:'1 · Vázlat',t:'Kódból rajzolt sematikus ábra',d:'Vázlat: a csontok egyszerűsített rudak, nem anatómiai rajzok. Bármelyik izomra gyorsan elkészül.',plus:'Gyors, minden izomra kiterjeszthető, telefonon is könnyű.',minus:'Nem igazi anatómia: a csontpontok csak jelzésszerűek.'},
+ s2:{name:'2 · Állókép-sorozat',t:'Három kocka egymás mellett',d:'Kiinduló helyzet, félút és véghelyzet egymás mellett, mint az anatobase „ellazult / összehúzódott” mini ábrája.',plus:'Egy pillantásra átlátható, nyomtatva is működik, nem kell várni a mozgásra.',minus:'A mozgás folyamatossága kevésbé érződik.'},
+ s3:{name:'3 · Vonalas oldalnézet',t:'Tankönyvi vonalas rajz',d:'Valódi csontformák oldalnézetből, lapos színekkel, BodyParts3D-modellekből renderelve, 17 képkockával.',plus:'Pontos csontpontok, letisztult, tankönyvszerű; az eredés–tapadás jól olvasható.',minus:'Oldalnézetben a mozgás csak síkban látszik, kevésbé látványos.'},
+ s4:{name:'4 · 3D, Instagram-irány',t:'Árnyalt 3/4-es nézet',d:'Az anatobase-reel mintájára: bordakosár, lapocka, kar 3/4-es nézetből, az alkar feléd hajlik. BodyParts3D-modellekből renderelve, 17 képkockával.',plus:'A leglátványosabb, térben is érthető, az izomhas kidomborodása jól látszik.',minus:'Minden izomhoz külön renderelés kell; a nézőpontot izmonként be kell állítani.'}
+};
+const SK=Object.keys(STY);
+const N3=17,ANG3=Array.from({length:N3},(_,i)=>120*i/(N3-1));
+const META={"flat":{"org":[[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]],[[258.7,60.2],[267.5,72.1]]],"ins":[[256.9,455.6],[264.0,452.7],[270.7,448.9],[276.8,444.2],[282.3,438.8],[287.1,432.7],[290.9,426.0],[293.9,418.9],[296.0,411.4],[297.0,403.8],[297.1,396.0],[296.1,388.4],[294.2,380.9],[291.3,373.7],[287.4,367.0],[282.8,360.9],[277.4,355.4]]},"shaded":{"org":[[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]],[[297.6,106.1],[320.9,116.7]]],"ins":[[245.2,482.7],[249.5,481.8],[253.7,480.1],[257.5,477.4],[260.9,473.9],[263.9,469.5],[266.3,464.5],[268.2,458.7],[269.5,452.5],[270.1,445.8],[270.1,438.7],[269.5,431.5],[268.2,424.2],[266.3,417.1],[263.8,410.1],[260.8,403.5],[257.3,397.3]]}};
+const FR={};
+function frameSrc(set,i){return `frames/${set}-${S.pal}/f${String(i).padStart(2,'0')}.webp`}
+function preload(set){const key=set+'-'+S.pal;if(FR[key])return;FR[key]=[];for(let i=0;i<N3;i++){const im=new Image();im.src=frameSrc(set,i);FR[key].push(im)}}
+function effSty(){
+ const v=S.v;let st=S.sty,fb='';
+ if((st==='s3'||st==='s4')&&(S.m!=='biceps'||v==='tetel')){fb=S.m!=='biceps'?'A 3. és 4. stílus mintája most csak a kétfejű karizomra készült, itt a vázlat látszik.':'A tétel-kártyához az antagonista 3D-modellje még nincs kész, itt a vázlat látszik.';st='s1'}
+ if(st==='s2'&&v==='tap'){fb='A „Bökd meg” kártyához egy kép kell, ezért itt a vázlat látszik.';st='s1'}
+ return{st,fb};
+}
+
+const SMALL=matchMedia('(max-width: 760px)').matches||(matchMedia('(pointer: coarse)').matches&&innerWidth<1000);
+let S={v:'func',m:'biceps',pal:'oi',fav:[],side:'front',tap:null,mode:SMALL?'ph':'dt',sty:'s4'};
+try{const d=JSON.parse(localStorage.getItem('kartyalabor-v1')||'{}');if(VAR[d.v])S.v=d.v;if(MU[d.m])S.m=d.m;if(PAL[d.pal])S.pal=d.pal;if(STY[d.sty])S.sty=d.sty;if(Array.isArray(d.fav))S.fav=d.fav.filter(k=>VAR[k])}catch(e){}
+const save=()=>{try{localStorage.setItem('kartyalabor-v1',JSON.stringify({v:S.v,m:S.m,pal:S.pal,sty:S.sty,fav:S.fav}))}catch(e){}};
+
+const W=(rig,loc,a)=>{const q=R(loc,a);return[rig.piv[0]+q[0],rig.piv[1]+q[1]]};
+const pat=a=>W(RIGS.leg,[17,-9],a/2);
+const endP=(k,a)=>{const m=MU[k];return m.rig==='leg'?pat(a):W(RIGS[m.rig],m.ins,a)};
+const dist=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]);
+for(const k of MK){MU[k].L0=dist(MU[k].p0,endP(k,0));MU[k].Lb0=MU[k].L0-MU[k].tl}
+
+/* izomhas: orsó alak; rnd = gömbölyűség, a rostok a has alakját követik */
+function spin(p,q,w,side,rnd){
+ const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),nx=side*dy/L,ny=-side*dx/L;
+ const P=(t,k)=>[p[0]+dx*t+nx*w*k,p[1]+dy*t+ny*w*k];
+ const fib=[-.28,.2,.62,1].map(k=>{const kk=k*rnd/1.35;return'M'+f2(P(.06,kk*.18))+'Q'+f2(P(.48,kk*.98))+' '+f2(P(.94,kk*.18))}).join('');
+ return['M'+f2(p)+'C'+f2(P(.22,rnd))+' '+f2(P(.72,rnd))+' '+f2(q)+'C'+f2(P(.72,-.55))+' '+f2(P(.22,-.55))+' '+f2(p)+'Z',fib];
+}
+/* az ín hossza állandó, csak az izomhas rövidül és vastagszik */
+function setM(id,fid,tid,k,a){
+ const m=MU[k],q=endP(k,a),L=dist(m.p0,q),Lb=L-m.tl;
+ const b=m.tl?[m.p0[0]+(q[0]-m.p0[0])*Lb/L,m.p0[1]+(q[1]-m.p0[1])*Lb/L]:q;
+ const r=m.Lb0/Lb,w=m.w0*Math.pow(r,1.8),rnd=Math.min(1.95,1.35*Math.pow(r,.9)),d=spin(m.p0,b,w,m.side,rnd);
+ const e=document.getElementById(id);if(e)e.setAttribute('d',d[0]);
+ if(fid){const g=document.getElementById(fid);if(g)g.setAttribute('d',d[1])}
+ if(tid){const t=document.getElementById(tid);if(t)t.setAttribute('d','M'+f2(b)+'L'+f2(q))}
+ return r;
+}
+function arcD(rig,a0,a1){
+ const r=rig.arcR,s=W(rig,[0,r],a0),e=W(rig,[0,r],a1);
+ return 'M'+f2(s)+'A'+r+' '+r+' 0 '+(Math.abs(a1-a0)>180?1:0)+' '+(a1>a0?1:0)+' '+f2(e);
+}
+
+let cur=null;
+function figure(o){
+ const m=MU[o.k],rig=RIGS[m.rig],tf=a=>`translate(${rig.piv}) rotate(${a})`;
+ let s=`<svg id="fig" viewBox="0 0 300 400" role="img" aria-label="${m.hu}: vázlatos oldalnézeti ábra">`;
+ s+=`<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 Z"/></marker></defs>`;
+ if(o.ghost)s+=`<g class="gh" transform="${tf(m.anim[0])}">${rig.moving}</g><g class="gh" transform="${tf(m.anim[1])}">${rig.moving}</g>`;
+ if(o.arc)s+=`<path class="arc" d="${arcD(rig,m.anim[0],m.anim[1])}" marker-end="url(#ah)"/>`;
+ s+=rig.mini.fixed+`<g id="mf" class="mini">${rig.mini.moving}</g>`;
+ const nl=(id,k,c)=>{const n=MU[k].nm;return`<line id="${id}" class="nmu${c}" x1="${n[0][0]}" y1="${n[0][1]}" x2="${n[1][0]}" y2="${n[1][1]}" stroke-width="3.5"/>`};
+ if(o.ant)s+=nl('nA',o.ant,' ant');
+ if(o.mus)s+=nl('nF',o.k,'');
+ s+=rig.fixed;
+ s+=`<g id="mv">${rig.moving}${o.bar?rig.bar:''}</g>`;
+ if(m.rig==='leg')s+=`<ellipse id="pat" class="b" rx="5" ry="9"/>`;
+ if(o.ant)s+=`<path id="tA" class="td"/><path id="mA" class="mu ant"/>`;
+ if(o.mus){
+  s+=m.td.map(p=>`<path class="td" d="M${p[0]} ${p[1]}L${m.p0[0]} ${m.p0[1]}"/>`).join('');
+  s+=`<path id="tF" class="td"/><path id="mF" class="mu"/><path id="fF" class="fib"/>`;
+  if(m.rig==='leg')s+=`<path id="lig" class="td"/>`;
+ }
+ if(o.mk){
+  s+=m.org.map(g=>`<g class="mk org"><circle cx="${g[0]}" cy="${g[1]}" r="7.5"/><text x="${g[0]}" y="${g[1]}">E</text></g><text class="ml" x="${g[3]}" y="${g[4]}" text-anchor="${g[5]}">${g[2]}</text>`).join('');
+  s+=`<g class="mk ins" id="iM"><rect x="-7" y="-7" width="14" height="14" rx="3"/><text x="0" y="0">T</text></g><text class="ml" id="iL" text-anchor="${m.ia}">${m.insL}</text>`;
+ }
+ if(o.tap)s+=`<circle class="tapd" cx="${f1(o.tap[0])}" cy="${f1(o.tap[1])}" r="7"/><circle class="barc" cx="${f1(o.tap[0])}" cy="${f1(o.tap[1])}" r="2"/>`;
+ return s+'</svg>';
+}
+/* képkockás ábra (3. és 4. stílus): renderelt kép + SVG réteg a jelölőkkel */
+function imgFigure(o,set){
+ const md=META[set],m=MU.biceps,i0=0,mini=RIGS.arm.mini;
+ const mt=set==='flat'?'translate(-62,80) scale(1.55)':'translate(560,80) scale(1.55)';
+ let g='';
+ if(o.ghost)g+=`<img class="gst" src="${frameSrc(set,0)}" alt=""><img class="gst" src="${frameSrc(set,N3-1)}" alt="">`;
+ let s=`<div class="pf${o.tapme?' tapme':''}">${g} <img class="cur" id="pfi" src="${o.tapme?`frames/${set}-bare/f00.webp`:frameSrc(set,i0)}" alt="Kétfejű karizom a csontvázon, ${set==='flat'?'oldalnézetből':'3/4-es nézetből'}"><svg class="ov" id="fig" viewBox="0 0 720 720" aria-hidden="true">`;
+ s+=`<g transform="${mt}">${mini.fixed}<g id="mf" class="mini">${mini.moving}</g>${o.mus?`<line id="nF" class="nmu" x1="${m.nm[0][0]}" y1="${m.nm[0][1]}" x2="${m.nm[1][0]}" y2="${m.nm[1][1]}" stroke-width="3.5"/>`:''}</g>`;
+ if(o.mk){
+  const lb=['hosszú fej','rövid fej'];
+  s+=md.org[0].map((p,j)=>`<g class="mk org"><circle cx="${p[0]}" cy="${p[1]}" r="14"/><text x="${p[0]}" y="${p[1]}">E</text></g> <text class="pl" x="${p[0]+(j?22:-22)}" y="${p[1]-18}" text-anchor="${j?'start':'end'}">${lb[j]}</text>`).join('');
+  s+=`<g class="mk ins" id="iM"><rect x="-13" y="-13" width="26" height="26" rx="5"/><text x="0" y="0">T</text></g><text class="pl" id="iL">orsócsont érdessége</text>`;
+ }
+ if(o.tap)s+=`<circle class="tapd" cx="${f1(o.tap[0])}" cy="${f1(o.tap[1])}" r="12" fill="none" stroke-width="3"/>`;
+ return s+'</svg></div>';
+}
+function poseImg(a){
+ const set=cur.img,md=META[set],deg=Math.max(0,Math.min(120,-a)),i=Math.round(deg/120*(N3-1));
+ const im=document.getElementById('pfi');if(im&&!cur.bare){const src=frameSrc(set,i);if(!im.src.endsWith(src))im.src=src}
+ const mf=document.getElementById('mf');if(mf)mf.setAttribute('transform',`translate(${RIGS.arm.mini.piv}) rotate(${f1(-ANG3[i])})`);
+ const n=document.getElementById('nF');if(n){const r=setM('_','_','_','biceps',-ANG3[i]);n.setAttribute('stroke-width',f1(Math.max(1.5,Math.min(7,3.5*Math.pow(r,1.6)))))}
+ if(cur.mk){const p=md.ins[i],g=document.getElementById('iM'),l=document.getElementById('iL');
+  if(g)g.setAttribute('transform',`translate(${p[0]},${p[1]})`);
+  if(l){const left=false;l.setAttribute('x',p[0]+(left?-22:22));l.setAttribute('y',p[1]+36);l.setAttribute('text-anchor',left?'end':'start')}}
+}
+function stripHTML(fig){
+ const cap=['Kiinduló helyzet','Félút','Véghelyzet'];
+ if(S.m==='biceps'&&S.v!=='tetel')return`<div class="strip">${[0,8,16].map((i,j)=>`<figure><img src="${frameSrc('shaded',i)}" alt="${cap[j]}"><figcaption>${cap[j]}</figcaption></figure>`).join('')}</div>`;
+ return`<div class="strip" id="stripv">${cap.map(c=>`<figure class="sv"><div class="slot"></div><figcaption>${c}</figcaption></figure>`).join('')}</div>`;
+}
+function fillStrip(fig){
+ const box=document.getElementById('stripv');if(!box)return;const m=MU[S.m];
+ const angs=[m.anim[0],(m.anim[0]+m.anim[1])/2,m.anim[1]];
+ box.querySelectorAll('.slot').forEach((sl,j)=>{
+  sl.innerHTML=figure({k:S.m,mus:fig.mus,ant:fig.ant,bar:fig.bar});
+  cur={k:S.m,mus:fig.mus,ant:fig.ant};pose(angs[j]);
+  sl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+ });
+}
+function pose(a){
+ if(!cur)return;
+ if(cur.img){poseImg(a);return}
+ const m=MU[cur.k],rig=RIGS[m.rig];
+ const mv=document.getElementById('mv');if(mv)mv.setAttribute('transform',`translate(${rig.piv}) rotate(${f1(a)})`);
+ if(m.rig==='leg'){const pc=pat(a),e=document.getElementById('pat');if(e)e.setAttribute('transform',`translate(${f2(pc)}) rotate(${f1(a/2)})`)}
+ const mf=document.getElementById('mf');if(mf)mf.setAttribute('transform',`translate(${rig.mini.piv}) rotate(${f1(a)})`);
+ const sw=(id,r)=>{const n=document.getElementById(id);if(n)n.setAttribute('stroke-width',f1(Math.max(1.5,Math.min(7,3.5*Math.pow(r,1.6)))))};
+ if(cur.mus){sw('nF',setM('mF','fF','tF',cur.k,a));if(m.rig==='leg'){const l=document.getElementById('lig');if(l)l.setAttribute('d','M'+f2(pat(a))+'L'+f2(W(rig,m.ins,a)))}}
+ if(cur.ant)sw('nA',setM('mA',null,'tA',cur.ant,a));
+ if(cur.mk){const i=W(rig,m.ins,a),g=document.getElementById('iM'),l=document.getElementById('iL');
+  if(g)g.setAttribute('transform',`translate(${f2(i)})`);
+  if(l){l.setAttribute('x',f1(i[0]+m.il[0]));l.setAttribute('y',f1(i[1]+m.il[1]))}}
+}
+
+/* animáció */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let raf=0,playing=!RM.matches,ph=0,t0=0,need=true;
+const T=2600;
+const ease=x=>.5-.5*Math.cos(Math.PI*x);
+const ang=e=>{const m=MU[cur.k];return m.anim[0]+(m.anim[1]-m.anim[0])*e};
+function frame(ts){
+ if(!cur||!cur.anim){raf=0;return}
+ if(need){const tri=Math.acos(1-2*Math.min(1,Math.max(0,ph)))/Math.PI;t0=ts-tri*T;need=false}
+ const p=((ts-t0)%(2*T))/(2*T),tri=p<.5?p*2:2-p*2;ph=ease(tri);
+ pose(ang(ph));const sl=document.getElementById('sl');if(sl)sl.value=Math.round(ph*100);
+ raf=requestAnimationFrame(frame);
+}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
+function start(){stop();need=true;raf=requestAnimationFrame(frame)}
+function setPlay(v){playing=v;const b=document.getElementById('pp');if(b)b.textContent=v?'Szünet':'Lejátszás';if(v)start();else stop()}
+RM.addEventListener('change',()=>{if(RM.matches)setPlay(false)});
+
+/* kártya */
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const ansEO=m=>`<div class="ans"><h3><span class="sw o">E</span>Eredés</h3>${li(m.E)}<h3><span class="sw i">T</span>Tapadás</h3>${li(m.T)}</div>`;
+function render(){
+ stop();
+ const m=MU[S.m],v=S.v,back=S.side==='back',tt=m.tetel;
+ let fig={k:S.m},txt='',ctl=false,warn=false;
+ if(v==='rec'){fig.mus=true;
+  txt=back?`<p class="nm">${m.hu}</p><p class="la">${m.la}</p><p class="sub">Áthidalt ízületek: ${m.jt}</p>`:`<p class="q">Melyik izom ez?</p><p class="sub">Magyar és latin névvel.</p>`}
+ if(v==='orig'){fig.mus=true;fig.mk=back;
+  txt=back?`<p class="nm">${m.hu}</p><p class="la">${m.la}</p>${ansEO(m)}`:`<p class="q">Honnan ered és hova tapad a ${m.lo}?</p><p class="sub">Mondd ki, aztán fordíts.</p>`}
+ if(v==='tap'){fig.tap=S.tap&&S.tap.p;
+  if(back){fig.mus=true;fig.mk=true;const r=S.tap;
+   txt=(r?`<p class="res ${r.ok?'ok':'no'}">${r.ok?'Talált: '+r.lbl:'Mellé ment. A legközelebbi eredés: '+r.lbl}</p>`:'')+`<p class="nm">${m.hu}</p><p class="la">${m.la}</p><div class="ans"><h3><span class="sw o">E</span>Eredés</h3>${li(m.E)}</div>`}
+  else{fig.tapme=true;txt=`<p class="q">Koppints oda, ahol a ${m.lo} ered!</p><p class="sub">Elég az egyik eredést eltalálni.</p>`}}
+ if(v==='func'){fig.mus=true;
+  if(back){fig.mk=true;fig.arc=true;fig.ghost=gh;fig.anim=true;ctl=true;warn=!!m.flag;
+   txt=`<p class="nm">${m.hu}</p><p class="la">${m.la}</p><div class="ans"><h3>Funkció</h3>${li(m.F)}</div>${m.flag?`<p class="flag">${m.flag}</p>`:''}`}
+  else txt=`<p class="q">Mit csinál a ${m.lo}?</p><p class="sub">Milyen ízületi mozgást hoz létre?</p>`}
+ if(v==='tetel'){fig.bar=tt.bar;
+  if(back){fig.mus=true;fig.ant=tt.antK;fig.arc=true;fig.ghost=gh;fig.anim=true;ctl=true;
+   txt=`<p class="nm">${tt.n}. tétel</p><p class="la" style="font-style:normal">${tt.ex}</p><div class="ans"><h3><span class="sw a">A</span>Agonista</h3>${li([tt.ag])}<h3><span class="sw s">+</span>Szinergisták</h3>${li(tt.syn)}<h3><span class="sw n">↔</span>Antagonista</h3>${li(tt.ant)}</div>`}
+  else txt=`<p class="q">${tt.n}. tétel – ${tt.ex}</p><p class="sub">Agonista, szinergisták, antagonisták?</p>`}
+
+ const tags=`<span class="tag">${VAR[v].name}</span><span class="tag">IWI összesítő</span>${warn?'<span class="tag w">Ellenőrizendő</span>':''}`;
+ const c=ctl?`<div class="ctl"><button type="button" id="pp">${playing?'Szünet':'Lejátszás'}</button><input type="range" id="sl" min="0" max="100" value="${Math.round(ph*100)}" aria-label="Mozgás fázisa"><label><input type="checkbox" id="gh" ${gh?'checked':''}>Állóképek</label></div>`:'';
+ const foot=back?`<div class="rate"><button type="button" class="r1" data-r="1">Újra<small>&lt;10 perc</small></button><button type="button" data-r="2">Nehéz<small>1 nap</small></button><button type="button" data-r="3">Jó<small>3 nap</small></button><button type="button" class="r4" data-r="4">Könnyű<small>7 nap</small></button></div>`
+  :(v==='tap'?'<button type="button" class="flip" id="fl">Nem tudom, mutasd</button>':'<button type="button" class="flip" id="fl">Megfordítás</button>');
+ const E=effSty(),st=E.st,set=st==='s3'?'flat':st==='s4'?'shaded':'';
+ if(set)preload(set);
+ const figH=st==='s2'?stripHTML(fig):set?imgFigure(fig,set):`<div class="fig${fig.tapme?' tapme':''}">${figure(fig)}</div>`;
+ const c2=st==='s2'?'':c;
+ $('#card').innerHTML=`<div class="face"><div class="top">${tags}</div>${figH}<div class="txt">${txt}</div>${c2}${foot}</div>`;
+ const sn=$('#styn');sn.textContent=E.fb||STY[st].d+(set?' Csont- és izommodellek: BodyParts3D (© DBCLS, CC BY-SA 2.1 JP); az izom alakváltozása egyszerűsített modell.':'');sn.className='styn'+(E.fb?' fb':'');
+ if(st==='s2'){fillStrip(fig);cur={k:S.m};fig.anim=false}
+ else{cur={k:S.m,mus:fig.mus,mk:fig.mk,ant:fig.ant,anim:fig.anim,img:set,bare:!!fig.tapme};
+  if(fig.anim){if(playing)start();else pose(ang(ph))}else pose(0)}
+ bindCard(fig);
+ notes();
+}
+let gh=true;
+
+function bindCard(fig){
+ const fl=$('#fl');if(fl)fl.onclick=()=>{S.side='back';render()};
+ document.querySelectorAll('.rate button').forEach(b=>b.onclick=()=>rate(+b.dataset.r));
+ const pp=$('#pp');if(pp)pp.onclick=()=>setPlay(!playing);
+ const sl=$('#sl');if(sl)sl.oninput=()=>{if(playing)setPlay(false);ph=sl.value/100;pose(ang(ph))};
+ const g=$('#gh');if(g)g.onchange=()=>{gh=g.checked;render()};
+ if(fig.tapme){const svg=$('#fig');svg.addEventListener('pointerup',ev=>{
+  const ctm=svg.getScreenCTM();if(!ctm)return;const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(ctm.inverse());
+  const m=MU[S.m],img=cur&&cur.img,pts=img?META[img].org[0].map((p,j)=>[p[0],p[1],['hosszú fej','rövid fej'][j]]):m.org;
+  let best=null;for(const g of pts){const d=dist([pt.x,pt.y],[g[0],g[1]]);if(!best||d<best.d)best={d,lbl:g[2]}}
+  S.tap={p:[pt.x,pt.y],ok:best.d<=(img?48:22),lbl:best.lbl};S.side='back';render()})}
+}
+
+const MON=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
+function rate(r){
+ const today=new Date();today.setHours(0,0,0,0);
+ const left=Math.round((EXAM-today)/864e5);
+ let msg;
+ if(r===1)msg='Újra: a kártya ebben a körben 10 percen belül visszajön.';
+ else{const iv=Math.max(1,Math.min([0,0,1,3,7][r],left-2)),d=new Date(today);d.setDate(d.getDate()+iv);
+  msg=`${['','','Nehéz','Jó','Könnyű'][r]}: következő ismétlés ${MON[d.getMonth()]} ${d.getDate()}., ${iv} nap múlva. A vizsgáig (jan. 12.) ${left} nap van.`}
+ $('#status').textContent=msg;
+ S.m=MK[(MK.indexOf(S.m)+1)%MK.length];S.side='front';S.tap=null;ph=0;sync();render();
+}
+
+let ndOpen=false;
+function notes(){
+ const v=VAR[S.v],on=S.fav.includes(S.v),ph=S.mode==='ph';
+ const inner=`<p class="fl">Sorrend a deckben</p><ol class="flow">${VK.map((k,i)=>`${i?'<li class="ar" aria-hidden="true">→</li>':''}<li class="${k===S.v?'on':''}">${VAR[k].name}</li>`).join('')}</ol>
+ <h2>${v.name}</h2><p class="t">${v.t}</p>
+ <dl class="kv"><dt>Rajzstílus</dt><dd><b>${STY[S.sty].name.replace(/^\d · /,'')}</b>: ${STY[S.sty].plus} ${STY[S.sty].minus}</dd><dt>Mit gyakoroltat</dt><dd>${v.what}</dd><dt>Erőssége</dt><dd>${v.plus}</dd><dt>Gyengéje</dt><dd>${v.minus}</dd><dt>Háttér</dt><dd>${v.ev}</dd></dl>
+ <button type="button" class="fav" id="fv" aria-pressed="${on}">${on?'Kedvenc':'Megjelölöm kedvencnek'}</button>`;
+ $('#notes').innerHTML=ph?`<details class="nd"${ndOpen?' open':''}><summary>Miért ez a változat? – ${v.name}</summary>${inner}</details>`:inner;
+ const nd=$('#notes .nd');if(nd)nd.ontoggle=()=>{ndOpen=nd.open};
+ $('#fv').onclick=()=>{S.fav=on?S.fav.filter(k=>k!==S.v):[...S.fav,S.v];save();notes()};
+}
+
+function chips(id,obj,key,lab){
+ const el=$(id);
+ el.innerHTML=Object.keys(obj).map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${S[key]===k}">${lab(obj[k])}</button>`).join('');
+ el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{S[key]=c.dataset.k;S.side='front';S.tap=null;ph=0;if(key==='pal')applyPal();save();sync();render()});
+}
+function applyPal(){document.documentElement.classList.toggle('ab',S.pal==='ab')}
+function sync(){chips('#vars',VAR,'v',x=>x.name);chips('#mus',MU,'m',x=>x.hu);chips('#stys',STY,'sty',x=>x.name);chips('#pals',PAL,'pal',x=>x)}
+
+$('#cp').onclick=()=>{
+ const t=`Kártyalabor – kedvenc változatok: ${S.fav.length?S.fav.map(k=>VAR[k].name).join(', '):'(nincs megjelölve)'}; rajzstílus: ${STY[S.sty].name}; színek: ${PAL[S.pal]}.`;
+ const o=$('#cpo');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{o.textContent='Kimásolva: '+t},()=>{o.textContent=t});else o.textContent=t;
+};
+
+/* nézet: telefonos / asztali, egy közös motorral */
+function scaleIt(){
+ const vw=$('#view'),sc=$('#screen');if(!vw.classList.contains('scaled'))return;
+ const k=vw.clientWidth/1180;sc.style.transform=`scale(${k})`;vw.style.height=Math.ceil(sc.offsetHeight*k)+'px';
+}
+function applyMode(){
+ const vw=$('#view'),sc=$('#screen');
+ sc.className=S.mode;vw.className='';sc.style.transform='';vw.style.height='';
+ const w=document.documentElement.clientWidth;
+ let note='';
+ if(S.mode==='ph'&&w>=560){vw.className='framed';note='Telefonos nézet, előnézetben'}
+ const z=$('#mZoom');z.hidden=!(S.mode==='dt'&&w<1040);
+ if(S.mode==='dt'&&w<1040){if(full){vw.className='wide';note='Asztali nézet, valódi méretben: húzd oldalra'}else{vw.className='scaled';note='Asztali nézet, kicsinyítve';scaleIt()}}
+ z.textContent=full?'Kicsinyítés':'Valódi méret';
+ $('#mNote').textContent=note;
+ $('#mPh').setAttribute('aria-pressed',S.mode==='ph');$('#mDt').setAttribute('aria-pressed',S.mode==='dt');
+ document.querySelectorAll('details.band').forEach(d=>d.open=S.mode==='dt');
+}
+let full=false;
+$('#mZoom').onclick=()=>{full=!full;applyMode()};
+function setMode(m){if(S.mode===m)return;S.mode=m;applyMode();render();scrollTo(0,0)}
+$('#mPh').onclick=()=>setMode('ph');$('#mDt').onclick=()=>setMode('dt');
+const RO=new ResizeObserver(scaleIt);RO.observe($('#screen'));
+let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(applyMode,120)});
+document.addEventListener('keydown',e=>{
+ if(S.mode!=='dt'||e.metaKey||e.ctrlKey||e.altKey)return;
+ const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+ if((e.key===' '||e.key==='Enter')&&$('#fl')&&!(t&&t.tagName==='BUTTON')){e.preventDefault();$('#fl').click()}
+ else if(/^[1-4]$/.test(e.key)&&S.side==='back'){e.preventDefault();rate(+e.key)}
+ else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const i=VK.indexOf(S.v),n=VK.length;S.v=VK[(i+(e.key==='ArrowRight'?1:n-1))%n];S.side='front';S.tap=null;ph=0;save();sync();render()}
+});
+
+function boot(d){
+ if(d&&STY[d.sty])S.sty=d.sty;if(d&&VAR[d.v])S.v=d.v;if(d&&MU[d.m])S.m=d.m;if(d&&PAL[d.pal])S.pal=d.pal;if(d&&Array.isArray(d.fav))S.fav=d.fav;
+ applyPal();applyMode();sync();render();
+}
+window.claude?.hot?.snapshot?.(()=>({v:S.v,m:S.m,pal:S.pal,sty:S.sty,fav:S.fav}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

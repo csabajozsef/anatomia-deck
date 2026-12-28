@@ -1,0 +1,61 @@
+name: Tesztek
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  teszt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Függőségek
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          mkdir -p reports
+
+      - name: Python-tesztek (feldolgozó, ellenőrző, kártyák)
+        id: py
+        continue-on-error: true
+        run: python -m pytest tests --ignore=tests/e2e -q --junitxml=reports/pytest.xml
+
+      - name: JavaScript-tesztek (ismétlési algoritmus)
+        id: js
+        continue-on-error: true
+        run: node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/node.xml "tests/js/*.test.mjs"
+
+      - name: Állapotoldal (első kör)
+        run: python status/build_status.py
+
+      - name: Böngészős tesztek (telefonos és asztali nézet)
+        id: e2e
+        continue-on-error: true
+        run: python -m pytest tests/e2e -q --junitxml=reports/e2e.xml
+
+      - name: Állapotoldal (végleges)
+        run: python status/build_status.py
+
+      - name: Összefoglaló
+        run: python status/summary.py >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: allapot
+          path: |
+            reports/
+            site/status/
+
+      - name: Hibás teszt esetén a futás piros
+        if: steps.py.outcome == 'failure' || steps.js.outcome == 'failure' || steps.e2e.outcome == 'failure'
+        run: |
+          echo "Hibás tesztek: Python=${{ steps.py.outcome }} JS=${{ steps.js.outcome }} böngésző=${{ steps.e2e.outcome }}"
+          exit 1
