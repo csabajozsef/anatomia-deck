@@ -225,7 +225,7 @@ function poseImg(root, slug, o, t) {
     g.style.display = vis ? "" : "none";
     if (!vis) return;
     const ts = [...g.querySelectorAll("tspan")], fs = ts.map((n) => parseFloat(getComputedStyle(n).fontSize));
-    g._w ||= Math.max(...ts.map((n) => n.getComputedTextLength())) + 4;
+    if (g._f !== fontGen) { g._f = fontGen; g._w = Math.max(...ts.map((n) => n.getComputedTextLength())) + 4; }
     items.push({ g, ts, fs, p, want, dot, w: g._w, h: fs.reduce((x, y) => x + y, 0) * 1.06 + 4, last: g._d });
   };
   if (o.marks) [...d.origin, ...d.insertion].forEach((g, j) => {
@@ -254,6 +254,9 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)");
 const T = 2600;
 const ease = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
 let live = null; // egyszerre egy élő ábra van
+// a később megérkező betűtípus más széles: a feliratokat újra kell mérni és rendezni
+let fontGen = 0;
+document.fonts?.addEventListener("loadingdone", () => { fontGen++; live?.show(live.ph); });
 
 export function unmountFigure() {
   if (live?.raf) cancelAnimationFrame(live.raf);
@@ -270,6 +273,7 @@ export function mountFigure(root, slug, o = {}) {
   root.innerHTML = (img ? imgHTML(slug, o) : sketchHTML(slug, o)) + ctl;
   const me = (live = { raf: 0, ph: 0, playing: false });
   const show = (t) => { me.ph = t; if (img) poseImg(root, slug, o, t); else { const [a0, a1] = SK[slug].anim; poseSketch(root, slug, o, o.anim ? a0 + (a1 - a0) * t : 0); } };
+  me.show = show;
   show(o.t || 0);
   if (o.anim) {
     if (img) for (let i = 0; i < D3[slug].n; i++) new Image().src = src3(D3[slug], i);
