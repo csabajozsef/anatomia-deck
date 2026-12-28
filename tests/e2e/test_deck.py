@@ -22,13 +22,17 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 128        # az átnéző lap egyszerre közel száz képet kér
+
+
 @pytest.fixture(scope="module")
 def url(tmp_path_factory):
     d = tmp_path_factory.mktemp("oldal") / "deck"
     shutil.copytree(ROOT / "site", d)
     (d / "data").mkdir()
     shutil.copy(ROOT / "data" / "cards.json", d / "data" / "cards.json")
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(d)))
+    srv = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(d)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{srv.server_port}/"
     srv.shutdown()
@@ -226,7 +230,7 @@ def test_minden_3d_abra_feliratai_elfernek(browser, url):
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         # szélesebb betűvel is férjen el (a gépek alapbetűje eltér)
-        p.route("**/deck.css", lambda r: r.fulfill(content_type="text/css", body=(ROOT / "site/css/deck.css").read_text() + ".ov text{letter-spacing:.06em}"))
+        p.route("**/deck.css", lambda r: r.fulfill(content_type="text/css", body=(ROOT / "site/css/deck.css").read_text() + ".ov text{letter-spacing:.14em}"))
         p.goto(url + "labor/abrak.html")
         p.wait_for_selector("[data-ready]")
         assert p.locator(".row").count() == len(json.loads((ROOT / "site/frames/index.json").read_text()))

@@ -14,6 +14,12 @@ test("a zsúfolt feliratok nem fedik egymást, és a képen maradnak", () => {
   });
 });
 
+test("a kép közepén a széles felirat is a képen marad, és nem takarja a jelölőt", () => {
+  const mark = [345, 345, 375, 375], [b] = place([{ p: [360, 360], w: 520, h: 50, want: [26, -14] }], [mark], 720, 720);
+  assert.ok(b.x0 >= 0 && b.x1 <= 720);
+  assert.equal(over([b.x0, b.y0, b.x1, b.y1], mark), 0);
+});
+
 test("mozgás közben a felirat a jelölt ponttal együtt mozog, nem ugrál", () => {
   const it = { p: [300, 300], w: 100, h: 40, want: [30, 0] };
   const a = place([it], [], 720, 720)[0], c = place([{ ...it, p: [310, 305], last: a.d }], [], 720, 720)[0];

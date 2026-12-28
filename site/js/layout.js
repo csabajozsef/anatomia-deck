@@ -23,8 +23,9 @@ export function place(items, used, W, H, pad = 3) {
   used = used.slice();
   return items.map((it) => {
     const box = ([dx, dy]) => {
-      const left = dx < 0, x = it.p[0] + dx, y = it.p[1] + dy;
-      return [left ? x - it.w : x, y - it.h / 2, left ? x : x + it.w, y + it.h / 2];
+      const y = it.p[1] + dy, x = it.p[0] + dx - (dx < 0 ? it.w : 0);
+      const x0 = Math.max(pad, Math.min(W - pad - it.w, x));   // ami oldalt nem fér ki, a jelölő fölé vagy alá csúszik
+      return [x0, y - it.h / 2, x0 + it.w, y + it.h / 2];
     };
     const inside = (b) => b[0] >= pad && b[1] >= pad && b[2] <= W - pad && b[3] <= H - pad;
     const hit = (b) => used.reduce((s, u) => s + over([b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2], u), 0);
