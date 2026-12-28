@@ -267,14 +267,40 @@ if FLAT:
     cam.location = Vector((-900.0, -170.0, 1090.0))
     cam.rotation_euler = (math.radians(90), 0, math.radians(-90))
 
+def px(p):
+    v = world_to_camera_view(sc, cam, Vector(p)); return [round(v.x * RES, 1), round((1 - v.y) * RES, 1)]
+
+
+def slab_mean(V, lo, hi, axis=2):
+    a, b = V[:, axis].min(), V[:, axis].max()
+    m = (V[:, axis] >= a + (b - a) * lo) & (V[:, axis] <= a + (b - a) * hi)
+    return V[m].mean(0)
+
+
+bpy.context.view_layer.update()
+if os.environ.get('PROJ') == '1':
+    # csak a feliratok horgonypontjai, renderelés nélkül
+    HANDV = np.vstack([REST['hand%d' % i] for i in range(len(HAND))])
+    fixed = {'sca': slab_mean(REST['sca'], 0.35, 0.75), 'cla': REST['cla'].mean(0), 'hum': slab_mean(REST['hum'], 0.3, 0.6),
+             'caput': slab_mean(REST['hum'], 0.9, 1.0), 'cor': OS, 'rib': REST['rib4'].mean(0), 'stb': REST['stb'].mean(0),
+             'cc': REST['cc'].mean(0)}
+    moving = {'rad': slab_mean(REST['rad'], 0.45, 0.65), 'uln': slab_mean(REST['uln'], 0.5, 0.7), 'olec': slab_mean(REST['uln'], 0.97, 1.0),
+              'hand': HANDV.mean(0)}
+    out = {k: [] for k in list(fixed) + list(moving) + ['mus']}
+    for i in range(N):
+        R = Rflex(ANG[i]); I = C + R @ (I0 - C)
+        for k, p in fixed.items(): out[k].append(px(p))
+        for k, p in moving.items(): out[k].append(px(C + R @ (p - C)))
+        out['mus'].append(px(J0 + 0.42 * (I - J0)))
+    json.dump(out, open(os.path.join(OUT, 'labels.json'), 'w'))
+    print('labels ok'); sys.exit(0)
+
 meta = {'n': N, 'ang': ANG, 'res': RES, 'org': [], 'ins': []}
 frames = ONLY or list(range(N))
 for i in frames:
     deg = ANG[i]; pose(deg)
     bpy.context.view_layer.update()
     I = C + Rflex(deg) @ (I0 - C)
-    def px(p):
-        v = world_to_camera_view(sc, cam, Vector(p)); return [round(v.x * RES, 1), round((1 - v.y) * RES, 1)]
     meta['org'].append([px(OL), px(OS)]); meta['ins'].append(px(I))
     sc.render.filepath = os.path.join(OUT, 'f%02d.png' % i)
     bpy.ops.render.render(write_still=True)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anatómia kártyalabor</title>
-<meta name="claude:search" content="Interaktív prototípus anatómiai tanulókártyákhoz: öt kártyaváltozat (felismerés, eredés–tapadás, bökd meg, funkció animációval, tétel-kártya) három izommal próbálható ki. Sematikus csontrudas ábra, kék eredés- és narancs tapadásjelölés, megállítható, csúszkával léptethető ízületi mozgásanimáció. Telefonos és asztali nézet egy oldalon, átkapcsolható. Flashcard, spaced repetition, Anki-szerű kártyaminta.">
+<meta name="claude:search" content="Interaktív prototípus anatómiai tanulókártyákhoz: öt kártyaváltozat (felismerés, eredés–tapadás, bökd meg, funkció animációval, tétel-kártya) három izommal próbálható ki. Sematikus csontrudas ábra, kék eredés- és narancs tapadásjelölés, megállítható, csúszkával léptethető ízületi mozgásanimáció. Minden ábrán magyar és latin csont- és izomfeliratok, alatta jelmagyarázat. Telefonos és asztali nézet egy oldalon, átkapcsolható. Flashcard, spaced repetition, Anki-szerű kártyaminta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -139,6 +139,25 @@ svg .b{fill:var(--bone);stroke:var(--bl);stroke-width:1.6}
 .styn.fb{color:var(--warnt);background:var(--warnb);border-radius:10px;padding:6px 10px}
 svg .gh{opacity:.22}
 svg .bt{font-size:11px;fill:var(--mut)}
+svg .bl{font-size:10.5px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+svg .bl .lt,svg .ml .lt{font-style:italic;fill:var(--mut);font-size:9.5px}
+svg .ld{stroke:var(--bl);stroke-width:.8}
+svg .lp{fill:var(--bl)}
+.ov .bl{font-size:21px;fill:#15181b;stroke:#fff;stroke-width:5px}
+.ov .bl .lt,.ov .pl .lt{font-size:18px;fill:#4a5158}
+.ov .ld{stroke:#4a5158;stroke-width:1.6}
+.ov .lp{fill:#4a5158}
+.ph .ov .bl{font-size:25px}
+.ph .ov .bl .lt,.ph .ov .pl .lt{font-size:21px}
+.leg{margin:8px 12px 0;border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.leg summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-size:15px}
+.lg{padding:0 0 12px}
+.lg h4{margin:8px 0 4px;font-size:13px;color:var(--mut);font-weight:600}
+.li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin:5px 0}
+.li svg{flex:none;width:24px;height:24px}
+.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px;font-size:14px;margin:0;padding:0;list-style:none}
+.ph .pp{grid-template-columns:minmax(0,1fr)}
+.pp i{color:var(--mut)}
 svg .mu{fill:var(--mus);fill-opacity:.9;stroke:var(--musd);stroke-width:1.2}
 svg .mu.ant{fill:var(--ant);stroke:var(--antd);fill-opacity:.85}
 svg .fib{fill:none;stroke:#fff;stroke-opacity:.38;stroke-width:1}
@@ -256,17 +275,26 @@ const R=(p,a)=>{const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[p[0]*c-
 
 const RIGS={
  arm:{piv:[150,244],
-  fixed:`<path class="b" d="M118 28 L162 46 L158 66 L134 142 L110 118 Z"/><path class="b" d="M160 52 q16 -9 23 3 q-6 3 -11 7 Z"/><rect class="b" x="143" y="72" width="14" height="168" rx="7"/><circle class="b" cx="150" cy="72" r="15"/><ellipse class="b" cx="150" cy="242" rx="15" ry="9"/><text class="bt" x="106" y="116" text-anchor="end">lapocka</text><text class="bt" x="137" y="210" text-anchor="end">felkarcsont</text>`,
+  fixed:`<path class="b" d="M118 28 L162 46 L158 66 L134 142 L110 118 Z"/><path class="b" d="M160 52 q16 -9 23 3 q-6 3 -11 7 Z"/><rect class="b" x="143" y="72" width="14" height="168" rx="7"/><circle class="b" cx="150" cy="72" r="15"/><ellipse class="b" cx="150" cy="242" rx="15" ry="9"/>`,
   moving:`<rect class="b" x="-7" y="-2" width="9" height="128" rx="4.5"/><rect class="b" x="0" y="4" width="8" height="122" rx="4"/><circle class="b" cx="-10" cy="-6" r="7"/><ellipse class="b" cx="0" cy="140" rx="11" ry="15"/>`,
   bar:`<circle class="bar" cx="0" cy="140" r="14"/><circle class="barc" cx="0" cy="140" r="4"/>`,
-  arcR:104,
+  arcR:104,miniT:'translate(-30,105) scale(.75)',
+  labels:[{hu:'lapocka',la:'scapula',at:[120,108],pos:[104,112]},{hu:'hollócsőrnyúlvány',la:'processus coracoideus',at:[178,50],pos:[196,20]},
+   {hu:'felkarcsont feje',la:'caput humeri',at:[140,64],pos:[112,46]},{hu:'felkarcsont',la:'humerus',at:[143,186],pos:[132,192]},
+   {hu:'singcsont',la:'ulna',loc:[-4,62],d:[18,0]},{hu:'orsócsont',la:'radius',loc:[5,104],d:[14,0]},
+   {hu:'könyöknyúlvány',la:'olecranon',loc:[-14,-8],d:[-18,-4],skip:'triceps'},{hu:'kéz',la:'manus',loc:[0,140],d:[16,-6]}],
+  parts:[['lapocka','scapula'],['hollócsőrnyúlvány','processus coracoideus'],['felkarcsont','humerus'],['felkarcsont feje','caput humeri'],['orsócsont','radius'],['singcsont','ulna'],['könyöknyúlvány','olecranon'],['kéz','manus']],
   mini:{piv:[64.5,313],
    fixed:`<g class="mini"><rect x="51" y="322" width="10" height="66" rx="5"/><rect x="63" y="322" width="10" height="66" rx="5"/><rect x="50" y="270" width="24" height="56" rx="10"/><circle cx="62" cy="258" r="9"/><rect x="60" y="274" width="9" height="42" rx="4.5"/></g>`,
    moving:`<rect x="-4.5" y="-2" width="9" height="34" rx="4.5"/><circle cx="0" cy="36" r="5"/>`}},
  leg:{piv:[150,236],
-  fixed:`<path class="b" d="M96 30 Q138 10 166 30 L176 56 Q172 66 162 70 L156 92 Q136 114 114 92 Q103 66 96 30 Z"/><circle class="b" cx="150" cy="88" r="13"/><rect class="b" x="143" y="92" width="14" height="136" rx="7"/><ellipse class="b" cx="150" cy="232" rx="16" ry="10"/><text class="bt" x="98" y="66" text-anchor="end">medence</text><text class="bt" x="138" y="196" text-anchor="end">combcsont</text>`,
+  fixed:`<path class="b" d="M96 30 Q138 10 166 30 L176 56 Q172 66 162 70 L156 92 Q136 114 114 92 Q103 66 96 30 Z"/><circle class="b" cx="150" cy="88" r="13"/><rect class="b" x="143" y="92" width="14" height="136" rx="7"/><ellipse class="b" cx="150" cy="232" rx="16" ry="10"/>`,
   moving:`<rect class="b" x="-14" y="10" width="5" height="118" rx="2.5"/><rect class="b" x="-8" y="0" width="15" height="132" rx="7"/><circle class="b" cx="8" cy="20" r="4"/><path class="b" d="M-8 130 L-10 148 L38 152 Q44 144 28 138 L8 130 Z"/>`,
-  bar:'',arcR:108,
+  bar:'',arcR:108,miniT:'translate(72,102) scale(.75)',
+  labels:[{hu:'medence',la:'pelvis',at:[112,58],pos:[94,56]},{hu:'combcsont feje',la:'caput femoris',at:[140,92],pos:[120,112]},
+   {hu:'combcsont',la:'femur',at:[143,168],pos:[132,176]},{hu:'térdkalács',la:'patella',patella:true,d:[12,-12]},
+   {hu:'sípcsont',la:'tibia',loc:[7,80],d:[12,0]},{hu:'szárkapocscsont',la:'fibula',loc:[-14,72],d:[-12,0]},{hu:'lábfej',la:'pes',loc:[24,146],d:[26,-14]}],
+  parts:[['medence','pelvis'],['combcsont','femur'],['combcsont feje','caput femoris'],['térdkalács','patella'],['sípcsont','tibia'],['sípcsont érdessége','tuberositas tibiae'],['szárkapocscsont','fibula'],['lábfej','pes']],
   mini:{piv:[256,370],
    fixed:`<g class="mini"><rect x="240" y="344" width="10" height="50" rx="5"/><rect x="251" y="344" width="10" height="28" rx="5"/><rect x="239" y="302" width="22" height="46" rx="9"/><circle cx="250" cy="292" r="8"/><rect x="247" y="306" width="8" height="36" rx="4"/></g>`,
    moving:`<rect x="-5" y="-1" width="10" height="24" rx="5"/><rect x="-5" y="20" width="15" height="5" rx="2"/>`}}
@@ -275,7 +303,7 @@ const RIGS={
 const MU={
  biceps:{hu:'Kétfejű karizom',lo:'kétfejű karizom',la:'m. biceps brachii',rig:'arm',jt:'váll, könyök, alkar',
   p0:[165,70],side:1,w0:12,tl:30,nm:[[69,279],[69,309]],ins:[7,26],il:[12,4],ia:'start',anim:[0,-120],
-  org:[[157,56,'hosszú fej',157,40,'middle'],[179,57,'rövid fej',191,61,'start']],td:[[157,56],[179,57]],insL:'orsócsont érdessége',
+  org:[[157,56,'hosszú fej',157,40,'middle'],[179,57,'rövid fej',191,61,'start']],td:[[157,56],[179,57]],insL:'orsócsont érdessége',insLa:'tuberositas radii',heads:[['hosszú fej','caput longum'],['rövid fej','caput breve']],
   E:['Hosszú fej: lapocka, a vállízületi árok felett (<i>tuberculum supraglenoidale</i>)','Rövid fej: lapocka hollócsőrnyúlványa (<i>processus coracoideus</i>)'],
   T:['Orsócsont érdessége (<i>tuberositas radii</i>) + bőnye (<i>lacertus fibrosus</i>) az alkarpólyába'],
   F:['Könyökhajlítás (flexio)','Hanyintás (supinatio)','Vállhajlítás (anteflexio)'],
@@ -284,7 +312,7 @@ const MU={
   tetel:{n:6,ex:'Karhajlítás rúddal, állva',ag:'kétfejű karizom (<i>m. biceps brachii</i>)',syn:['karizom (<i>m. brachialis</i>)','karorsói izom (<i>m. brachioradialis</i>)'],ant:['háromfejű karizom (<i>m. triceps brachii</i>)'],antK:'triceps',bar:true}},
  triceps:{hu:'Háromfejű karizom',lo:'háromfejű karizom',la:'m. triceps brachii',rig:'arm',jt:'váll, könyök',
   p0:[139,90],side:-1,w0:12,tl:22,nm:[[60,279],[60,309]],ins:[-10,-6],il:[-12,4],ia:'end',anim:[-120,0],
-  org:[[138,82,'hosszú fej',126,86,'end'],[140,150,'külső és belső fej',128,154,'end']],td:[[138,82]],insL:'könyöknyúlvány',
+  org:[[138,82,'hosszú fej',126,86,'end'],[140,150,'külső és belső fej',128,154,'end']],td:[[138,82]],insL:'könyöknyúlvány',insLa:'olecranon',heads:[['hosszú fej','caput longum'],['külső fej','caput laterale'],['belső fej','caput mediale']],
   E:['Hosszú fej: lapocka, a vállízületi árok alatt (<i>tuberculum infraglenoidale</i>)','Külső és belső fej: a felkarcsont hátsó felszíne'],
   T:['Singcsont könyöknyúlványa (<i>olecranon</i>)'],
   F:['Könyökfeszítés (extensio)','Hosszú fej: vállfeszítés (extensio) is'],
@@ -292,7 +320,7 @@ const MU={
   tetel:{n:5,ex:'Homlokra engedés rúddal',ag:'háromfejű karizom (<i>m. triceps brachii</i>)',syn:['kampóizom (<i>m. anconeus</i>)'],ant:['kétfejű karizom (<i>m. biceps brachii</i>)'],antK:'biceps',bar:true}},
  quad:{hu:'Négyfejű combizom',lo:'négyfejű combizom',la:'m. quadriceps femoris',rig:'leg',jt:'csípő, térd',
   p0:[166,72],side:1,w0:11,tl:0,nm:[[261.5,350],[261.5,369]],ins:[8,20],il:[12,4],ia:'start',anim:[70,0],
-  org:[[173,60,'egyenes combizom',185,54,'start'],[158,140,'vaskos izmok',196,144,'start']],td:[[173,60]],insL:'sípcsont érdessége',
+  org:[[173,60,'egyenes combizom',185,54,'start'],[158,140,'vaskos izmok',196,144,'start']],td:[[173,60]],insL:'sípcsont érdessége',insLa:'tuberositas tibiae',heads:[['egyenes combizom','m. rectus femoris'],['belső, középső, külső vaskos izom','m. vastus medialis, intermedius, lateralis']],
   E:['Egyenes combizom: elülső alsó csípőtövis (<i>spina iliaca anterior inferior</i>)','Belső, középső és külső vaskos izom: a combcsont felszíne'],
   T:['Térdkalácson és térdkalácsszalagon át a sípcsont érdessége (<i>tuberositas tibiae</i>)'],
   F:['Térdfeszítés (extensio)','Egyenes combizom: csípőhajlítás (flexio) is'],
@@ -369,10 +397,8 @@ function figure(o){
  s+=`<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 Z"/></marker></defs>`;
  if(o.ghost)s+=`<g class="gh" transform="${tf(m.anim[0])}">${rig.moving}</g><g class="gh" transform="${tf(m.anim[1])}">${rig.moving}</g>`;
  if(o.arc)s+=`<path class="arc" d="${arcD(rig,m.anim[0],m.anim[1])}" marker-end="url(#ah)"/>`;
- s+=rig.mini.fixed+`<g id="mf" class="mini">${rig.mini.moving}</g>`;
  const nl=(id,k,c)=>{const n=MU[k].nm;return`<line id="${id}" class="nmu${c}" x1="${n[0][0]}" y1="${n[0][1]}" x2="${n[1][0]}" y2="${n[1][1]}" stroke-width="3.5"/>`};
- if(o.ant)s+=nl('nA',o.ant,' ant');
- if(o.mus)s+=nl('nF',o.k,'');
+ s+=`<g transform="${rig.miniT}">`+rig.mini.fixed+`<g id="mf" class="mini">${rig.mini.moving}</g>`+(o.ant?nl('nA',o.ant,' ant'):'')+(o.mus?nl('nF',o.k,''):'')+'</g>';
  s+=rig.fixed;
  s+=`<g id="mv">${rig.moving}${o.bar?rig.bar:''}</g>`;
  if(m.rig==='leg')s+=`<ellipse id="pat" class="b" rx="5" ry="9"/>`;
@@ -384,15 +410,42 @@ function figure(o){
  }
  if(o.mk){
   s+=m.org.map(g=>`<g class="mk org"><circle cx="${g[0]}" cy="${g[1]}" r="7.5"/><text x="${g[0]}" y="${g[1]}">E</text></g><text class="ml" x="${g[3]}" y="${g[4]}" text-anchor="${g[5]}">${g[2]}</text>`).join('');
-  s+=`<g class="mk ins" id="iM"><rect x="-7" y="-7" width="14" height="14" rx="3"/><text x="0" y="0">T</text></g><text class="ml" id="iL" text-anchor="${m.ia}">${m.insL}</text>`;
+  s+=`<g class="mk ins" id="iM"><rect x="-7" y="-7" width="14" height="14" rx="3"/><text x="0" y="0">T</text></g><text class="ml" id="iL" text-anchor="${m.ia}"><tspan>${m.insL}</tspan><tspan class="lt" dy="10.5">${m.insLa}</tspan></text>`;
  }
+ if(!o.nolab)s+=lblSVG(rig.labels.filter(l=>l.skip!==o.k),'v');
  if(o.tap)s+=`<circle class="tapd" cx="${f1(o.tap[0])}" cy="${f1(o.tap[1])}" r="7"/><circle class="barc" cx="${f1(o.tap[0])}" cy="${f1(o.tap[1])}" r="2"/>`;
  return s+'</svg>';
+}
+/* feliratok: magyar név + latin név, vonallal bekötve; a mozgó csontokon a pose() frissíti */
+function lblSVG(list,p){
+ return `<g class="lbls">${list.map((l,j)=>`<g id="${p}L${j}" class="lb"><line class="ld"/><circle class="lp" r="${p==='v'?1.8:3.5}"/><text class="bl"><tspan class="hu">${l.hu}</tspan><tspan class="lt">${l.la}</tspan></text></g>`).join('')}</g>`;
+}
+function placeLbl(id,at,pos,vb,vh,lh){
+ const g=document.getElementById(id);if(!g)return;
+ const out=!at||at[0]<0||at[1]<0||at[0]>vb||at[1]>vh;g.style.display=out?'none':'';if(out)return;
+ const t=g.querySelector('text'),ts=t.querySelectorAll('tspan'),cw=lh*.52,w=Math.max(ts[0].textContent.length,ts[1].textContent.length*.9)*cw;
+ let x=pos[0],y=pos[1],anc=x<at[0]?'end':'start';
+ if(anc==='end'&&x-w<2){anc='start';x=Math.max(2,at[0]+Math.abs(pos[0]-at[0]))}
+ if(anc==='start'&&x+w>vb-2){anc='end';x=Math.min(vb-2,at[0]-Math.abs(pos[0]-at[0]))}
+ y=Math.max(lh,Math.min(vh-lh*1.1,y));
+ t.setAttribute('text-anchor',anc);ts[0].setAttribute('x',f1(x));ts[0].setAttribute('y',f1(y));ts[1].setAttribute('x',f1(x));ts[1].setAttribute('y',f1(y+lh*.95));
+ const ln=g.querySelector('line'),ex=x+(anc==='end'?lh*.25:-lh*.25);
+ ln.setAttribute('x1',f1(at[0]));ln.setAttribute('y1',f1(at[1]));ln.setAttribute('x2',f1(ex));ln.setAttribute('y2',f1(y-lh*.3));
+ const c=g.querySelector('circle');c.setAttribute('cx',f1(at[0]));c.setAttribute('cy',f1(at[1]));
+}
+function poseLabels(rig,a,k){
+ rig.labels.filter(l=>l.skip!==k).forEach((l,j)=>{
+  let at,pos;
+  if(l.at){at=l.at;pos=l.pos}
+  else if(l.patella){at=pat(a);pos=[at[0]+l.d[0],at[1]+l.d[1]]}
+  else{at=W(rig,l.loc,a);pos=W(rig,[l.loc[0]+l.d[0],l.loc[1]+l.d[1]],a)}
+  placeLbl('vL'+j,at,pos,300,400,10.5);
+ });
 }
 /* képkockás ábra (3. és 4. stílus): renderelt kép + SVG réteg a jelölőkkel */
 function imgFigure(o,set){
  const md=META[set],m=MU.biceps,i0=0,mini=RIGS.arm.mini;
- const mt=set==='flat'?'translate(-62,80) scale(1.55)':'translate(560,80) scale(1.55)';
+ const mt=set==='flat'?'translate(575,153) scale(1.4)':'translate(570,-327) scale(1.4)';
  let g='';
  if(o.ghost)g+=`<img class="gst" src="${frameSrc(set,0)}" alt=""><img class="gst" src="${frameSrc(set,N3-1)}" alt="">`;
  let s=`<div class="pf${o.tapme?' tapme':''}">${g} <img class="cur" id="pfi" src="${o.tapme?`frames/${set}-bare/f00.webp`:frameSrc(set,i0)}" alt="Kétfejű karizom a csontvázon, ${set==='flat'?'oldalnézetből':'3/4-es nézetből'}"><svg class="ov" id="fig" viewBox="0 0 720 720" aria-hidden="true">`;
@@ -400,10 +453,24 @@ function imgFigure(o,set){
  if(o.mk){
   const lb=['hosszú fej','rövid fej'];
   s+=md.org[0].map((p,j)=>`<g class="mk org"><circle cx="${p[0]}" cy="${p[1]}" r="14"/><text x="${p[0]}" y="${p[1]}">E</text></g> <text class="pl" x="${p[0]+(j?22:-22)}" y="${p[1]-18}" text-anchor="${j?'start':'end'}">${lb[j]}</text>`).join('');
-  s+=`<g class="mk ins" id="iM"><rect x="-13" y="-13" width="26" height="26" rx="5"/><text x="0" y="0">T</text></g><text class="pl" id="iL">orsócsont érdessége</text>`;
+  s+=`<g class="mk ins" id="iM"><rect x="-13" y="-13" width="26" height="26" rx="5"/><text x="0" y="0">T</text></g><text class="pl" id="iL"><tspan>orsócsont érdessége</tspan><tspan class="lt" dy="23">tuberositas radii</tspan></text>`;
  }
+ if(!o.tapme)s+=lblSVG(LBL3[set].filter(l=>o.mus||l.k!=='mus'),'iL3');
  if(o.tap)s+=`<circle class="tapd" cx="${f1(o.tap[0])}" cy="${f1(o.tap[1])}" r="12" fill="none" stroke-width="3"/>`;
  return s+'</svg></div>';
+}
+const LAB3={"shaded":{"sca":[[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3],[292.2,153.3]],"cla":[[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0],[367.5,98.0]],"hum":[[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7],[252.4,292.7]],"caput":[[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3],[284.5,127.3]],"cor":[[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7],[320.9,116.7]],"rib":[[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4],[348.1,191.4]],"stb":[[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6],[491.4,217.6]],"cc":[[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5],[404.6,409.5]],"rad":[[232.0,554.2],[242.3,555.5],[252.3,554.7],[262.0,551.8],[271.1,546.7],[279.4,539.6],[286.7,530.5],[292.9,519.4],[297.8,506.7],[301.4,492.4],[303.4,477.0],[303.9,460.5],[302.8,443.5],[300.1,426.3],[296.0,409.1],[290.3,392.5],[283.4,376.6]],"uln":[[239.4,522.9],[247.7,524.7],[255.8,524.9],[263.7,523.5],[271.2,520.4],[278.1,515.6],[284.3,509.3],[289.8,501.5],[294.2,492.2],[297.7,481.8],[300.0,470.3],[301.1,457.9],[301.1,445.0],[299.8,431.7],[297.3,418.4],[293.6,405.2],[288.9,392.5]],"olec":[[237.4,417.7],[237.1,419.5],[237.1,421.4],[237.1,423.4],[237.4,425.3],[237.8,427.3],[238.4,429.3],[239.1,431.1],[239.9,432.9],[240.9,434.5],[242.0,436.0],[243.2,437.3],[244.5,438.4],[245.8,439.3],[247.1,440.0],[248.4,440.3],[249.8,440.5]],"hand":[[261.8,769.7],[290.6,775.2],[319.5,775.0],[347.9,768.7],[375.1,755.9],[400.4,736.3],[423.2,709.9],[442.7,676.7],[458.1,637.4],[468.9,592.4],[474.4,542.9],[474.3,490.0],[468.5,435.2],[457.0,380.1],[440.2,326.4],[418.6,275.6],[392.9,229.1]],"mus":[[269.7,322.3],[271.6,321.7],[273.4,320.7],[275.0,319.3],[276.5,317.5],[277.7,315.5],[278.8,313.1],[279.6,310.6],[280.1,307.8],[280.4,304.9],[280.4,301.8],[280.2,298.8],[279.6,295.7],[278.8,292.7],[277.8,289.8],[276.5,287.1],[275.1,284.7]]},"flat":{"sca":[[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6],[200.1,117.6]],"cla":[[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4],[276.6,55.4]],"hum":[[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8],[237.3,254.8]],"caput":[[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1],[248.2,82.1]],"cor":[[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1],[267.5,72.1]],"rib":[[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9],[251.9,158.9]],"stb":[[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2],[380.1,185.2]],"cc":[[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0],[350.9,388.0]],"rad":[[257.9,531.1],[274.9,527.2],[291.2,521.1],[306.6,512.9],[320.7,502.8],[333.5,491.0],[344.5,477.5],[353.8,462.8],[361.0,446.9],[366.1,430.3],[369.0,413.1],[369.6,395.7],[368.0,378.3],[364.1,361.3],[358.0,345.0],[349.9,329.6],[339.8,315.4]],"uln":[[246.4,505.1],[260.0,503.1],[273.3,499.4],[286.0,493.9],[297.9,486.9],[308.8,478.3],[318.4,468.4],[326.7,457.4],[333.5,445.3],[338.6,432.4],[342.1,419.0],[343.7,405.3],[343.5,391.4],[341.6,377.7],[337.9,364.4],[332.4,351.7],[325.4,339.8]],"olec":[[223.4,394.8],[222.9,397.0],[222.7,399.2],[222.8,401.4],[223.2,403.5],[223.9,405.7],[224.8,407.7],[226.0,409.5],[227.4,411.2],[229.0,412.7],[230.8,414.0],[232.8,415.0],[234.8,415.8],[237.0,416.2],[239.2,416.4],[241.4,416.3],[243.6,416.0]],"hand":[[323.3,753.9],[368.7,739.4],[411.8,719.1],[451.9,693.3],[488.3,662.5],[520.4,627.1],[547.6,587.9],[569.5,545.5],[585.6,500.6],[595.8,453.9],[599.8,406.3],[597.5,358.6],[589.1,311.6],[574.6,266.1],[554.3,222.9],[528.6,182.7],[497.9,146.2]],"mus":[[259.5,284.1],[262.5,282.9],[265.3,281.3],[267.9,279.3],[270.2,277.1],[272.2,274.5],[273.8,271.7],[275.1,268.7],[275.9,265.6],[276.4,262.4],[276.4,259.1],[276.0,255.9],[275.2,252.7],[274.0,249.7],[272.4,246.9],[270.4,244.3],[268.1,242.0]]}};
+const LBL3={
+ shaded:[{k:'cla',hu:'kulcscsont',la:'clavicula',pos:[470,40]},{k:'sca',hu:'lapocka',la:'scapula',pos:[178,208]},{k:'caput',hu:'felkarcsont feje',la:'caput humeri',pos:[210,150]},
+  {k:'cor',hu:'hollócsőrnyúlvány',la:'processus coracoideus',pos:[400,178]},{k:'hum',hu:'felkarcsont',la:'humerus',pos:[178,300]},{k:'mus',hu:'kétfejű karizom',la:'m. biceps brachii',pos:[330,302]},
+  {k:'rib',hu:'bordák',la:'costae',pos:[480,372]},{k:'stb',hu:'szegycsont',la:'sternum',pos:[560,232]},{k:'cc',hu:'bordaporcok',la:'cartilagines costales',pos:[498,452]},
+  {k:'rad',hu:'orsócsont',la:'radius',d:[60,10]},{k:'uln',hu:'singcsont',la:'ulna',d:[-60,15]},{k:'olec',hu:'könyöknyúlvány',la:'olecranon',d:[-60,30]},{k:'hand',hu:'kéz csontjai',la:'ossa manus',d:[110,45]}],
+ flat:[{k:'cla',hu:'kulcscsont',la:'clavicula',pos:[400,95]},{k:'sca',hu:'lapocka',la:'scapula',pos:[150,192]},{k:'caput',hu:'felkarcsont feje',la:'caput humeri',pos:[200,124]},
+  {k:'cor',hu:'hollócsőrnyúlvány',la:'processus coracoideus',pos:[400,162]},{k:'hum',hu:'felkarcsont',la:'humerus',pos:[190,262]},{k:'mus',hu:'kétfejű karizom',la:'m. biceps brachii',pos:[320,282]},
+  {k:'rad',hu:'orsócsont',la:'radius',d:[50,10]},{k:'uln',hu:'singcsont',la:'ulna',d:[-70,40]},{k:'olec',hu:'könyöknyúlvány',la:'olecranon',d:[-60,50]},{k:'hand',hu:'kéz csontjai',la:'ossa manus',d:[30,-20]}]
+};
+function poseLabels3(set,i){
+ LBL3[set].forEach((l,j)=>{const at=LAB3[set][l.k][i];const pos=l.pos||[at[0]+l.d[0],at[1]+l.d[1]];placeLbl('iL3L'+j,at,pos,720,720,21)});
 }
 function poseImg(a){
  const set=cur.img,md=META[set],deg=Math.max(0,Math.min(120,-a)),i=Math.round(deg/120*(N3-1));
@@ -412,7 +479,8 @@ function poseImg(a){
  const n=document.getElementById('nF');if(n){const r=setM('_','_','_','biceps',-ANG3[i]);n.setAttribute('stroke-width',f1(Math.max(1.5,Math.min(7,3.5*Math.pow(r,1.6)))))}
  if(cur.mk){const p=md.ins[i],g=document.getElementById('iM'),l=document.getElementById('iL');
   if(g)g.setAttribute('transform',`translate(${p[0]},${p[1]})`);
-  if(l){const left=false;l.setAttribute('x',p[0]+(left?-22:22));l.setAttribute('y',p[1]+36);l.setAttribute('text-anchor',left?'end':'start')}}
+  if(l){l.setAttribute('x',p[0]+22);l.setAttribute('y',p[1]+36);l.setAttribute('text-anchor','start');l.querySelectorAll('tspan').forEach(t=>t.setAttribute('x',p[0]+22))}}
+ if(!cur.bare)poseLabels3(set,i);
 }
 function stripHTML(fig){
  const cap=['Kiinduló helyzet','Félút','Véghelyzet'];
@@ -423,8 +491,8 @@ function fillStrip(fig){
  const box=document.getElementById('stripv');if(!box)return;const m=MU[S.m];
  const angs=[m.anim[0],(m.anim[0]+m.anim[1])/2,m.anim[1]];
  box.querySelectorAll('.slot').forEach((sl,j)=>{
-  sl.innerHTML=figure({k:S.m,mus:fig.mus,ant:fig.ant,bar:fig.bar});
-  cur={k:S.m,mus:fig.mus,ant:fig.ant};pose(angs[j]);
+  sl.innerHTML=figure({k:S.m,mus:fig.mus,ant:fig.ant,bar:fig.bar,nolab:true});
+  cur={k:S.m,mus:fig.mus,ant:fig.ant,nolab:true};pose(angs[j]);
   sl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
  });
 }
@@ -440,7 +508,8 @@ function pose(a){
  if(cur.ant)sw('nA',setM('mA',null,'tA',cur.ant,a));
  if(cur.mk){const i=W(rig,m.ins,a),g=document.getElementById('iM'),l=document.getElementById('iL');
   if(g)g.setAttribute('transform',`translate(${f2(i)})`);
-  if(l){l.setAttribute('x',f1(i[0]+m.il[0]));l.setAttribute('y',f1(i[1]+m.il[1]))}}
+  if(l){l.setAttribute('x',f1(i[0]+m.il[0]));l.setAttribute('y',f1(i[1]+m.il[1]));l.querySelectorAll('tspan').forEach(t=>t.setAttribute('x',f1(i[0]+m.il[0])))}}
+ if(!cur.nolab)poseLabels(rig,a,cur.k);
 }
 
 /* animáció */
@@ -464,6 +533,45 @@ RM.addEventListener('change',()=>{if(RM.matches)setPlay(false)});
 /* kártya */
 const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 const ansEO=m=>`<div class="ans"><h3><span class="sw o">E</span>Eredés</h3>${li(m.E)}<h3><span class="sw i">T</span>Tapadás</h3>${li(m.T)}</div>`;
+/* jelmagyarázat: mit jelentenek az ábra elemei, és mi minek a neve */
+let legOpen=null;
+const ICON={
+ org:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="var(--org)"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">E</text></svg>',
+ ins:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="var(--ins)"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1a">T</text></svg>',
+ mus:'<svg viewBox="0 0 24 24"><path d="M4 12 C6 3 18 3 20 12 C18 20 6 20 4 12Z" fill="var(--mus)"/></svg>',
+ ant:'<svg viewBox="0 0 24 24"><path d="M4 12 C6 3 18 3 20 12 C18 20 6 20 4 12Z" fill="var(--ant)"/></svg>',
+ ten:'<svg viewBox="0 0 24 24"><path d="M3 12 H21" stroke="#dfa192" stroke-width="5" stroke-linecap="round"/></svg>',
+ bone:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" fill="var(--bone)" stroke="var(--bl)" stroke-width="1.5"/></svg>',
+ arc:'<svg viewBox="0 0 24 24"><path d="M4 18 A14 14 0 0 1 18 5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M15 3 L20 5 L16 9Z" fill="var(--ink)"/></svg>',
+ gh:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" fill="var(--bone)" stroke="var(--bl)" stroke-width="1.5" opacity=".35"/></svg>',
+ mini:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3" fill="var(--bone)" stroke="var(--bl)"/><rect x="9" y="9" width="6" height="8" rx="2" fill="var(--bone)" stroke="var(--bl)"/><rect x="9" y="17" width="2.5" height="6" rx="1" fill="var(--bone)" stroke="var(--bl)"/><rect x="12.5" y="17" width="2.5" height="6" rx="1" fill="var(--bone)" stroke="var(--bl)"/><path d="M15 10 L15 15" stroke="var(--mus)" stroke-width="2"/></svg>',
+ lbl:'<svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2" fill="var(--bl)"/><path d="M5 17 L14 8" stroke="var(--bl)"/><path d="M14 8 H22" stroke="var(--ink)" stroke-width="2"/></svg>',
+ strip:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="6" height="12" rx="1.5" fill="none" stroke="var(--bl)"/><rect x="9" y="6" width="6" height="12" rx="1.5" fill="none" stroke="var(--bl)"/><rect x="16" y="6" width="6" height="12" rx="1.5" fill="none" stroke="var(--bl)"/></svg>'
+};
+const PARTS3={
+ common:[['lapocka','scapula'],['hollócsőrnyúlvány','processus coracoideus'],['kulcscsont','clavicula'],['felkarcsont','humerus'],['felkarcsont feje','caput humeri'],['orsócsont','radius'],['singcsont','ulna'],['könyöknyúlvány','olecranon'],['kéz csontjai','ossa manus']],
+ shaded:[['bordák','costae'],['bordaporcok','cartilagines costales'],['szegycsont','sternum'],['hátcsigolyák','vertebrae thoracicae']]
+};
+function legendHTML(st,set,fig,m){
+ const tt=m.tetel,isT=S.v==='tetel',li=(ic,t)=>`<div class="li">${ICON[ic]}<span>${t}</span></div>`;
+ let sy='';
+ if(st==='s2')sy+=li('strip','Három kocka balról jobbra: kiinduló helyzet, félút, véghelyzet. A mozgást az egymás utáni képek mutatják.');
+ sy+=li('org','<b>E – eredés</b> (<i>origo</i>): innen indul az izom. Mozgás közben helyben marad.');
+ sy+=li('ins','<b>T – tapadás</b> (<i>insertio</i>): ide tapad az izom. A mozgó csonttal együtt mozog.');
+ sy+=li('mus',isT?`<b>Piros: agonista</b> – ${tt.ag}`:`<b>Piros: a kártya izma</b> – ${m.lo} (<i>${m.la}</i>). Összehúzódáskor rövidül és vastagszik.`);
+ if(isT&&st!=='s3'&&st!=='s4'&&tt.antK)sy+=li('ant',`<b>Lila: antagonista</b> – ${tt.ant.join(', ')}. A mozgás közben megnyúlik.`);
+ sy+=li('ten','<b>Világos rózsaszín: ín</b> (<i>tendo</i>). A hossza nem változik, csak az izomhas rövidül.');
+ sy+=li('bone',st==='s1'||(st==='s2'&&!set)?'<b>Szürke: csont</b>, egyszerűsített rúdként (vázlat, nem valódi forma).':st==='s3'?'<b>Szürke vonalas rajz: csont</b>, valódi formában oldalnézetből (BodyParts3D-modell).':'<b>Szürke, árnyalt: csont</b>, valódi formában 3/4-es nézetből (BodyParts3D-modell).');
+ if(st==='s1'&&fig.arc)sy+=li('arc','<b>Szaggatott ív nyíllal</b>: a mozgás iránya.');
+ if(fig.ghost&&st!=='s2')sy+=li('gh','<b>Halvány alak</b>: a kiinduló és a véghelyzet állóképe.');
+ if(st!=='s2')sy+=li('mini','<b>Kis egész alakos figura</b>: ugyanaz a mozgás az egész testen; rajta is csak a vizsgált izom színes.');
+ if(st!=='s2')sy+=li('lbl','<b>Bekötött felirat</b>: felül a magyar, alatta dőlten a latin név.');
+ const rig=RIGS[m.rig];
+ const parts=(set?[...PARTS3.common,...(set==='shaded'?PARTS3.shaded:[])]:rig.parts);
+ const pp=`<ul class="pp">${[...m.heads.map(h=>[`${m.lo}: ${h[0]}`,h[1]]),...parts].map(p=>`<li>${p[0]} / <i>${p[1]}</i></li>`).join('')}</ul>`;
+ const open=legOpen===null?S.mode==='dt':legOpen;
+ return `<details class="leg" id="leg"${open?' open':''}><summary>Mit látsz az ábrán?</summary><div class="lg"><h4>Jelek és színek</h4>${sy}<h4>Az ábra részei</h4>${pp}</div></details>`;
+}
 function render(){
  stop();
  const m=MU[S.m],v=S.v,back=S.side==='back',tt=m.tetel;
@@ -493,7 +601,9 @@ function render(){
  if(set)preload(set);
  const figH=st==='s2'?stripHTML(fig):set?imgFigure(fig,set):`<div class="fig${fig.tapme?' tapme':''}">${figure(fig)}</div>`;
  const c2=st==='s2'?'':c;
- $('#card').innerHTML=`<div class="face"><div class="top">${tags}</div>${figH}<div class="txt">${txt}</div>${c2}${foot}</div>`;
+ const legH=legendHTML(st,set||(st==='s2'&&S.m==='biceps'&&S.v!=='tetel'?'shaded':''),fig,m);
+ $('#card').innerHTML=`<div class="face"><div class="top">${tags}</div>${figH}${legH}<div class="txt">${txt}</div>${c2}${foot}</div>`;
+ const lg=$('#leg');if(lg)lg.ontoggle=()=>{legOpen=lg.open};
  const sn=$('#styn');sn.textContent=E.fb||STY[st].d+(set?' Csont- és izommodellek: BodyParts3D (© DBCLS, CC BY-SA 2.1 JP); az izom alakváltozása egyszerűsített modell.':'');sn.className='styn'+(E.fb?' fb':'');
  if(st==='s2'){fillStrip(fig);cur={k:S.m};fig.anim=false}
  else{cur={k:S.m,mus:fig.mus,mk:fig.mk,ant:fig.ant,anim:fig.anim,img:set,bare:!!fig.tapme};
