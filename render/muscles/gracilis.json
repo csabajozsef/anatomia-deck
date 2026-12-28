@@ -1,0 +1,55 @@
+{
+ "muscle": "m. gracilis",
+ "hu": "Karcsú izom",
+ "motion_hu": "combközelítés (addukció)",
+ "motion": {
+  "hip_abd": [
+   32,
+   -4
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "karcsú izom",
+   "la": "m. gracilis",
+   "models": [
+    "FMA43883"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "tib"
+   ],
+   "org_hu": "szeméremcsont",
+   "org_la": "os pubis",
+   "ins_hu": "sípcsonti érdesség (háromosztatú ín)",
+   "ins_la": "pes anserinus",
+   "tendon": [
+    0,
+    0.78
+   ],
+   "limits": {
+    "insertion_z": [
+     0,
+     385
+    ]
+   }
+  }
+ ],
+ "camera": {
+  "az": 5,
+  "el": 6,
+  "name": "3/4-es nézet elölről"
+ },
+ "mini_on": "thigh"
+}

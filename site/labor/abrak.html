@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-s ábrák átnézése – Anatómia deck</title>
+<link rel="stylesheet" href="../css/deck.css">
+<style>
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .row { border-top: 1px solid #8886; padding: 16px 0; }
+  .row h2 { margin: 0 0 4px; font-size: 1.15rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair h3 { margin: 6px 0; font-size: .9rem; font-weight: 600; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>3D-s ábrák átnézése</h1>
+<p>Izmonként a mozgás eleje és vége, alatta a kártya szövege. Azt nézd, hogy az E (eredés) és a T (tapadás) jel oda mutat-e, amit a kártya ír. A pipa csak ezen az eszközön marad meg. <b id="cnt"></b></p>
+<div id="list"></div>
+<p>Modellek: BodyParts3D, © DBCLS, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 JP</a>; a képek ebből renderelt, azonos licencű származékok.</p>
+</main>
+<script type="module">
+import { loadFigures, mountFigure } from "../js/figure.js";
+const KEY = "anatomia-abrak-ok", ok = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const slugs = await (await fetch("../frames/index.json")).json();
+const cards = await fetch("../data/cards.json").then((r) => r.json()).then((d) => d.cards).catch(() => []);
+await loadFigures("../frames/");
+const text = (id) => (cards.find((c) => c.id === id)?.back.items || []).join("; ").replace(/\*/g, "") || "– (még nincs kártya)";
+const count = () => { document.querySelector("#cnt").textContent = `Átnézve: ${slugs.filter((s) => ok.has(s)).length} / ${slugs.length}`; };
+for (const s of slugs) {
+  const d = document.createElement("section");
+  d.className = "row"; d.id = s;
+  d.innerHTML = `<h2></h2><label><input type="checkbox"> rendben</label><p class="tx"></p><div class="pair"></div>`;
+  const pair = d.querySelector(".pair");
+  document.querySelector("#list").append(d);
+  const fig = await (await fetch(`../frames/${s}/figure.json`)).json();
+  d.querySelector("h2").textContent = `${fig.hu} (${fig.muscle})`;
+  d.querySelector(".tx").textContent = `Eredés: ${text(s + ":origin")} · Tapadás: ${text(s + ":insertion")}`;
+  for (const [t, cap] of fig.static ? [[0, "állókép"]] : [[0, "a mozgás eleje"], [1, `a mozgás vége: ${fig.motion}`]]) {
+    const b = document.createElement("div");
+    b.innerHTML = `<h3></h3><div class="fg"></div>`;
+    b.querySelector("h3").textContent = cap;
+    pair.append(b);
+    mountFigure(b.querySelector(".fg"), s, { marks: true, t });
+  }
+  const cb = d.querySelector("input");
+  cb.checked = ok.has(s);
+  cb.onchange = () => { ok[cb.checked ? "add" : "delete"](s); localStorage.setItem(KEY, JSON.stringify([...ok])); count(); };
+}
+count();
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

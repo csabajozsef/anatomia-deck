@@ -1,0 +1,51 @@
+{
+ "muscle": "m. pectoralis minor",
+ "hu": "Kis mellizom",
+ "motion_hu": "a lapocka előre- és lehúzása",
+ "motion": {
+  "scap_pro": [
+   -5,
+   10
+  ],
+  "scap_elev": [
+   4,
+   -10
+  ]
+ },
+ "pose": {
+  "scap_only": 1
+ },
+ "bones": [
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "kis mellizom",
+   "la": "m. pectoralis minor",
+   "models": [
+    "FMA13375"
+   ],
+   "origin": [
+    "r3",
+    "r4",
+    "r5"
+   ],
+   "insertion": [
+    "sca"
+   ],
+   "org_hu": "3–5. borda",
+   "org_la": "costae III–V",
+   "ins_hu": "hollócsőrnyúlvány",
+   "ins_la": "processus coracoideus"
+  }
+ ],
+ "camera": {
+  "az": 30,
+  "el": 12,
+  "name": "3/4-es nézet elölről",
+  "fill": 0.5
+ },
+ "mini_on": "chest"
+}

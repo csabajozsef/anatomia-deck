@@ -1,0 +1,55 @@
+{
+ "muscle": "m. peroneus brevis",
+ "hu": "Rövid szárkapocsizom",
+ "motion_hu": "talp felé hajlítás (plantárflexió)",
+ "motion": {
+  "plantar": [
+   -15,
+   35
+  ]
+ },
+ "bones": [
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "rövid szárkapocsizom",
+   "la": "m. peroneus brevis",
+   "models": [
+    "FMA22554"
+   ],
+   "origin": [
+    "fib"
+   ],
+   "insertion": [
+    "mt5"
+   ],
+   "org_hu": "szárkapocscsont",
+   "org_la": "fibula",
+   "ins_hu": "V. lábközépcsont",
+   "ins_la": "os metatarsale V",
+   "limits": {
+    "origin_z": [
+     120,
+     400
+    ]
+   },
+   "tendon": [
+    0,
+    0.6
+   ]
+  }
+ ],
+ "camera": {
+  "az": 100,
+  "el": 5,
+  "name": "oldalnézet",
+  "focus": [
+   "mts"
+  ]
+ },
+ "mini_on": "shank"
+}

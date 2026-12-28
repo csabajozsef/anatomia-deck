@@ -1,0 +1,39 @@
+{
+ "muscle": "m. transversus abdominis",
+ "hu": "Haránt hasizom",
+ "motion_hu": "",
+ "static": true,
+ "bones": [
+  "thorax",
+  "L",
+  "sac",
+  "hip"
+ ],
+ "heads": [
+  {
+   "hu": "haránt hasizom",
+   "la": "m. transversus abdominis",
+   "models": [
+    "FMA22344"
+   ],
+   "origin": [
+    "ribs",
+    "cc",
+    "hip"
+   ],
+   "insertion": [
+    "@linea"
+   ],
+   "org_hu": "7–12. borda, csípőtaraj, ágyéki-háti pólya",
+   "org_la": "costae VII–XII, crista iliaca",
+   "ins_hu": "fehér vonal",
+   "ins_la": "linea alba"
+  }
+ ],
+ "camera": {
+  "az": 45,
+  "el": 8,
+  "name": "3/4-es nézet elölről"
+ },
+ "mini_on": "belly"
+}

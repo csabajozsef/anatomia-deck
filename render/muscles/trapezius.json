@@ -1,0 +1,85 @@
+{
+ "muscle": "m. trapezius",
+ "hu": "Csuklyásizom",
+ "motion_hu": "a lapocka emelése",
+ "motion": {
+  "scap_elev": [
+   0,
+   30
+  ]
+ },
+ "pose": {
+  "scap_only": 1
+ },
+ "bones": [
+  "occ",
+  "C",
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "felső rostok",
+   "la": "pars descendens",
+   "models": [
+    "FMA33586"
+   ],
+   "origin": [
+    "occ",
+    "C"
+   ],
+   "insertion": [
+    "cla",
+    "sca"
+   ],
+   "org_hu": "tarkó",
+   "org_la": "os occipitale",
+   "ins_hu": "kulcscsont oldalsó harmada",
+   "ins_la": "clavicula"
+  },
+  {
+   "hu": "középső rostok",
+   "la": "pars transversa",
+   "models": [
+    "FMA33584"
+   ],
+   "origin": [
+    "T",
+    "C"
+   ],
+   "insertion": [
+    "sca",
+    "cla"
+   ],
+   "org_hu": "hátcsigolyák tövisnyúlványai",
+   "org_la": "processus spinosi",
+   "ins_hu": "lapockacsont",
+   "ins_la": "scapula"
+  },
+  {
+   "hu": "alsó rostok",
+   "la": "pars ascendens",
+   "models": [
+    "FMA33581"
+   ],
+   "origin": [
+    "T"
+   ],
+   "insertion": [
+    "sca"
+   ],
+   "org_hu": "a 12. hátcsigolyáig",
+   "org_la": "processus spinosi",
+   "ins_hu": "lapockacsont",
+   "ins_la": "scapula",
+   "tol": 6
+  }
+ ],
+ "camera": {
+  "az": 165,
+  "el": 10,
+  "name": "3/4-es nézet hátulról"
+ },
+ "mini_on": "neck"
+}

@@ -55,14 +55,14 @@ Az állapotoldal (`/status/`) ezt a fájlt olvassa: a `- [x]` / `- [ ]` sorokbó
 ## 3. 3D-s ábrák
 
 - [x] Bicepsz kézzel beállítva (kártyalabor), beállításai: `render/muscles/biceps-brachii.json`
-- [ ] `render/scene.py` általánosítása: beállítófájlból dolgozik (modellek, ízület, mozgás, kamera, izomtípus)
-- [ ] Legyező alakú izommodell (nagy mellizom, széles hátizom, deltaizom, farizmok)
-- [ ] Több csont együttmozgatása (gerinc, lapocka) a törzs- és lapockaizmokhoz
-- [ ] Beállítófájl minden izomhoz (45)
-- [ ] Renderelő workflow: a beállítófájl változására a GitHub gépe renderel
+- [x] `render/scene.py` általánosítása: beállítófájlból dolgozik (modellek, ízület, mozgás, kamera, izomtípus)
+- [x] Legyező alakú izommodell (nagy mellizom, széles hátizom, deltaizom, farizmok)
+- [x] Több csont együttmozgatása (gerinc, lapocka) a törzs- és lapockaizmokhoz
+- [x] Beállítófájl minden izomhoz (44: a két még hiányzó kártyához, a nagy farizomhoz és az egyenes hasizomhoz is)
+- [ ] Renderelő workflow (`render.yml` megvan; képet a GitHub gépén még nem renderelt): a beállítófájl változására a GitHub gépe renderel
 - [x] Magyar–latin feliratok és jelmagyarázat mind a négy rajzstílusban (kártyalabor)
-- [ ] Feliratok kiszámítása minden izom 3D-s nézetéhez (a renderelő workflow része)
-- [ ] Áttekintő lap izmonként (kezdő/véghelyzet, jelölők) az ellenőrzéshez
+- [x] Feliratok kiszámítása minden izom 3D-s nézetéhez, ütközésmentes elrendezéssel (`site/js/layout.js`)
+- [x] Áttekintő lap izmonként (kezdő/véghelyzet, jelölők) az ellenőrzéshez: `/labor/abrak.html`
 - [ ] Mind a 45 izom átnézve (Csaba)
 
 ## 4. Élesítés

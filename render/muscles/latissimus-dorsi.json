@@ -1,0 +1,57 @@
+{
+ "muscle": "m. latissimus dorsi",
+ "hu": "Széles hátizom",
+ "motion_hu": "a felemelt kar lehúzása (addukció)",
+ "motion": {
+  "sh_abd": [
+   78,
+   4
+  ],
+  "scap_up": [
+   10,
+   0
+  ]
+ },
+ "bones": [
+  "C",
+  "girdle",
+  "arm",
+  "thorax",
+  "L",
+  "sac",
+  "hip"
+ ],
+ "heads": [
+  {
+   "hu": "széles hátizom",
+   "la": "m. latissimus dorsi",
+   "models": [
+    "FMA13358"
+   ],
+   "origin": [
+    "T",
+    "L",
+    "sac",
+    "hip",
+    "ribs"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "hát- és ágyékcsigolyák, keresztcsont, csípőtaraj",
+   "org_la": "T7–L5, sacrum, crista iliaca",
+   "ins_hu": "bicepszín-árok belső széle",
+   "ins_la": "crista tuberculi minoris",
+   "tol": 6,
+   "origin_mark": [
+    "T"
+   ]
+  }
+ ],
+ "camera": {
+  "az": 155,
+  "el": 8,
+  "name": "3/4-es nézet hátulról"
+ },
+ "mini_on": "back"
+}

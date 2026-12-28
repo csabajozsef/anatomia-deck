@@ -1,0 +1,43 @@
+{
+ "muscle": "m. obliquus externus abdominis",
+ "hu": "Külső ferde hasizom",
+ "motion_hu": "törzsfordítás az ellenkező oldalra",
+ "motion": {
+  "spine_rot": [
+   0,
+   -32
+  ]
+ },
+ "bones": [
+  "thorax",
+  "L",
+  "sac",
+  "hip"
+ ],
+ "heads": [
+  {
+   "hu": "külső ferde hasizom",
+   "la": "m. obliquus externus abdominis",
+   "models": [
+    "FMA13336"
+   ],
+   "origin": [
+    "ribs"
+   ],
+   "insertion": [
+    "hip",
+    "@linea"
+   ],
+   "org_hu": "a nyolc alsó borda külső felszíne",
+   "org_la": "costae V–XII",
+   "ins_hu": "fehér vonal, csípőtaraj",
+   "ins_la": "linea alba, crista iliaca"
+  }
+ ],
+ "camera": {
+  "az": 60,
+  "el": 8,
+  "name": "3/4-es nézet elölről"
+ },
+ "mini_on": "belly"
+}

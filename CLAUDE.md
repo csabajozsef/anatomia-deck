@@ -5,10 +5,10 @@ Tanulókártya-pakli Csaba IWI Fitness Instruktor vizsgájához (gyakorlati vizs
 ## Felépítés
 
 - `pipeline/` – a doksi feldolgozása: `fetch_doc.py` (Drive-letöltés szolgáltatásfiókkal) → `parse_tables.py` (a három tábla) → `validate.py` (hibák) → `build_cards.py` (`data/cards.json`, `data/validation.json`). Egységes nevek: `names.py`.
-- `site/` – a statikus oldal (GitHub Pages). `index.html` = deck, `labor/` = kártyalabor (rajzstílusok és új funkciók kipróbálása), `status/` = generált állapotoldal, `js/srs.js` = ismétlési algoritmus, `js/deck.js` = napi sor és szűrők, `js/store.js` = mentés és átvitel, `js/figure.js` = ábramotor, `js/app.js` = képernyők.
+- `site/` – a statikus oldal (GitHub Pages). `index.html` = deck, `labor/` = kártyalabor (rajzstílusok és új funkciók kipróbálása), `status/` = generált állapotoldal, `js/srs.js` = ismétlési algoritmus, `js/deck.js` = napi sor és szűrők, `js/store.js` = mentés és átvitel, `js/figure.js` = ábramotor, `js/layout.js` = feliratok ütközésmentes helye, `js/mini.js` = kis figura, `labor/abrak.html` = az ábrák átnézése, `js/app.js` = képernyők.
 - `site/frames/<izom>/` – kész 3D-s ábra: `f00…f16.webp`, `bare.webp`, `figure.json` (jelölők, feliratok); a kész izmok listája a `site/frames/index.json`. A deck innen magától átveszi az új izmot.
 - `data/elteresek.json` – tankönyvi eltérések forrással; a kártyán „Ellenőrizendő” címkével jelennek meg.
-- `render/` – 3D-s ábrák: `scene.py` (Blender/bpy, BodyParts3D-modellek), `muscles/<izom>.json` beállítások.
+- `render/` – 3D-s ábrák (leírás: `render/README.md`): `scene.py` (Blender/bpy, BodyParts3D-modellek), `skeleton.py` (csontok, ízületek), `deform.py` (izom alakváltása), `muscles/<izom>.json` beállítások, `stale.py` (mit kell újrarenderelni).
 - `status/` – az állapotoldal (`build_status.py`), a futás-összefoglaló és a doksihiba-jegy.
 - `tests/` – `test_pipeline.py` (mintadoksin: `fixtures/mini_doc.md`), `test_real_doc.py` (csak ha `.cache/doc.md` megvan), `js/` (node:test), `e2e/` (Playwright).
 
@@ -36,7 +36,7 @@ rm -rf _site && cp -r site _site && mkdir -p _site/data && cp data/cards.json _s
 - **Anatómiát nem rajzolsz.** Ábra csak BodyParts3D-modellből renderelve készülhet; kézzel vagy MI-vel rajzolt csont- vagy izomforma nem kerülhet a deckbe. A jelölőket (eredés, tapadás) a modellből kell számolni, és össze kell vetni a kártya szövegével.
 - **Forrássorrend:** IWI-diasor → tankönyv → Kenhub/TeachMeAnatomy. Ha a kártya szövege eltér a tankönyvtől, az IWI-alak marad, „Ellenőrizendő” címkével. A doksi tartalmát ne „javítsd ki” a kártyán: hibát a validátornak kell jeleznie.
 - **Kártyaazonosító:** `<latin-slug>:<típus>` (pl. `biceps-brachii:origin`). Ne változtasd meg, mert a haladás ehhez kötődik.
-- **Feliratok:** minden ábrán minden látható csont és izom feliratot kap „magyar / latin” alakban (felül magyar, alatta dőlten latin), bekötővonallal; a mozgó csontok felirata a csonttal mozog (3D-nél a helyét a modellből számolja a `PROJ=1 python render/scene.py …`). Minden kártya alatt „Mit látsz az ábrán?” jelmagyarázat: jelek, színek és az ábra összes része magyarul és latinul.
+- **Feliratok:** minden ábrán minden látható csont és izom feliratot kap „magyar / latin” alakban (felül magyar, alatta dőlten latin), bekötővonallal; a mozgó csontok felirata a csonttal mozog (3D-nél a jelölt pontot a modellből a `render/scene.py` számolja, a szöveg helyét a `js/layout.js`). Minden kártya alatt „Mit látsz az ábrán?” jelmagyarázat: jelek, színek és az ábra összes része magyarul és latinul.
 - **Színek:** csak kék–narancs (eredés #0072B2 „E” kör, tapadás #E69F00 „T” négyzet); agonista piros, antagonista lila. Felismerés kártya nincs.
 - **Ágak:** új funkció a `lab` ágon készül (`/teszt/`), a `main` az élő deck. A rajzstílusok kísérletei a `site/labor/`-ba mennek.
 - **Licenc:** a BodyParts3D-ből készült képek CC BY-SA 2.1 JP alatt vannak; a forrásmegjelölés minden oldalon maradjon meg.
@@ -45,5 +45,5 @@ rm -rf _site && cp -r site _site && mkdir -p _site/data && cp data/cards.json _s
 ## Hasznos tudnivalók
 
 - A Drive Markdown-exportjában a táblacellák escape-eltek (`\*`, `\\.`), a sortörés `&#10;`, a felsorolás `•` vagy `- `. A feldolgozó ezt kezeli; ha a formátum változik, a `test_real_doc.py` jelez.
-- A 3D-s renderelés CPU-n izmonként és mozgásonként kb. 8 perc (17 képkocka). A BodyParts3D STL-fájljai: `github.com/Kevin-Mattheus-Moerman/BodyParts3D` (`assets/BodyParts3D_data/stl/`, részleges klónozással). A koordinátarendszer: mm, a jobb oldal −x, elöl −y, fent +z.
+- A 3D-s renderelés egy M4-es gépen, öt izommal párhuzamosan, képkockánként kb. 16 mp (izmonként 17 képkocka). A BodyParts3D STL-fájljai: `github.com/Kevin-Mattheus-Moerman/BodyParts3D` (`assets/BodyParts3D_data/stl/`, részleges klónozással). A koordinátarendszer: mm, a jobb oldal −x, elöl −y, fent +z.
 - A doksi hibalistája Csabánál van (projekt: „Doksi hibalista – kártyagyártás előtt”). A hibás sorok (error szint) kimaradnak, a többi kártya elkészül; a `CARDS_ENABLED=false` repóváltozó leállítja a kártyafrissítést.

@@ -1,0 +1,100 @@
+{
+ "muscle": "m. deltoideus",
+ "hu": "Deltaizom",
+ "motion_hu": "kartávolítás (abdukció)",
+ "motion": {
+  "sh_abd": [
+   4,
+   46
+  ],
+  "scap_up": [
+   0,
+   18
+  ]
+ },
+ "bones": [
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "elülső rész",
+   "la": "pars clavicularis",
+   "models": [
+    "FMA34680"
+   ],
+   "origin": [
+    "cla"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "kulcscsont",
+   "org_la": "clavicula",
+   "ins_hu": "deltaizom-érdesség",
+   "ins_la": "tuberositas deltoidea",
+   "limits": {
+    "insertion_z": [
+     0,
+     1262
+    ]
+   },
+   "grip": 0.35
+  },
+  {
+   "hu": "oldalsó rész",
+   "la": "pars acromialis",
+   "models": [
+    "FMA34682"
+   ],
+   "origin": [
+    "sca"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "vállcsúcs",
+   "org_la": "acromion",
+   "ins_hu": "deltaizom-érdesség",
+   "ins_la": "tuberositas deltoidea",
+   "limits": {
+    "insertion_z": [
+     0,
+     1262
+    ]
+   },
+   "grip": 0.35
+  },
+  {
+   "hu": "hátsó rész",
+   "la": "pars spinalis",
+   "models": [
+    "FMA34684"
+   ],
+   "origin": [
+    "sca"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "lapockatövis",
+   "org_la": "spina scapulae",
+   "ins_hu": "deltaizom-érdesség",
+   "ins_la": "tuberositas deltoidea",
+   "limits": {
+    "insertion_z": [
+     0,
+     1262
+    ]
+   },
+   "grip": 0.35
+  }
+ ],
+ "camera": {
+  "az": 50,
+  "el": 18,
+  "name": "3/4-es nézet elölről"
+ },
+ "mini_on": "shoulder"
+}

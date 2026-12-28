@@ -1,0 +1,59 @@
+{
+ "muscle": "m. sartorius",
+ "hu": "Szabóizom",
+ "motion_hu": "csípő- és térdhajlítás",
+ "motion": {
+  "hip_flex": [
+   0,
+   50
+  ],
+  "knee": [
+   0,
+   65
+  ],
+  "hip_ext": [
+   0,
+   25
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "szabóizom",
+   "la": "m. sartorius",
+   "models": [
+    "FMA22354"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "tib"
+   ],
+   "org_hu": "elülső felső csípőtövis",
+   "org_la": "spina iliaca anterior superior",
+   "ins_hu": "sípcsonti érdesség (háromosztatú ín)",
+   "ins_la": "pes anserinus",
+   "limits": {
+    "insertion_z": [
+     0,
+     385
+    ]
+   }
+  }
+ ],
+ "camera": {
+  "az": 15,
+  "el": 8,
+  "name": "3/4-es nézet elölről"
+ },
+ "mini_on": "thigh"
+}

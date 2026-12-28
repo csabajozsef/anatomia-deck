@@ -1,0 +1,45 @@
+{
+ "muscle": "m. teres minor",
+ "hu": "Kis görgetegizom",
+ "motion_hu": "kifelé forgatás (rotatio)",
+ "motion": {
+  "sh_ext": [
+   -45,
+   40
+  ]
+ },
+ "pose": {
+  "elbow": 90
+ },
+ "bones": [
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "kis görgetegizom",
+   "la": "m. teres minor",
+   "models": [
+    "FMA32553"
+   ],
+   "origin": [
+    "sca"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "a lapocka oldalsó éle",
+   "org_la": "margo lateralis scapulae",
+   "ins_hu": "felkarcsont nagy gumója",
+   "ins_la": "tuberculum majus"
+  }
+ ],
+ "camera": {
+  "az": 145,
+  "el": 18,
+  "name": "3/4-es nézet hátulról",
+  "fill": 0.38
+ },
+ "mini_on": "shoulder"
+}

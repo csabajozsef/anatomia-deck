@@ -72,7 +72,7 @@ function putFigure(fig) {
   if (!fig) return unmountFigure();
   const info = mountFigure($("#fig"), fig.slug, fig.o);
   const src = info.sketch ? "Vázlat: a csontok egyszerűsített rudak, nem anatómiai rajzok." : "Csont- és izommodell: BodyParts3D, © DBCLS, CC BY-SA 2.1 JP. Az izom alakváltozása egyszerűsített modell.";
-  $("#figsrc").textContent = (fig.o.anim ? `Mozgás: ${info.motion}. ` : "") + src;
+  $("#figsrc").textContent = (fig.o.anim && info.motion && !info.static ? `Mozgás: ${info.motion}. ` : "") + src;
   const lg = $(".leg");
   if (lg) lg.ontoggle = () => { legendOpen = lg.open; };
 }

@@ -1,0 +1,50 @@
+{
+ "muscle": "m. tensor fasciae latae",
+ "hu": "Combpólyafeszítő izom",
+ "motion_hu": "csípőhajlítás (flexio)",
+ "motion": {
+  "hip_flex": [
+   0,
+   42
+  ],
+  "knee": [
+   0,
+   30
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "combpólyafeszítő izom",
+   "la": "m. tensor fasciae latae",
+   "models": [
+    "FMA22425"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "@low:fem"
+   ],
+   "org_hu": "elülső felső csípőtövis",
+   "org_la": "spina iliaca anterior superior",
+   "ins_hu": "a combpólya oldalsó megerősödése",
+   "ins_la": "tractus iliotibialis"
+  }
+ ],
+ "camera": {
+  "az": 60,
+  "el": 8,
+  "name": "3/4-es nézet elölről",
+  "fill": 0.45
+ },
+ "mini_on": "hip"
+}

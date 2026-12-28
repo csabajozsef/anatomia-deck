@@ -1,0 +1,47 @@
+{
+ "muscle": "m. obliquus internus abdominis",
+ "hu": "Belső ferde hasizom",
+ "motion_hu": "azonos oldali törzsfordítás",
+ "motion": {
+  "spine_rot": [
+   0,
+   32
+  ]
+ },
+ "bones": [
+  "thorax",
+  "L",
+  "sac",
+  "hip"
+ ],
+ "heads": [
+  {
+   "hu": "belső ferde hasizom",
+   "la": "m. obliquus internus abdominis",
+   "models": [
+    "FMA13892"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "cc",
+    "@linea"
+   ],
+   "org_hu": "csípőtaraj, lágyékszalag",
+   "org_la": "crista iliaca",
+   "ins_hu": "9–12. borda, fehér vonal",
+   "ins_la": "linea alba"
+  }
+ ],
+ "camera": {
+  "az": 55,
+  "el": 8,
+  "name": "3/4-es nézet elölről"
+ },
+ "mini_on": "belly"
+}

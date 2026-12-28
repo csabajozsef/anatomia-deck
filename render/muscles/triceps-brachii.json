@@ -1,0 +1,99 @@
+{
+ "muscle": "m. triceps brachii",
+ "hu": "Háromfejű karizom",
+ "motion_hu": "könyökfeszítés (extensio)",
+ "motion": {
+  "elbow": [
+   120,
+   0
+  ]
+ },
+ "bones": [
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "hosszú fej",
+   "la": "caput longum",
+   "models": [
+    "FMA37699"
+   ],
+   "origin": [
+    "sca"
+   ],
+   "insertion": [
+    "uln"
+   ],
+   "org_hu": "ízületi árok alatti gumó",
+   "org_la": "tuberculum infraglenoidale",
+   "ins_hu": "könyöknyúlvány",
+   "ins_la": "olecranon",
+   "tendon": [
+    0,
+    0.88
+   ]
+  },
+  {
+   "hu": "külső fej",
+   "la": "caput laterale",
+   "models": [
+    "FMA37697"
+   ],
+   "origin": [
+    "hum"
+   ],
+   "insertion": [
+    "uln"
+   ],
+   "org_hu": "felkarcsont hátsó felszíne",
+   "org_la": "humerus",
+   "ins_hu": "könyöknyúlvány",
+   "ins_la": "olecranon",
+   "limits": {
+    "origin_z": [
+     1085,
+     1400
+    ]
+   },
+   "tendon": [
+    0,
+    0.88
+   ]
+  },
+  {
+   "hu": "belső fej",
+   "la": "caput mediale",
+   "models": [
+    "FMA37695"
+   ],
+   "origin": [
+    "hum"
+   ],
+   "insertion": [
+    "uln"
+   ],
+   "org_hu": "felkarcsont hátsó felszíne",
+   "org_la": "humerus",
+   "ins_hu": "könyöknyúlvány",
+   "ins_la": "olecranon",
+   "limits": {
+    "origin_z": [
+     1085,
+     1400
+    ]
+   },
+   "tendon": [
+    0,
+    0.88
+   ]
+  }
+ ],
+ "camera": {
+  "az": 125,
+  "el": 8,
+  "name": "3/4-es nézet hátulról"
+ },
+ "mini_on": "upperarm"
+}

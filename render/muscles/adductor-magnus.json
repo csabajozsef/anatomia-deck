@@ -1,0 +1,46 @@
+{
+ "muscle": "m. adductor magnus",
+ "hu": "Nagy combközelítő izom",
+ "motion_hu": "combközelítés (addukció)",
+ "motion": {
+  "hip_abd": [
+   32,
+   -4
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "nagy combközelítő izom",
+   "la": "m. adductor magnus",
+   "models": [
+    "FMA22459"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "ülőcsont, szeméremcsont",
+   "org_la": "os ischii, os pubis",
+   "ins_hu": "combcsont",
+   "ins_la": "linea aspera"
+  }
+ ],
+ "camera": {
+  "az": 175,
+  "el": 6,
+  "name": "3/4-es nézet hátulról",
+  "fill": 0.7
+ },
+ "mini_on": "thigh"
+}

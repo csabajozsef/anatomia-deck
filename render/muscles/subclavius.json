@@ -1,0 +1,38 @@
+{
+ "muscle": "m. subclavius",
+ "hu": "Kulcscsont alatti izom",
+ "motion_hu": "",
+ "static": true,
+ "bones": [
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "kulcscsont alatti izom",
+   "la": "m. subclavius",
+   "models": [
+    "FMA13412"
+   ],
+   "origin": [
+    "r1",
+    "man"
+   ],
+   "insertion": [
+    "cla"
+   ],
+   "org_hu": "1. borda",
+   "org_la": "costa I",
+   "ins_hu": "kulcscsont oldalsó része, alul",
+   "ins_la": "clavicula"
+  }
+ ],
+ "camera": {
+  "az": 15,
+  "el": -8,
+  "name": "3/4-es nézet elölről",
+  "fill": 0.32
+ },
+ "mini_on": "chest"
+}

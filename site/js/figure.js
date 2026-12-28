@@ -1,5 +1,8 @@
 // Ábramotor (a kártyalabor motorjából): 3D-s képkockás ábra, ennek híján vázlat; feliratok, jelölők, animáció.
 // A 3D-s ábra adatai: frames/<slug>/figure.json + f00…fNN.webp + bare.webp; a kész izmok listája: frames/index.json.
+import { miniSVG } from "./mini.js";
+import { place, wrap } from "./layout.js";
+
 const f1 = (n) => (+n).toFixed(1);
 const f2 = (p) => f1(p[0]) + "," + f1(p[1]);
 const R=(p,a)=>{const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[p[0]*c-p[1]*s,p[0]*s+p[1]*c]};
@@ -145,7 +148,9 @@ function poseSketch(root, slug, o, a) {
 function insMark(root, p, off) {
   root.querySelector(".ins")?.setAttribute("transform", `translate(${f2(p)})`);
   const l = root.querySelector(".insl");
-  if (l) { l.setAttribute("y", f1(p[1] + off[1])); l.setAttribute("x", f1(p[0] + off[0])); l.querySelectorAll("tspan").forEach((t) => t.setAttribute("x", f1(p[0] + off[0]))); }
+  if (!l) return;
+  l.setAttribute("y", f1(p[1] + off[1]));
+  l.querySelectorAll("tspan").forEach((t) => t.setAttribute("x", f1(p[0] + off[0])));
 }
 // felirat: magyar név, alatta a latin, bekötővonallal
 // Az `used` a már elfoglalt téglalapok listája: ha a felirat ütközne, függőlegesen a legközelebbi szabad helyre kerül.
@@ -190,31 +195,58 @@ function placeLabel(root, j, p, pos, vb, vh, lh, used) {
 // --- 3D-s képkockás ábra ---------------------------------------------------
 const src3 = (d, i) => `${d.base}f${String(i).padStart(2, "0")}.webp`;
 function imgHTML(slug, o) {
-  const d = D3[slug], sk = SK[slug], mini = d.mini && RIGS[d.mini.rig].mini;
+  const d = D3[slug];
   let s = `<div class="pf${o.bare ? " tapme" : ""}">`;
   if (o.ghost) s += `<img class="gst" src="${src3(d, 0)}" alt=""><img class="gst" src="${src3(d, d.n - 1)}" alt="">`;
-  s += `<img class="cur" src="${o.bare ? d.base + "bare.webp" : src3(d, 0)}" alt="${o.bare ? "Csontváz izom nélkül" : d.hu + " a csontvázon"}, 3/4-es nézetből"><svg class="ov stage" viewBox="0 0 ${d.res} ${d.res}">`;
-  if (mini) s += `<g transform="${d.mini.transform}">${mini.fixed}<g class="mf mini">${mini.moving}</g>${!o.bare && sk ? miniLine("nF", sk, "") : ""}</g>`;
-  if (o.marks) {
-    s += d.origin.map((g) => { const p = at(g.pts, 0), e = g.anchor === "end"; return `<g class="mk org"><circle cx="${p[0]}" cy="${p[1]}" r="14"/><text x="${p[0]}" y="${p[1]}">E</text></g><text class="pl" x="${p[0] + (e ? -22 : 22)}" y="${p[1] - 18}" text-anchor="${e ? "end" : "start"}">${g.hu}</text>`; }).join("");
-    const g = d.insertion[0];
-    s += `<g class="mk ins"><rect x="-13" y="-13" width="26" height="26" rx="5"/><text x="0" y="0">T</text></g><text class="pl insl"><tspan>${g.hu}</tspan><tspan class="lt" dy="23">${g.la}</tspan></text>`;
-  }
-  if (!o.bare) s += labelsSVG(d.labels, 3.5);
+  s += `<img class="cur" src="${o.bare ? d.base + "bare.webp" : src3(d, 0)}" alt="${o.bare ? "Csontváz izom nélkül" : d.hu + " a csontvázon"}, ${d.view || "3/4-es nézet"}"><svg class="ov stage" viewBox="0 0 ${d.res} ${d.res}">`;
+  if (d.mini) s += `<g class="mini3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(${d.mini.x},${d.mini.y}) scale(1.15)"></g>`;
+  // jelölők és feliratok: a helyüket a poseImg számolja; azonos szövegű jelölők közül csak az első kap feliratot
+  const mk = o.marks ? [...d.origin.map((g) => ["org", g]), ...d.insertion.map((g) => ["ins", g])] : [];
+  const seen = new Set();
+  s += mk.map(([c, g], j) => {
+    const dup = seen.has(c + g.hu); seen.add(c + g.hu);
+    return dup ? "" : `<g class="tx" data-t="m${j}"><line class="ld"/><text class="pl">${wrap(g.hu).map((l) => `<tspan>${l}</tspan>`).join("")}<tspan class="lt">${g.la}</tspan></text></g>`;
+  }).join("");
+  if (!o.bare) s += d.labels.map((l, j) => `<g class="tx" data-t="l${j}"><line class="ld"/><circle class="lp" r="3.5"/><text class="bl"><tspan>${l.hu}</tspan><tspan class="lt">${l.la}</tspan></text></g>`).join("");
+  s += mk.map(([c], j) => `<g class="mk ${c}" data-m="${j}">${c === "org" ? `<circle r="14"/><text>E</text>` : `<rect x="-13" y="-13" width="26" height="26" rx="5"/><text>T</text>`}</g>`).join("");
   return s + tapDot(o.tapped, 12) + "</svg></div>";
 }
 function poseImg(root, slug, o, t) {
-  const d = D3[slug], i = Math.round(t * (d.n - 1)), deg = d.range_deg[0] + (d.range_deg[1] - d.range_deg[0]) * i / (d.n - 1);
+  const d = D3[slug], i = Math.round(t * (d.n - 1));
   const im = root.querySelector(".cur");
   if (!o.bare && im.getAttribute("src") !== src3(d, i)) im.src = src3(d, i);
-  if (d.mini) {
-    const a = d.mini.sign * deg;
-    root.querySelector(".mf")?.setAttribute("transform", `translate(${RIGS[d.mini.rig].mini.piv}) rotate(${f1(a)})`);
-    if (SK[slug]) root.querySelector(".nF")?.setAttribute("stroke-width", thin(muscleShape(SK[slug], a).r));
-  }
-  if (o.marks) insMark(root, at(d.insertion[0].pts, i), [22, 36]);
-  const used = markBoxes(root), lh = root.closest(".ph") ? 24 : 21;
-  if (!o.bare) d.labels.forEach((l, j) => { const p = at(l.pts, i); placeLabel(root, j, p, l.pos || [p[0] + l.d[0], p[1] + l.d[1]], d.res, d.res, lh, used); });
+  const mini = root.querySelector(".mini3");
+  if (mini) mini.innerHTML = miniSVG({ ...d.mini, bare: o.bare }, t);
+  const R = d.res, used = d.mini ? [[d.mini.x - 62, d.mini.y - 85, d.mini.x + 62, d.mini.y + 90]] : [], items = [];
+  const add = (key, p, want, dot) => {
+    const g = root.querySelector(`[data-t="${key}"]`);
+    if (!g) return;
+    const vis = p[0] >= 0 && p[1] >= 0 && p[0] <= R && p[1] <= R;
+    g.style.display = vis ? "" : "none";
+    if (!vis) return;
+    const ts = [...g.querySelectorAll("tspan")], fs = ts.map((n) => parseFloat(getComputedStyle(n).fontSize));
+    if (g._f !== fontGen) { g._f = fontGen; g._w = Math.max(...ts.map((n) => n.getComputedTextLength())) + 4; }
+    items.push({ g, ts, fs, p, want, dot, w: g._w, h: fs.reduce((x, y) => x + y, 0) * 1.06 + 4, last: g._d });
+  };
+  if (o.marks) [...d.origin, ...d.insertion].forEach((g, j) => {
+    const p = at(g.pts, i);
+    root.querySelector(`[data-m="${j}"]`).setAttribute("transform", `translate(${f2(p)})`);
+    used.push([p[0] - 15, p[1] - 15, p[0] + 15, p[1] + 15]);
+    add("m" + j, p, [p[0] < R / 2 ? -26 : 26, -14], false);
+  });
+  if (!o.bare) d.labels.forEach((l, j) => { const p = at(l.pts, i); add("l" + j, p, l.pos ? [l.pos[0] - p[0], l.pos[1] - p[1]] : l.d, true); });
+  place(items, used, R, R).forEach((b, k) => {
+    const it = items[k], x = b.left ? b.x1 - 2 : b.x0 + 2;
+    it.g._d = b.d;
+    it.g.querySelector("text").setAttribute("text-anchor", b.left ? "end" : "start");
+    let y = b.y0;
+    it.ts.forEach((n, j) => { y += it.fs[j] * 1.06; n.setAttribute("x", f1(x)); n.setAttribute("y", f1(y - it.fs[j] * 0.18)); });
+    const far = Math.hypot(b.d[0], b.d[1]) > 45, ln = it.g.querySelector("line");
+    ln.style.display = it.dot || far ? "" : "none";
+    for (const [k2, v] of Object.entries({ x1: it.p[0], y1: it.p[1], x2: b.left ? b.x1 + 3 : b.x0 - 3, y2: (b.y0 + b.y1) / 2 })) ln.setAttribute(k2, f1(v));
+    const c = it.g.querySelector("circle");
+    if (c) { c.setAttribute("cx", f1(it.p[0])); c.setAttribute("cy", f1(it.p[1])); }
+  });
 }
 
 // --- közös -----------------------------------------------------------------
@@ -222,22 +254,27 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)");
 const T = 2600;
 const ease = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
 let live = null; // egyszerre egy élő ábra van
+// a később megérkező betűtípus más széles: a feliratokat újra kell mérni és rendezni
+let fontGen = 0;
+document.fonts?.addEventListener("loadingdone", () => { fontGen++; live?.show(live.ph); });
 
 export function unmountFigure() {
   if (live?.raf) cancelAnimationFrame(live.raf);
   live = null;
 }
 
-// o: {marks, anim, ghost, ant, bar, bare, tapped, onTap, sketch}
+// o: {t (0…1, állókép fázisa), marks, anim, ghost, ant, bar, bare, tapped, onTap, sketch}
 export function mountFigure(root, slug, o = {}) {
   unmountFigure();
   const img = !!D3[slug] && !(o.sketch && SK[slug]);
   if (!img && !SK[slug]) return null;
+  if (img && D3[slug].static) o = { ...o, anim: false, ghost: false };
   const ctl = o.anim ? `<div class="ctl"><button type="button" class="pp"></button><input type="range" class="sl" min="0" max="100" value="0" aria-label="Mozgás fázisa"></div>` : "";
   root.innerHTML = (img ? imgHTML(slug, o) : sketchHTML(slug, o)) + ctl;
   const me = (live = { raf: 0, ph: 0, playing: false });
   const show = (t) => { me.ph = t; if (img) poseImg(root, slug, o, t); else { const [a0, a1] = SK[slug].anim; poseSketch(root, slug, o, o.anim ? a0 + (a1 - a0) * t : 0); } };
-  show(0);
+  me.show = show;
+  show(o.t || 0);
   if (o.anim) {
     if (img) for (let i = 0; i < D3[slug].n; i++) new Image().src = src3(D3[slug], i);
     const pp = root.querySelector(".pp"), sl = root.querySelector(".sl");
@@ -261,28 +298,32 @@ export function mountFigure(root, slug, o = {}) {
       const ctm = svg.getScreenCTM();
       if (!ctm) return;
       const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(ctm.inverse());
-      const pts = img ? D3[slug].origin.map((g) => [...at(g.pts, 0), g.hu]) : SK[slug].org;
+      // 3D-nél a teljes eredési folt számít (area), a vázlatnál a jelölt pontok
+      const pts = img ? D3[slug].origin.flatMap((g) => [at(g.pts, 0), ...(g.area || [])].map((p) => [...p, g.hu])) : SK[slug].org;
       const best = pts.map((g) => ({ d: dist([pt.x, pt.y], g), label: g[2] })).sort((a, b) => a.d - b.d)[0];
-      o.onTap({ p: [pt.x, pt.y], ok: best.d <= (img ? 48 : 22), label: best.label });
+      o.onTap({ p: [pt.x, pt.y], ok: best.d <= (img ? (D3[slug].origin[0].area ? 30 : 48) : 22), label: best.label });
     });
   }
-  return { sketch: !img, motion: img ? D3[slug].motion : SK[slug].motion };
+  return { sketch: !img, motion: img ? D3[slug].motion : SK[slug].motion, static: img && !!D3[slug].static };
 }
+
+const moves = (gs) => gs.some((g) => g.pts.length > 1);
 
 // „Mit látsz az ábrán?” – jelek, színek és az ábra részei
 export function legendHTML(slug, o = {}, open = false) {
   const img = !!D3[slug] && !(o.sketch && SK[slug]), d = D3[slug], m = SK[slug];
   const hu = img ? d.hu.toLowerCase() : m.hu, la = img ? d.muscle : m.la;
+  if (img && d.static) o = { ...o, anim: false, ghost: false };
   const li = (ic, t) => `<div class="li">${ICON[ic]}<span>${t}</span></div>`;
   let s = "";
-  if (o.marks || img) s += li("org", "<b>E – eredés</b> (<i>origo</i>): innen indul az izom. Mozgás közben helyben marad.") + li("ins", "<b>T – tapadás</b> (<i>insertio</i>): ide tapad az izom. A mozgó csonttal együtt mozog.");
+  if (o.marks || img) s += li("org", `<b>E – eredés</b> (<i>origo</i>): innen indul az izom.${img && !d.static && !moves(d.origin) || !img ? " Mozgás közben helyben marad." : ""}`) + li("ins", `<b>T – tapadás</b> (<i>insertio</i>): ide tapad az izom.${!img || moves(d.insertion) ? " A mozgó csonttal együtt mozog." : ""}`);
   s += li("mus", `<b>Piros: ${o.tetel ? "agonista" : "a kártya izma"}</b> – ${hu} (<i>${la}</i>). Összehúzódáskor rövidül és vastagszik.`);
   if (o.ant && SK[o.ant]) s += li("ant", `<b>Lila: antagonista</b> – ${SK[o.ant].hu} (<i>${SK[o.ant].la}</i>). A mozgás közben megnyúlik.`);
-  s += li("ten", "<b>Világos rózsaszín: ín</b> (<i>tendo</i>). A hossza nem változik, csak az izomhas rövidül.");
-  s += li("bone", img ? "<b>Szürke, árnyalt: csont</b>, valódi formában 3/4-es nézetből (BodyParts3D-modell)." : "<b>Szürke: csont</b>, egyszerűsített rúdként (vázlat, nem valódi forma).");
+  if (!img || d.tendon !== false) s += li("ten", "<b>Világos rózsaszín: ín</b> (<i>tendo</i>). A hossza nem változik, csak az izomhas rövidül.");
+  s += li("bone", img ? "<b>Szürke, árnyalt: csont</b>, valódi formában (BodyParts3D-modell), " + (d.view || "3/4-es nézet") + "." : "<b>Szürke: csont</b>, egyszerűsített rúdként (vázlat, nem valódi forma).");
   if (o.anim && !img) s += li("arc", "<b>Szaggatott ív nyíllal</b>: a mozgás iránya.");
   if (o.ghost) s += li("gh", "<b>Halvány alak</b>: a kiinduló és a véghelyzet állóképe.");
-  s += li("mini", "<b>Kis egész alakos figura</b>: ugyanaz a mozgás az egész testen; rajta is csak a vizsgált izom színes.");
+  if (!img || d.mini) s += li("mini", "<b>Kis egész alakos figura</b>: ugyanaz a mozgás az egész testen; rajta is csak a vizsgált izom színes.");
   s += li("lbl", "<b>Bekötött felirat</b>: felül a magyar, alatta dőlten a latin név.");
   const parts = img ? d.parts : [...m.heads.map((h) => [`${m.hu}: ${h[0]}`, h[1]]), ...RIGS[m.rig].parts];
   return `<details class="leg"${open ? " open" : ""}><summary>Mit látsz az ábrán?</summary><div class="lg"><h4>Jelek és színek</h4>${s}<h4>Az ábra részei</h4><ul class="pp-list">${parts.map((p) => `<li>${p[0]} / <i>${p[1]}</i></li>`).join("")}</ul></div></details>`;
