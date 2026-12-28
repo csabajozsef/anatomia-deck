@@ -184,3 +184,18 @@ def test_valtozatlan_tartalomnal_marad_az_idobelyeg(tmp_path):
     assert json.loads(p.read_text())["generated_at"] == "elso"
     write_json(str(p), {"count": 2}, "harmadik")
     assert json.loads(p.read_text())["generated_at"] == "harmadik"
+
+
+# --- „Ellenőrizendő” jelölés ----------------------------------------------
+
+def test_ellenorizendo_jeloles_a_megfelelo_mezon(parsed, issues, cards):
+    dev = [{"muscle": "m. pectoralis major", "field": "function", "tankonyv": "más", "forras": "tankönyv"}]
+    ids = by_id(bc.add_checks([dict(c) for c in cards], issues, parsed, dev))
+    assert ids["supraspinatus:insertion"]["check"]                  # B4: csak „karcsont”
+    assert "check" not in ids["supraspinatus:origin"]
+    assert ids["pectoralis-major:function"]["deviation"]["text"] == "más"
+    assert "deviation" not in ids["pectoralis-major:origin"]
+
+
+def test_izomnev_vesszo_utani_resz_nelkul():
+    assert bc.hu_name("Deltaizom (*m. deltoideus*), elülső és oldalsó rostok").split(",")[0] == "Deltaizom"

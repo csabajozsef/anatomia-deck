@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from parse_tables import parse            # noqa: E402
-from validate import validate, summarize  # noqa: E402
+from validate import validate, summarize, _where  # noqa: E402
 from names import canonical, latin_of     # noqa: E402
 
 LEVEL_WEIGHT = {"core": 1.0, "mid": 0.5, "low": 0.25}
@@ -34,7 +34,7 @@ def hu_name(cell_text: str) -> str:
     t = re.sub(r"\(\*?m\..*?\)", "", cell_text.split(" · ")[0])
     t = re.sub(r"\s*–.*$", "", t)
     t = re.sub(r"\s*\(a PDF.*?\)", "", t)
-    t = canonical(t.replace("*", "").strip(" ,"))
+    t = canonical(re.sub(r"\s+,", ",", t.replace("*", "")).strip(" ,"))
     return t[:1].upper() + t[1:]
 
 
@@ -123,7 +123,7 @@ def muscle_records(parsed: dict, issues) -> tuple[dict, dict]:
                     add(lat, {"latin": lat, "hu": hu_name(nm.strip()), "origin": cols[0][lab], "insertion": cols[1][lab],
                               "function": cols[2][lab], "level": "core", "source": f"Összesítő, {tet['n']}. tétel", "tips": []})
         if len(c) > 5 and c[3].text and len(lat_list) == 1:
-            add(lat_list[0], {"latin": lat_list[0], "hu": hu_name(c[2].text), "origin": items(c[3]),
+            add(lat_list[0], {"latin": lat_list[0], "hu": hu_name(c[2].text).split(",")[0], "origin": items(c[3]),
                                "insertion": items(c[4]), "function": items(c[5]), "level": "core",
                                "source": f"Összesítő, {tet['n']}. tétel", "tips": c[3].notes + c[4].notes + c[5].notes})
     for key in ("must", "other"):
@@ -167,7 +167,7 @@ def build(muscles: dict, tetels: dict, reverse: list[dict]) -> list[dict]:
     nodata = [m for m in muscles.values() if m.get("nodata") and m["latin"].startswith("m.") or (m.get("nodata") and "stabil" in " ".join(m.get("tips", [])))]
     if nodata:
         cards.append(card("list:local-stabilizers", "list", {"q": "Sorold fel a helyi stabilizátorokat (17. tétel)!"},
-                          {"items": [m["hu"] for m in nodata]}, {"level": "mid", "weight": LEVEL_WEIGHT["mid"], "source": "A többi izom – Core", "tips": []}))
+                          {"items": [x.strip() for m in nodata for x in m["hu"].split(",")]}, {"level": "mid", "weight": LEVEL_WEIGHT["mid"], "source": "A többi izom – Core", "tips": []}))
     for n, t in sorted(tetels.items()):
         cards.append(card(f"tetel:{n:02d}", "tetel", {"q": f"{n}. tétel – {t['exercise']}"},
                           {"agonists": t["agonist_text"], "synergists": t["synergists"], "antagonists": t["antagonists"]},
@@ -175,6 +175,37 @@ def build(muscles: dict, tetels: dict, reverse: list[dict]) -> list[dict]:
     for r in reverse:
         cards.append(card(f"rev:{r['id']}", "reverse", {"q": r["q"]}, {"items": r["a"]},
                           {"level": "mid", "weight": 0.5, "source": r.get("source", ""), "tips": r.get("tips", [])}))
+    return cards
+
+
+FIELD_TYPES = {"Eredés": ("origin", "tap"), "Tapadás": ("insertion",), "Funkció": ("function",)}
+FIELD_OF = {"origin": "origin", "tap": "origin", "insertion": "insertion", "function": "function"}
+
+
+def add_checks(cards: list[dict], issues, parsed: dict, deviations: list[dict]) -> list[dict]:
+    """„Ellenőrizendő” jelölés: az ellenőrző figyelmeztetései (check) és a tankönyvi eltérések (deviation).
+    A hash-be nem számít bele: a jelölés miatt a kártya nem lesz „változott”."""
+    where_lat = {}
+    for key in ("summary", "must", "other"):
+        for row in parsed[key]["rows"]:
+            cell = row.cells[2 if key == "summary" else 0].text if len(row.cells) > 2 else ""
+            lat = latin_of(cell)
+            if lat:
+                where_lat.setdefault(_where(row), lat)
+    for c in cards:
+        if not c.get("muscle"):
+            continue
+        for i in issues:
+            if i.severity != "warning" or i.code == "B1":
+                continue
+            base, _, col = i.where.rpartition(" – ")
+            if col not in FIELD_TYPES:      # oszlop nélküli jelzés: az izom minden kártyájára vonatkozik
+                base, col = i.where, None
+            if where_lat.get(base) == c["muscle"] and (col is None or c["type"] in FIELD_TYPES[col]):
+                c.setdefault("check", []).append(i.message)
+        for d in deviations:
+            if d["muscle"] == c["muscle"] and d["field"] == FIELD_OF.get(c["type"]):
+                c["deviation"] = {"text": d["tankonyv"], "source": d["forras"], "url": d.get("url", "")}
     return cards
 
 
@@ -212,6 +243,7 @@ def main(argv=None):
     ap.add_argument("--out", default="data/cards.json")
     ap.add_argument("--report", default="reports/validation.json")
     ap.add_argument("--reverse", default="data/reverse.json")
+    ap.add_argument("--deviations", default="data/elteresek.json")
     ap.add_argument("--strict", action="store_true", help="hiba esetén nem nulla kilépési kód")
     a = ap.parse_args(argv)
     parsed = parse(open(a.doc, encoding="utf-8").read())
@@ -219,7 +251,9 @@ def main(argv=None):
     muscles, tetels = muscle_records(parsed, issues)
     reverse = json.load(open(a.reverse)) if os.path.exists(a.reverse) else []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    cards = merge_previous(build(muscles, tetels, reverse), a.out, now)
+    deviations = json.load(open(a.deviations, encoding="utf-8")) if os.path.exists(a.deviations) else []
+    cards = add_checks(build(muscles, tetels, reverse), issues, parsed, deviations)
+    cards = merge_previous(cards, a.out, now)
     write_json(a.out, {"count": len(cards), "cards": cards}, now)
     write_json(a.report, {"summary": summarize(issues), "issues": [i.to_dict() for i in issues],
                           "muscles": len(muscles), "tetels": len(tetels), "cards": len(cards),

@@ -23,8 +23,8 @@ Az állapotoldal (`/status/`) ezt a fájlt olvassa: a `- [x]` / `- [ ]` sorokbó
 - [x] Tesztkészlet: Python (feldolgozó, ellenőrző, kártyák), JavaScript (ismétlés), böngésző (telefon, asztali)
 - [x] Állapotoldal (`/status/`) és futás-összefoglaló
 - [x] CI: minden push után tesztek; éjszakai szinkron és Pages-telepítés
-- [ ] GitHub Pages bekapcsolása (Settings › Pages › Source: GitHub Actions)
-- [ ] `lab` ág létrehozása és első `/teszt/` telepítés
+- [x] GitHub Pages bekapcsolása (Settings › Pages › Source: GitHub Actions)
+- [x] `lab` ág létrehozása és első `/teszt/` telepítés
 
 ## 1. Adat: doksi → kártyák
 
@@ -33,7 +33,8 @@ Az állapotoldal (`/status/`) ezt a fájlt olvassa: a `- [x]` / `- [ ]` sorokbó
 - [x] Kártyagenerátor: stabil azonosítók, névelő, címkés sorok szétbontása, szintek, változásjelölés
 - [x] Fordított kártyák javaslata (`data/reverse.json`, 10 db)
 - [ ] A hibalista átnézése (Csaba) és a doksi javítása
-- [ ] Az ellenőrző bővítése a hibalista D-pontjaival (eltérésjelölés a kártyán)
+- [x] Eltérésjelölés a kártyán: `data/elteresek.json` (D2, D3, D7, D8 forrással)
+- [ ] A D4–D6 eltérések pótlása a hibalista alapján (D1 kimaradt: a Kenhub és az Elsevier is 1–6. bordaporcot ír)
 - [ ] Google szolgáltatásfiók, `GOOGLE_SA_KEY` titok és `DOC_ID` változó
 - [ ] Az első éjszakai szinkron sikeres a CI-ban (a Drive Markdown-exportja egyezik a feldolgozó várakozásával)
 - [x] Az első kártyakészlet legyártva a hibás sorok nélkül (197 kártya, 44 izom; kimaradt: egyenes hasizom, 14. és 16. tétel)
@@ -42,14 +43,14 @@ Az állapotoldal (`/status/`) ezt a fájlt olvassa: a `- [x]` / `- [ ]` sorokbó
 ## 2. A deck
 
 - [x] Ismétlési algoritmus a vizsgához igazítva, tesztekkel (`site/js/srs.js`)
-- [ ] Kártyanézet a kártyalabor motorjából (telefonos és asztali nézet, egy kódbázis)
-- [ ] „Ma” képernyő: esedékes + napi 20 új, hátralévő napok
-- [ ] Böngészés: izmok és tételek, szűrő (tétel, ízület, életbevágó)
-- [ ] Haladás tételenként
-- [ ] Haladás mentése a böngészőben + „haladás átvitele” kód telefon és gép között
-- [ ] Vizsga mód (utolsó 3 nap)
-- [ ] „Változott” és „Ellenőrizendő” jelölés a kártyán
-- [ ] Böngészős tesztek a deck fő folyamataira
+- [x] Kártyanézet a kártyalabor motorjából (telefonos és asztali nézet, egy kódbázis)
+- [x] „Ma” képernyő: esedékes + napi 20 új, hátralévő napok
+- [x] Böngészés: izmok és tételek, szűrő (tétel, ízület, életbevágó)
+- [x] Haladás tételenként
+- [x] Haladás mentése a böngészőben + „haladás átvitele” kód telefon és gép között
+- [x] Vizsga mód (utolsó 3 nap)
+- [x] „Változott” és „Ellenőrizendő” jelölés a kártyán
+- [x] Böngészős tesztek a deck fő folyamataira
 
 ## 3. 3D-s ábrák
 

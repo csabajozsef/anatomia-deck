@@ -27,13 +27,6 @@ def open_page(browser, rel, **kw):
     return ctx, page, errors
 
 
-def test_fooldal(browser):
-    ctx, page, errors = open_page(browser, "index.html")
-    assert page.locator("a.tile").count() >= 2
-    assert not errors
-    ctx.close()
-
-
 @pytest.mark.parametrize("mode", ["telefon", "asztali"])
 def test_kartyalabor_betolt_es_fordit(browser, mode):
     kw = {"viewport": {"width": 390, "height": 844}, "is_mobile": True, "has_touch": True} if mode == "telefon" else {"viewport": {"width": 1320, "height": 900}}

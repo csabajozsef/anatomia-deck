@@ -109,12 +109,14 @@ jobs:
         run: |
           mkdir -p _site
           cp -r site/. _site/
+          mkdir -p _site/data && cp data/cards.json _site/data/
           if git ls-remote --exit-code --heads origin lab >/dev/null; then
             git fetch --depth 1 origin lab
-            mkdir -p /tmp/lab && git --work-tree=/tmp/lab checkout origin/lab -- site
+            mkdir -p /tmp/lab && git --work-tree=/tmp/lab checkout origin/lab -- site data
             mkdir -p _site/teszt && cp -r /tmp/lab/site/. _site/teszt/
+            mkdir -p _site/teszt/data && cp /tmp/lab/data/cards.json _site/teszt/data/
           else
-            mkdir -p _site/teszt && cp site/index.html _site/teszt/index.html
+            mkdir -p _site/teszt && cp -r site/. _site/teszt/ && cp -r _site/data _site/teszt/
           fi
           touch _site/.nojekyll
 

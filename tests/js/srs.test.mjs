@@ -75,3 +75,11 @@ test("vizsga mód az utolsó 3 napban", () => {
   assert.equal(isExamMode("2027-01-09", EXAM), true);
   assert.equal(isExamMode("2027-01-08", EXAM), false);
 });
+
+test("vizsga mód: minden kártya egyszer előjön, értékelés után nem ismétlődik újra", () => {
+  const c = [cards[0]];
+  const st = { [c[0].id]: { ...rate(newState(), RATING.EASY, "2027-01-05", EXAM), due: "2027-01-12", hash: "a" } };
+  assert.equal(buildQueue(c, st, "2027-01-10", EXAM).due.length, 1);
+  st[c[0].id] = { ...rate(st[c[0].id], RATING.GOOD, "2027-01-10", EXAM, 1, "a"), due: "2027-01-12" };
+  assert.equal(buildQueue(c, st, "2027-01-11", EXAM).due.length, 0);
+});
