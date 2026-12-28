@@ -9,6 +9,7 @@ Az állapotoldal (`/status/`) ezt a fájlt olvassa: a `- [x]` / `- [ ]` sorokbó
 
 - Rajzstílus: **4. stílus**, árnyalt 3D, az anatobase Instagram-reeljének logikája szerint (rajzolt anatómia; valódi videó nincs). Az anatobase rajzait, videóit, szövegeit nem vesszük át.
 - Csak a **kék–narancs** paletta (eredés kék #0072B2 kör „E” betűvel, tapadás narancs #E69F00 négyzet „T” betűvel). Agonista piros, antagonista lila.
+- Minden ábrán magyar–latin feliratok (pl. „felkarcsont / humerus”) minden látható részhez, és jelmagyarázat a kártya alatt.
 - Kártyatípusok: eredés, tapadás, bökd meg, funkció (animációval), tétel, néhány fordított, felsoroló. **Felismerés kártya nincs.**
 - Minden izom bekerül, prioritás nélkül gyártjuk. A „nem életbevágó” (◆ vagy jelöletlen, „nem kell”) kártyák ritkábban jönnek elő (súly 0,5 / 0,25).
 - Forrássorrend: IWI-diasor (Ungvári Máté) → tankönyv (Gray's, Sobotta, Netter, Szentágothai) → Kenhub, TeachMeAnatomy. Eltérésnél a kártya az IWI-alakot tanítja, „Ellenőrizendő” címkével.
@@ -57,6 +58,8 @@ Az állapotoldal (`/status/`) ezt a fájlt olvassa: a `- [x]` / `- [ ]` sorokbó
 - [ ] Több csont együttmozgatása (gerinc, lapocka) a törzs- és lapockaizmokhoz
 - [ ] Beállítófájl minden izomhoz (45)
 - [ ] Renderelő workflow: a beállítófájl változására a GitHub gépe renderel
+- [x] Magyar–latin feliratok és jelmagyarázat mind a négy rajzstílusban (kártyalabor)
+- [ ] Feliratok kiszámítása minden izom 3D-s nézetéhez (a renderelő workflow része)
 - [ ] Áttekintő lap izmonként (kezdő/véghelyzet, jelölők) az ellenőrzéshez
 - [ ] Mind a 45 izom átnézve (Csaba)
 

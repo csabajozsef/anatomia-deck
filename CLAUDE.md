@@ -28,6 +28,7 @@ python pipeline/build_cards.py --doc .cache/doc.md --out data/cards.json --repor
 - **Anatómiát nem rajzolsz.** Ábra csak BodyParts3D-modellből renderelve készülhet; kézzel vagy MI-vel rajzolt csont- vagy izomforma nem kerülhet a deckbe. A jelölőket (eredés, tapadás) a modellből kell számolni, és össze kell vetni a kártya szövegével.
 - **Forrássorrend:** IWI-diasor → tankönyv → Kenhub/TeachMeAnatomy. Ha a kártya szövege eltér a tankönyvtől, az IWI-alak marad, „Ellenőrizendő” címkével. A doksi tartalmát ne „javítsd ki” a kártyán: hibát a validátornak kell jeleznie.
 - **Kártyaazonosító:** `<latin-slug>:<típus>` (pl. `biceps-brachii:origin`). Ne változtasd meg, mert a haladás ehhez kötődik.
+- **Feliratok:** minden ábrán minden látható csont és izom feliratot kap „magyar / latin” alakban (felül magyar, alatta dőlten latin), bekötővonallal; a mozgó csontok felirata a csonttal mozog (3D-nél a helyét a modellből számolja a `PROJ=1 python render/scene.py …`). Minden kártya alatt „Mit látsz az ábrán?” jelmagyarázat: jelek, színek és az ábra összes része magyarul és latinul.
 - **Színek:** csak kék–narancs (eredés #0072B2 „E” kör, tapadás #E69F00 „T” négyzet); agonista piros, antagonista lila. Felismerés kártya nincs.
 - **Ágak:** új funkció a `lab` ágon készül (`/teszt/`), a `main` az élő deck. A rajzstílusok kísérletei a `site/labor/`-ba mennek.
 - **Licenc:** a BodyParts3D-ből készült képek CC BY-SA 2.1 JP alatt vannak; a forrásmegjelölés minden oldalon maradjon meg.
