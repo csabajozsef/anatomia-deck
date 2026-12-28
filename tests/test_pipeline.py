@@ -174,3 +174,13 @@ def test_parancssor_hibanal_nem_nulla(tmp_path):
     assert rc == 1
     rep = json.loads((tmp_path / "v.json").read_text(encoding="utf-8"))
     assert rep["summary"]["error"] >= 4
+
+
+def test_valtozatlan_tartalomnal_marad_az_idobelyeg(tmp_path):
+    from build_cards import write_json
+    p = tmp_path / "x.json"
+    write_json(str(p), {"count": 1}, "elso")
+    write_json(str(p), {"count": 1}, "masodik")
+    assert json.loads(p.read_text())["generated_at"] == "elso"
+    write_json(str(p), {"count": 2}, "harmadik")
+    assert json.loads(p.read_text())["generated_at"] == "harmadik"

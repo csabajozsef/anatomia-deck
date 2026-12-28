@@ -191,6 +191,21 @@ def merge_previous(cards: list[dict], prev_path: str, now: str) -> list[dict]:
     return cards
 
 
+def write_json(path: str, data: dict, now: str) -> None:
+    """Ha csak az időbélyeg változna, a régi marad: így nem születik éjszakánként üres commit."""
+    stamp = now
+    if os.path.exists(path):
+        try:
+            old = json.load(open(path, encoding="utf-8"))
+        except ValueError:
+            old = {}
+        if {k: v for k, v in old.items() if k != "generated_at"} == data:
+            stamp = old.get("generated_at", now)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"generated_at": stamp, **data}, f, ensure_ascii=False, indent=1)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--doc", required=True)
@@ -205,13 +220,10 @@ def main(argv=None):
     reverse = json.load(open(a.reverse)) if os.path.exists(a.reverse) else []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     cards = merge_previous(build(muscles, tetels, reverse), a.out, now)
-    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-    json.dump({"generated_at": now, "count": len(cards), "cards": cards}, open(a.out, "w"), ensure_ascii=False, indent=1)
-    os.makedirs(os.path.dirname(a.report) or ".", exist_ok=True)
-    json.dump({"generated_at": now, "summary": summarize(issues), "issues": [i.to_dict() for i in issues],
-               "muscles": len(muscles), "tetels": len(tetels), "cards": len(cards),
-               "skipped": getattr(muscle_records, "skipped", [])},
-              open(a.report, "w"), ensure_ascii=False, indent=1)
+    write_json(a.out, {"count": len(cards), "cards": cards}, now)
+    write_json(a.report, {"summary": summarize(issues), "issues": [i.to_dict() for i in issues],
+                          "muscles": len(muscles), "tetels": len(tetels), "cards": len(cards),
+                          "skipped": getattr(muscle_records, "skipped", [])}, now)
     print(json.dumps({"cards": len(cards), "muscles": len(muscles), "skipped": getattr(muscle_records, "skipped", []), **summarize(issues)}, ensure_ascii=False))
     # a hibás sorok kimaradnak, a többi kártya elkészül: hiba esetén is 0, ha --strict nincs megadva
     return 1 if (a.strict and summarize(issues)["error"]) else 0
