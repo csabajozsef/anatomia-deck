@@ -23,6 +23,7 @@ class Issue:
     severity: str
     where: str
     message: str
+    row: str = ""          # "summary:3" – a hibás sor azonosítója (a generátor ez alapján hagyja ki)
 
     def to_dict(self):
         return asdict(self)
@@ -48,19 +49,19 @@ def validate(parsed: dict) -> list[Issue]:
         n = c[0].text
         # A1: elcsúszott folytatósor (nincs sorszám, a 2. oszlopban izomnév)
         if not n and len(c) > 2 and "m. " in c[1].text and c[2].text and not latin_of(c[2].text):
-            issues.append(Issue("A1", "error", _where(row), f"Elcsúszott sor: az izomnév ({c[1].text[:40]}) a gyakorlat oszlopban van, a többi cella is egy oszloppal balra."))
+            issues.append(Issue("A1", "error", _where(row), row=f"summary:{row.index}", message=f"Elcsúszott sor: az izomnév ({c[1].text[:40]}) a gyakorlat oszlopban van, a többi cella is egy oszloppal balra."))
             continue
         ex = c[1].text
         if "Térjen ki" in ex or "Mutasson be" in ex:
-            issues.append(Issue("A3", "error", _where(row, hdr[1]), "A gyakorlat cellában a tételsor szövege is benne van."))
+            issues.append(Issue("A3", "error", _where(row, hdr[1]), "A gyakorlat cellában a tételsor szövege is benne van.", row=f"summary:{row.index}"))
         if re.search(r"\bVagy:", ex):
-            issues.append(Issue("A4", "error", _where(row, hdr[1]), "Két alternatív gyakorlat egy cellában: el kell dönteni, melyikből legyen kártya."))
+            issues.append(Issue("A4", "error", _where(row, hdr[1]), "Két alternatív gyakorlat egy cellában: el kell dönteni, melyikből legyen kártya.", row=f"summary:{row.index}"))
         for j in (3, 4, 5):
             if j >= len(c):
                 continue
             t = c[j].text
             if re.search(r"ez a (tapadás|eredés)", t):
-                issues.append(Issue("A2", "error", _where(row, hdr[j]), f"Önellentmondó cella: „{t[:60]}”."))
+                issues.append(Issue("A2", "error", _where(row, hdr[j]), f"Önellentmondó cella: „{t[:60]}”.", row=f"summary:{row.index}"))
             if "?" in t:
                 issues.append(Issue("C2", "warning", _where(row, hdr[j]), f"Kérdőjel a szövegben: „{t[:60]}”."))
             for typo in KNOWN_TYPOS:
@@ -90,7 +91,7 @@ def validate(parsed: dict) -> list[Issue]:
             for lat in re.findall(r"m\. [a-z][a-z ]+", name):
                 known_muscles.add(lat.strip())
             if len(c) < 4:
-                issues.append(Issue("A0", "error", _where(row), "Hiányzó oszlopok."))
+                issues.append(Issue("A0", "error", _where(row), "Hiányzó oszlopok.", row=f"{key}:{row.index}"))
                 continue
             if "nem ad adatot" in c[1].text or "csak címszóként" in c[1].text:
                 issues.append(Issue("B0", "info", _where(row), "Nincs anatómiai adat: csak felsoroló kártya készül."))

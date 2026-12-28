@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T18:12:45+00:00",
+ "generated_at": "2026-12-28T18:28:08+00:00",
  "summary": {
   "error": 4,
   "warning": 14,
@@ -10,214 +10,254 @@
    "code": "C2",
    "severity": "warning",
    "where": "Összesítő – 2. tétel – Eredés",
-   "message": "Kérdőjel a szövegben: „egyenes combizom (*m. rectus femoris*) – elülső alsó csípőtö”."
+   "message": "Kérdőjel a szövegben: „egyenes combizom (*m. rectus femoris*) – elülső alsó csípőtö”.",
+   "row": ""
   },
   {
    "code": "A5",
    "severity": "info",
    "where": "Összesítő – 2. tétel – Antagonisták",
-   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ⚠ a videó nem mondja, de mondd"
+   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ⚠ a videó nem mondja, de mondd",
+   "row": ""
   },
   {
    "code": "A1",
    "severity": "error",
    "where": "Összesítő – 2. sor",
-   "message": "Elcsúszott sor: az izomnév (nagy farizom (*m. gluteus maximus*)) a gyakorlat oszlopban van, a többi cella is egy oszloppal balra."
+   "message": "Elcsúszott sor: az izomnév (nagy farizom (*m. gluteus maximus*)) a gyakorlat oszlopban van, a többi cella is egy oszloppal balra.",
+   "row": "summary:2"
   },
   {
    "code": "C1",
    "severity": "warning",
    "where": "Összesítő – 3. tétel – Eredés",
-   "message": "„3/4 borda”: háromnegyednek is olvasható, javasolt „3–4.”."
+   "message": "„3/4 borda”: háromnegyednek is olvasható, javasolt „3–4.”.",
+   "row": ""
   },
   {
    "code": "C3",
    "severity": "warning",
    "where": "Összesítő – 5. tétel – Eredés",
-   "message": "Elírás: „)j:”."
+   "message": "Elírás: „)j:”.",
+   "row": ""
   },
   {
    "code": "C3",
    "severity": "warning",
    "where": "Összesítő – 9. tétel – Funkció",
-   "message": "Elírás: „abduckió”."
+   "message": "Elírás: „abduckió”.",
+   "row": ""
   },
   {
    "code": "A2",
    "severity": "error",
    "where": "Összesítő – 10. tétel – Eredés",
-   "message": "Önellentmondó cella: „Szeméremcsont (*symphysis*) ez a tapadás”."
+   "message": "Önellentmondó cella: „Szeméremcsont (*symphysis*) ez a tapadás”.",
+   "row": "summary:10"
   },
   {
    "code": "A5",
    "severity": "info",
    "where": "Összesítő – 12. tétel – Antagonisták",
-   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ⚠⚠ Az egyenes hasizom nem antagonista – az oktató ezt javította"
+   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ⚠⚠ Az egyenes hasizom nem antagonista – az oktató ezt javította",
+   "row": ""
   },
   {
    "code": "A5",
    "severity": "info",
    "where": "Összesítő – 13. tétel – Szinergisták",
-   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ★ a videó csak ezt mondja"
+   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ★ a videó csak ezt mondja",
+   "row": ""
   },
   {
    "code": "A3",
    "severity": "error",
    "where": "Összesítő – 14. tétel – B-rész: bemutatandó gyakorlat",
-   "message": "A gyakorlat cellában a tételsor szövege is benne van."
+   "message": "A gyakorlat cellában a tételsor szövege is benne van.",
+   "row": "summary:14"
   },
   {
    "code": "A5",
    "severity": "info",
    "where": "Összesítő – 14. tétel – Szinergisták",
-   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ★"
+   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ★",
+   "row": ""
   },
   {
    "code": "A5",
    "severity": "info",
    "where": "Összesítő – 15. tétel – Szinergisták",
-   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ★★"
+   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ★★",
+   "row": ""
   },
   {
    "code": "A5",
    "severity": "info",
    "where": "Összesítő – 15. tétel – Antagonisták",
-   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ⚠⚠ A térdhajlító nem antagonista"
+   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ⚠⚠ A térdhajlító nem antagonista",
+   "row": ""
   },
   {
    "code": "A4",
    "severity": "error",
    "where": "Összesítő – 16. tétel – B-rész: bemutatandó gyakorlat",
-   "message": "Két alternatív gyakorlat egy cellában: el kell dönteni, melyikből legyen kártya."
+   "message": "Két alternatív gyakorlat egy cellában: el kell dönteni, melyikből legyen kártya.",
+   "row": "summary:16"
   },
   {
    "code": "A5",
    "severity": "info",
    "where": "Összesítő – 18. tétel – Szinergisták",
-   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ★ – ez tartja a csípőt"
+   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ★ – ez tartja a csípőt",
+   "row": ""
   },
   {
    "code": "A5",
    "severity": "info",
    "where": "Összesítő – 20. tétel – Antagonisták",
-   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ★★ (fő); ★"
+   "message": "Megjegyzés a cellában, tippként a hátoldalra kerül: ★★ (fő); ★",
+   "row": ""
   },
   {
    "code": "B4",
    "severity": "warning",
    "where": "Mindenképp tanuld meg – Tövis feletti izom (*m. supraspinatus*)  – Tapadás",
-   "message": "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   "message": "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez.",
+   "row": ""
   },
   {
    "code": "B4",
    "severity": "warning",
    "where": "Mindenképp tanuld meg – Tövis alatti izom (*m. infraspinatus*) – – Tapadás",
-   "message": "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   "message": "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez.",
+   "row": ""
   },
   {
    "code": "B4",
    "severity": "warning",
    "where": "Mindenképp tanuld meg – Kis görgetegizom (*m. teres minor*) – ro – Tapadás",
-   "message": "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   "message": "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez.",
+   "row": ""
   },
   {
    "code": "B4",
    "severity": "warning",
    "where": "Mindenképp tanuld meg – Lapocka alatti izom (*m. subscapularis*) – Tapadás",
-   "message": "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   "message": "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez.",
+   "row": ""
   },
   {
    "code": "B4",
    "severity": "warning",
    "where": "A többi izom – Nagy görgetegizom (*m. teres major*) – Tapadás",
-   "message": "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   "message": "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez.",
+   "row": ""
   },
   {
    "code": "B4",
    "severity": "warning",
    "where": "A többi izom – Kis csípőkörüli izmok (a PDF nem nevezi  – Tapadás",
-   "message": "A tapadás csak „combcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   "message": "A tapadás csak „combcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez.",
+   "row": ""
   },
   {
    "code": "B4",
    "severity": "warning",
    "where": "A többi izom – Fésűizom (*m. pectineus*) – Tapadás",
-   "message": "A tapadás csak „combcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   "message": "A tapadás csak „combcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez.",
+   "row": ""
   },
   {
    "code": "B4",
    "severity": "warning",
    "where": "A többi izom – Nagy combközelítő izom (*m. adductor mag – Tapadás",
-   "message": "A tapadás csak „combcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   "message": "A tapadás csak „combcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez.",
+   "row": ""
   },
   {
    "code": "B0",
    "severity": "info",
    "where": "A többi izom – Sokbahasadt izom (*m. multifidus*), mede",
-   "message": "Nincs anatómiai adat: csak felsoroló kártya készül."
+   "message": "Nincs anatómiai adat: csak felsoroló kártya készül.",
+   "row": ""
   },
   {
    "code": "B0",
    "severity": "info",
    "where": "A többi izom – Alkarhajlítók és -feszítők",
-   "message": "Nincs anatómiai adat: csak felsoroló kártya készül."
+   "message": "Nincs anatómiai adat: csak felsoroló kártya készül.",
+   "row": ""
   },
   {
    "code": "B1",
    "severity": "warning",
    "where": "Összesítő – 5. tétel – Szinergisták",
-   "message": "A(z) m. anconeus szerepel, de egyik táblában sincs eredése, tapadása, funkciója."
+   "message": "A(z) m. anconeus szerepel, de egyik táblában sincs eredése, tapadása, funkciója.",
+   "row": ""
   },
   {
    "code": "B1",
    "severity": "warning",
    "where": "Összesítő – 6. tétel – Szinergisták",
-   "message": "A(z) m. brachioradialis szerepel, de egyik táblában sincs eredése, tapadása, funkciója."
+   "message": "A(z) m. brachioradialis szerepel, de egyik táblában sincs eredése, tapadása, funkciója.",
+   "row": ""
   },
   {
    "code": "E",
    "severity": "info",
    "where": "több tábla",
-   "message": "Egységesítendő név: felkarcsont, karcsont → felkarcsont"
+   "message": "Egységesítendő név: felkarcsont, karcsont → felkarcsont",
+   "row": ""
   },
   {
    "code": "E",
    "severity": "info",
    "where": "több tábla",
-   "message": "Egységesítendő név: csípő-horpaszizom, csípőhorpaszizom → csípő-horpaszizom"
+   "message": "Egységesítendő név: csípő-horpaszizom, csípőhorpaszizom → csípő-horpaszizom",
+   "row": ""
   },
   {
    "code": "E",
    "severity": "info",
    "where": "több tábla",
-   "message": "Egységesítendő név: csípőlapát éle, csípőtaraj, csípőtaréj → csípőtaraj"
+   "message": "Egységesítendő név: csípőlapát éle, csípőtaraj, csípőtaréj → csípőtaraj",
+   "row": ""
   },
   {
    "code": "E",
    "severity": "info",
    "where": "több tábla",
-   "message": "Egységesítendő név: félig inas, féligínas → féligínas"
+   "message": "Egységesítendő név: félig inas, féligínas → féligínas",
+   "row": ""
   },
   {
    "code": "E",
    "severity": "info",
    "where": "több tábla",
-   "message": "Egységesítendő név: félig hártyás, félighártyás → félighártyás"
+   "message": "Egységesítendő név: félig hártyás, félighártyás → félighártyás",
+   "row": ""
   },
   {
    "code": "E",
    "severity": "info",
    "where": "több tábla",
-   "message": "Egységesítendő név: csuklyásizom, trapéz → csuklyásizom"
+   "message": "Egységesítendő név: csuklyásizom, trapéz → csuklyásizom",
+   "row": ""
   },
   {
    "code": "E",
    "severity": "info",
    "where": "több tábla",
-   "message": "Egységesítendő név: háromfejű lábikraizom, lábikraizmok → háromfejű lábikraizom"
+   "message": "Egységesítendő név: háromfejű lábikraizom, lábikraizmok → háromfejű lábikraizom",
+   "row": ""
   }
  ],
- "muscles": 45,
- "tetels": 20,
- "cards": 203
+ "muscles": 44,
+ "tetels": 18,
+ "cards": 197,
+ "skipped": [
+  "m. rectus abdominis",
+  "tetel:14",
+  "tetel:16"
+ ]
 }

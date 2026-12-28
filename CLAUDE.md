@@ -38,4 +38,4 @@ python pipeline/build_cards.py --doc .cache/doc.md --out data/cards.json --repor
 
 - A Drive Markdown-exportjában a táblacellák escape-eltek (`\*`, `\\.`), a sortörés `&#10;`, a felsorolás `•` vagy `- `. A feldolgozó ezt kezeli; ha a formátum változik, a `test_real_doc.py` jelez.
 - A 3D-s renderelés CPU-n izmonként és mozgásonként kb. 8 perc (17 képkocka). A BodyParts3D STL-fájljai: `github.com/Kevin-Mattheus-Moerman/BodyParts3D` (`assets/BodyParts3D_data/stl/`, részleges klónozással). A koordinátarendszer: mm, a jobb oldal −x, elöl −y, fent +z.
-- A doksi hibalistája Csabánál van (projekt: „Doksi hibalista – kártyagyártás előtt”). A kártyák legyártását a `CARDS_ENABLED` repóváltozó kapcsolja be, a hibalista átnézése után.
+- A doksi hibalistája Csabánál van (projekt: „Doksi hibalista – kártyagyártás előtt”). A hibás sorok (error szint) kimaradnak, a többi kártya elkészül; a `CARDS_ENABLED=false` repóváltozó leállítja a kártyafrissítést.

@@ -160,8 +160,17 @@ def test_valtozas_jelolese(tmp_path, cards):
     assert "changed_at" not in out[1]
 
 
+def test_hibas_sorok_kimaradnak(cards):
+    ids = by_id(cards)
+    assert not any(c.get("muscle") == "m. rectus abdominis" for c in cards)      # A2
+    assert "tetel:14" not in ids and "tetel:16" not in ids                       # A3, A4
+    assert "tetel:10" in ids and "pectoralis-major:origin" in ids                # a többi megmarad
+
+
 def test_parancssor_hibanal_nem_nulla(tmp_path):
     rc = bc.main(["--doc", FIX, "--out", str(tmp_path / "c.json"), "--report", str(tmp_path / "v.json")])
+    assert rc == 0
+    rc = bc.main(["--doc", FIX, "--out", str(tmp_path / "c.json"), "--report", str(tmp_path / "v.json"), "--strict"])
     assert rc == 1
     rep = json.loads((tmp_path / "v.json").read_text(encoding="utf-8"))
     assert rep["summary"]["error"] >= 4

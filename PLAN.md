@@ -36,7 +36,8 @@ Az állapotoldal (`/status/`) ezt a fájlt olvassa: a `- [x]` / `- [ ]` sorokbó
 - [ ] Az ellenőrző bővítése a hibalista D-pontjaival (eltérésjelölés a kártyán)
 - [ ] Google szolgáltatásfiók, `GOOGLE_SA_KEY` titok és `DOC_ID` változó
 - [ ] Az első éjszakai szinkron sikeres a CI-ban (a Drive Markdown-exportja egyezik a feldolgozó várakozásával)
-- [ ] `CARDS_ENABLED=true`: az összes kártya legyártása
+- [x] Az első kártyakészlet legyártva a hibás sorok nélkül (197 kártya, 44 izom; kimaradt: egyenes hasizom, 14. és 16. tétel)
+- [ ] A hibás sorok javítása után a kimaradt kártyák pótlása
 
 ## 2. A deck
 

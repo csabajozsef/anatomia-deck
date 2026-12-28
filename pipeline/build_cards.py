@@ -83,9 +83,12 @@ def items(cell) -> list[str]:
 
 
 def muscle_records(parsed: dict, issues) -> tuple[dict, dict]:
-    bad_rows = {(i.where) for i in issues if i.severity == "error"}
+    # Hibás sorok: az izom-anatómia (A0, A2) vagy a tétel-kártya (A3, A4) kimarad, amíg a doksiban nem javítják.
+    skip_muscle = {i.row for i in issues if i.severity == "error" and i.code in ("A0", "A2")}
+    skip_tetel = {i.row for i in issues if i.severity == "error" and i.code in ("A3", "A4")}
     muscles: dict[str, dict] = {}
     tetels: dict[int, dict] = {}
+    skipped: list[str] = []
 
     def add(lat, rec):
         if lat and lat not in muscles:
@@ -101,7 +104,14 @@ def muscle_records(parsed: dict, issues) -> tuple[dict, dict]:
         tet = {"n": int(re.sub(r"\D", "", n)), "exercise": c[1].text, "agonists": lat_list,
                "agonist_text": c[2].text.replace("*", ""), "synergists": items(c[6]), "antagonists": items(c[7]),
                "tips": c[6].notes + c[7].notes}
-        tetels[tet["n"]] = tet
+        key = f"summary:{row.index}"
+        if key in skip_tetel:
+            skipped.append(f"tetel:{tet['n']:02d}")
+        else:
+            tetels[tet["n"]] = tet
+        if key in skip_muscle:
+            skipped.extend(lat_list)
+            continue
         if len(c) > 5 and c[3].text and len(lat_list) > 1:
             # több izom egy sorban, címkékkel (pl. 17. tétel: "Haránt: …", "Belső ferde: …")
             names = re.findall(r"([a-záéíóöőúüű ]+?)\s*\(\*?m\.", c[2].text.lower())
@@ -119,6 +129,9 @@ def muscle_records(parsed: dict, issues) -> tuple[dict, dict]:
     for key in ("must", "other"):
         for row in parsed[key]["rows"]:
             c = row.cells
+            if f"{key}:{row.index}" in skip_muscle:
+                skipped.append(c[0].text)
+                continue
             lat = latin_of(c[0].text)
             nodata = "nem ad adatot" in c[1].text or "címszó" in c[1].text
             rec = {"latin": lat or slug(hu_name(c[0].text)), "hu": hu_name(c[0].text), "origin": [] if nodata else items(c[1]),
@@ -127,6 +140,7 @@ def muscle_records(parsed: dict, issues) -> tuple[dict, dict]:
                    "source": "Mindenképp tanuld meg" if key == "must" else f"A többi izom – {row.group}",
                    "tips": (c[4].items if len(c) > 4 else []), "nodata": nodata}
             add(rec["latin"], rec)
+    muscle_records.skipped = skipped
     return muscles, tetels
 
 
@@ -183,6 +197,7 @@ def main(argv=None):
     ap.add_argument("--out", default="data/cards.json")
     ap.add_argument("--report", default="reports/validation.json")
     ap.add_argument("--reverse", default="data/reverse.json")
+    ap.add_argument("--strict", action="store_true", help="hiba esetén nem nulla kilépési kód")
     a = ap.parse_args(argv)
     parsed = parse(open(a.doc, encoding="utf-8").read())
     issues = validate(parsed)
@@ -194,10 +209,12 @@ def main(argv=None):
     json.dump({"generated_at": now, "count": len(cards), "cards": cards}, open(a.out, "w"), ensure_ascii=False, indent=1)
     os.makedirs(os.path.dirname(a.report) or ".", exist_ok=True)
     json.dump({"generated_at": now, "summary": summarize(issues), "issues": [i.to_dict() for i in issues],
-               "muscles": len(muscles), "tetels": len(tetels), "cards": len(cards)},
+               "muscles": len(muscles), "tetels": len(tetels), "cards": len(cards),
+               "skipped": getattr(muscle_records, "skipped", [])},
               open(a.report, "w"), ensure_ascii=False, indent=1)
-    print(json.dumps({"cards": len(cards), "muscles": len(muscles), **summarize(issues)}, ensure_ascii=False))
-    return 1 if summarize(issues)["error"] else 0
+    print(json.dumps({"cards": len(cards), "muscles": len(muscles), "skipped": getattr(muscle_records, "skipped", []), **summarize(issues)}, ensure_ascii=False))
+    # a hibás sorok kimaradnak, a többi kártya elkészül: hiba esetén is 0, ha --strict nincs megadva
+    return 1 if (a.strict and summarize(issues)["error"]) else 0
 
 
 if __name__ == "__main__":

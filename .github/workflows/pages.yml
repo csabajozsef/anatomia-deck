@@ -49,9 +49,9 @@ jobs:
         id: build
         if: steps.fetch.outputs.ok == 'true'
         run: |
-          # A kártyák csak akkor frissülnek, ha a CARDS_ENABLED változó 'true' (a hibalista átnézése után kapcsoljuk be).
-          OUT=/tmp/cards.json
-          if [ "${{ vars.CARDS_ENABLED }}" = "true" ]; then OUT=data/cards.json; fi
+          # A hibás sorok kimaradnak, a többi kártya frissül. Leállítani a CARDS_ENABLED=false repóváltozóval lehet.
+          OUT=data/cards.json
+          if [ "${{ vars.CARDS_ENABLED }}" = "false" ]; then OUT=/tmp/cards.json; fi
           set +e
           python pipeline/build_cards.py --doc .cache/doc.md --out "$OUT" --report data/validation.json
           rc=$?

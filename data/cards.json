@@ -1,0 +1,4568 @@
+{
+ "generated_at": "2026-12-28T18:28:08+00:00",
+ "count": 197,
+ "cards": [
+  {
+   "id": "pectoralis-major:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a nagy mellizom?",
+    "hu": "Nagy mellizom",
+    "la": "m. pectoralis major"
+   },
+   "back": {
+    "items": [
+     "Kulcscsont mediális fele",
+     "Szegycsont: 1–6. Bordaporc",
+     "egyenes hasizom hüvelyének elülső lemezén"
+    ]
+   },
+   "hash": "5e37ad712ce6",
+   "muscle": "m. pectoralis major",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 1. tétel",
+   "tips": []
+  },
+  {
+   "id": "pectoralis-major:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a nagy mellizom!",
+    "hu": "Nagy mellizom",
+    "la": "m. pectoralis major"
+   },
+   "back": {
+    "items": [
+     "Kulcscsont mediális fele",
+     "Szegycsont: 1–6. Bordaporc",
+     "egyenes hasizom hüvelyének elülső lemezén"
+    ]
+   },
+   "hash": "35d27814ebbd",
+   "muscle": "m. pectoralis major",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 1. tétel",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "pectoralis-major:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a nagy mellizom?",
+    "hu": "Nagy mellizom",
+    "la": "m. pectoralis major"
+   },
+   "back": {
+    "items": [
+     "Felkarcsont elülső felszíne, a bicepszín-árok külső szélén (*crista tuberculi majoris*)"
+    ]
+   },
+   "hash": "ea6655b3c53d",
+   "muscle": "m. pectoralis major",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 1. tétel",
+   "tips": []
+  },
+  {
+   "id": "pectoralis-major:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a nagy mellizom?",
+    "hu": "Nagy mellizom",
+    "la": "m. pectoralis major"
+   },
+   "back": {
+    "items": [
+     "Vállízület:",
+     "közelítés: addukció (vízszintesen is)",
+     "befelé forgatás",
+     "előre és hátraemelés (flexió és extensio): flexió a kulcsonti rész, extensio a hasi rész",
+     "kilégzés segítése"
+    ]
+   },
+   "hash": "1a38d2853fe4",
+   "muscle": "m. pectoralis major",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 1. tétel",
+   "tips": []
+  },
+  {
+   "id": "quadriceps-femoris:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a négyfejű combizom?",
+    "hu": "Négyfejű combizom",
+    "la": "m. quadriceps femoris"
+   },
+   "back": {
+    "items": [
+     "egyenes combizom (*m. rectus femoris*) – elülső alsó csípőtövis (*spina iliaca anterior inferior*) (medencecsontot (pelvis) alkotó csípőcsonton)",
+     "belső vaskosizom (*m. vastus medialis*) /",
+     "középső vaskosizom (*m. vastus intermedius*) /",
+     "külső vaskosizom (*m. vastus lateralis*) – combcsont (*femur*) mediális / elülső (anterior?) / laterális felszíne"
+    ]
+   },
+   "hash": "defe042e50cd",
+   "muscle": "m. quadriceps femoris",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 2. tétel",
+   "tips": []
+  },
+  {
+   "id": "quadriceps-femoris:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a négyfejű combizom!",
+    "hu": "Négyfejű combizom",
+    "la": "m. quadriceps femoris"
+   },
+   "back": {
+    "items": [
+     "egyenes combizom (*m. rectus femoris*) – elülső alsó csípőtövis (*spina iliaca anterior inferior*) (medencecsontot (pelvis) alkotó csípőcsonton)",
+     "belső vaskosizom (*m. vastus medialis*) /",
+     "középső vaskosizom (*m. vastus intermedius*) /",
+     "külső vaskosizom (*m. vastus lateralis*) – combcsont (*femur*) mediális / elülső (anterior?) / laterális felszíne"
+    ]
+   },
+   "hash": "5cfe52e94184",
+   "muscle": "m. quadriceps femoris",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 2. tétel",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "quadriceps-femoris:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a négyfejű combizom?",
+    "hu": "Négyfejű combizom",
+    "la": "m. quadriceps femoris"
+   },
+   "back": {
+    "items": [
+     "térdkalácson (*patella*) és térdkalácsszalagon át a",
+     "sípcsont (*tibia*) érdessége"
+    ]
+   },
+   "hash": "86d83494ccd4",
+   "muscle": "m. quadriceps femoris",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 2. tétel",
+   "tips": []
+  },
+  {
+   "id": "quadriceps-femoris:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a négyfejű combizom?",
+    "hu": "Négyfejű combizom",
+    "la": "m. quadriceps femoris"
+   },
+   "back": {
+    "items": [
+     "térdfeszítés (az egyetlen térdfeszítő)",
+     "egyenes combizom (*m. rectus femoris*): csípőhajlítás is"
+    ]
+   },
+   "hash": "1c23ff90f37c",
+   "muscle": "m. quadriceps femoris",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 2. tétel",
+   "tips": []
+  },
+  {
+   "id": "latissimus-dorsi:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a széles hátizom?",
+    "hu": "Széles hátizom",
+    "la": "m. latissimus dorsi"
+   },
+   "back": {
+    "items": [
+     "T7-T12 (thoracic) alsó 6 hátcsigolya",
+     "L1-L5 (lumbar) ágyékcsigolyák",
+     "fascia thoracolumbalis (széles ágyéki pólya)",
+     "Keresztcsont hátsó felszíne",
+     "csípőtaraj",
+     "alsó 3/4 borda"
+    ]
+   },
+   "hash": "f292e37c0bc3",
+   "muscle": "m. latissimus dorsi",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 3. tétel",
+   "tips": []
+  },
+  {
+   "id": "latissimus-dorsi:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a széles hátizom!",
+    "hu": "Széles hátizom",
+    "la": "m. latissimus dorsi"
+   },
+   "back": {
+    "items": [
+     "T7-T12 (thoracic) alsó 6 hátcsigolya",
+     "L1-L5 (lumbar) ágyékcsigolyák",
+     "fascia thoracolumbalis (széles ágyéki pólya)",
+     "Keresztcsont hátsó felszíne",
+     "csípőtaraj",
+     "alsó 3/4 borda"
+    ]
+   },
+   "hash": "71df6670673a",
+   "muscle": "m. latissimus dorsi",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 3. tétel",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "latissimus-dorsi:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a széles hátizom?",
+    "hu": "Széles hátizom",
+    "la": "m. latissimus dorsi"
+   },
+   "back": {
+    "items": [
+     "Felkarcsont (humerus) elülső felszíne, a bicepszín-árok belső szélén (*crista tuberculi minoris*)"
+    ]
+   },
+   "hash": "15b4d7b3bf54",
+   "muscle": "m. latissimus dorsi",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 3. tétel",
+   "tips": []
+  },
+  {
+   "id": "latissimus-dorsi:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a széles hátizom?",
+    "hu": "Széles hátizom",
+    "la": "m. latissimus dorsi"
+   },
+   "back": {
+    "items": [
+     "Retroflexió (kar hátra) = Váll extenzió/a felemelt kart lehúzza",
+     "Közelítés/kar addukció",
+     "Internális rotáció/ befelé forgatás vállban"
+    ]
+   },
+   "hash": "0a87e68a68e8",
+   "muscle": "m. latissimus dorsi",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 3. tétel",
+   "tips": []
+  },
+  {
+   "id": "triceps-brachii:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a háromfejű karizom?",
+    "hu": "Háromfejű karizom",
+    "la": "m. triceps brachii"
+   },
+   "back": {
+    "items": [
+     "Hosszú fej: lapocka, a vállízületi árok alatt (*tuberculum infraglenoidale*)",
+     "Külső fej (laterális)",
+     "Belső fej (mediális)j: felkarcsont (*humerus*) hátsó felszíne"
+    ]
+   },
+   "hash": "50e462f00fce",
+   "muscle": "m. triceps brachii",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 5. tétel",
+   "tips": []
+  },
+  {
+   "id": "triceps-brachii:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a háromfejű karizom!",
+    "hu": "Háromfejű karizom",
+    "la": "m. triceps brachii"
+   },
+   "back": {
+    "items": [
+     "Hosszú fej: lapocka, a vállízületi árok alatt (*tuberculum infraglenoidale*)",
+     "Külső fej (laterális)",
+     "Belső fej (mediális)j: felkarcsont (*humerus*) hátsó felszíne"
+    ]
+   },
+   "hash": "4d3f7134866d",
+   "muscle": "m. triceps brachii",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 5. tétel",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "triceps-brachii:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a háromfejű karizom?",
+    "hu": "Háromfejű karizom",
+    "la": "m. triceps brachii"
+   },
+   "back": {
+    "items": [
+     "Singcsont (*ulna*) könyöknyúlványa/könyökcsúcs (*olecranon*)"
+    ]
+   },
+   "hash": "1556d1069c54",
+   "muscle": "m. triceps brachii",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 5. tétel",
+   "tips": []
+  },
+  {
+   "id": "triceps-brachii:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a háromfejű karizom?",
+    "hu": "Háromfejű karizom",
+    "la": "m. triceps brachii"
+   },
+   "back": {
+    "items": [
+     "Könyökfeszítés, extensio",
+     "hosszú fej: vállfeszítés (extensio) (kar hátrahúzása) is"
+    ]
+   },
+   "hash": "956919ec95ae",
+   "muscle": "m. triceps brachii",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 5. tétel",
+   "tips": []
+  },
+  {
+   "id": "biceps-brachii:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a kétfejű karizom?",
+    "hu": "Kétfejű karizom",
+    "la": "m. biceps brachii"
+   },
+   "back": {
+    "items": [
+     "Hosszú fej: lapocka, a vállízületi árok felett (*tuberculum supraglenoidale*)",
+     "Rövid fej:lapocka hollócsőrnyúlvány (*processus coracoideus*)"
+    ]
+   },
+   "hash": "9f9d2cf48d38",
+   "muscle": "m. biceps brachii",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 6. tétel",
+   "tips": []
+  },
+  {
+   "id": "biceps-brachii:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a kétfejű karizom!",
+    "hu": "Kétfejű karizom",
+    "la": "m. biceps brachii"
+   },
+   "back": {
+    "items": [
+     "Hosszú fej: lapocka, a vállízületi árok felett (*tuberculum supraglenoidale*)",
+     "Rövid fej:lapocka hollócsőrnyúlvány (*processus coracoideus*)"
+    ]
+   },
+   "hash": "3670483ba27a",
+   "muscle": "m. biceps brachii",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 6. tétel",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "biceps-brachii:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a kétfejű karizom?",
+    "hu": "Kétfejű karizom",
+    "la": "m. biceps brachii"
+   },
+   "back": {
+    "items": [
+     "Orsócsont (radius) érdessége (*tuberositas radii*) + bőnye (*lacertus fibrosus*) az alkar pólyájába"
+    ]
+   },
+   "hash": "6a311912a98c",
+   "muscle": "m. biceps brachii",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 6. tétel",
+   "tips": []
+  },
+  {
+   "id": "biceps-brachii:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a kétfejű karizom?",
+    "hu": "Kétfejű karizom",
+    "la": "m. biceps brachii"
+   },
+   "back": {
+    "items": [
+     "Könyökhajlítás",
+     "Szupináció (könyök)",
+     "vállhajlítás (anteflexió)",
+     "Váll befelé rotáció"
+    ]
+   },
+   "hash": "0eb429dd06e0",
+   "muscle": "m. biceps brachii",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 6. tétel",
+   "tips": []
+  },
+  {
+   "id": "deltoideus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a deltaizom , elülső és oldalsó rostok?",
+    "hu": "Deltaizom , elülső és oldalsó rostok",
+    "la": "m. deltoideus"
+   },
+   "back": {
+    "items": [
+     "Elülső rész: kulcscsont laterális harmada",
+     "oldalsó: vállcsúcs (*acromion*)",
+     "hátsó: lapockatövis"
+    ]
+   },
+   "hash": "0d3f9cbd295b",
+   "muscle": "m. deltoideus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 9. tétel",
+   "tips": []
+  },
+  {
+   "id": "deltoideus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a deltaizom , elülső és oldalsó rostok!",
+    "hu": "Deltaizom , elülső és oldalsó rostok",
+    "la": "m. deltoideus"
+   },
+   "back": {
+    "items": [
+     "Elülső rész: kulcscsont laterális harmada",
+     "oldalsó: vállcsúcs (*acromion*)",
+     "hátsó: lapockatövis"
+    ]
+   },
+   "hash": "305e4772d57d",
+   "muscle": "m. deltoideus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 9. tétel",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "deltoideus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a deltaizom , elülső és oldalsó rostok?",
+    "hu": "Deltaizom , elülső és oldalsó rostok",
+    "la": "m. deltoideus"
+   },
+   "back": {
+    "items": [
+     "Felkarcsont deltaizom-érdessége (*tuberositas deltoidea*)"
+    ]
+   },
+   "hash": "2aa9885ee7eb",
+   "muscle": "m. deltoideus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 9. tétel",
+   "tips": []
+  },
+  {
+   "id": "deltoideus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a deltaizom , elülső és oldalsó rostok?",
+    "hu": "Deltaizom , elülső és oldalsó rostok",
+    "la": "m. deltoideus"
+   },
+   "back": {
+    "items": [
+     "Elülső: hajlítás flexio, vízszintes közelítés, befelé forgatás ·",
+     "oldalsó: abduckió/távolítás (90°-ig)",
+     "hátsó: feszítés extensio, vízszintes távolítás, kifelé forgatás"
+    ]
+   },
+   "hash": "1e9f5b388ba4",
+   "muscle": "m. deltoideus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 9. tétel",
+   "tips": []
+  },
+  {
+   "id": "transversus-abdominis:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a haránt hasizom?",
+    "hu": "Haránt hasizom",
+    "la": "m. transversus abdominis"
+   },
+   "back": {
+    "items": [
+     "lágyékszalag",
+     "csípőtaraj",
+     "7–12. borda belső felszíne",
+     "ágyéki-háti pólya"
+    ]
+   },
+   "hash": "9da230a3c02b",
+   "muscle": "m. transversus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 17. tétel",
+   "tips": []
+  },
+  {
+   "id": "transversus-abdominis:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a haránt hasizom!",
+    "hu": "Haránt hasizom",
+    "la": "m. transversus abdominis"
+   },
+   "back": {
+    "items": [
+     "lágyékszalag",
+     "csípőtaraj",
+     "7–12. borda belső felszíne",
+     "ágyéki-háti pólya"
+    ]
+   },
+   "hash": "c0cc73c010e8",
+   "muscle": "m. transversus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 17. tétel",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "transversus-abdominis:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a haránt hasizom?",
+    "hu": "Haránt hasizom",
+    "la": "m. transversus abdominis"
+   },
+   "back": {
+    "items": [
+     "fehér vonal (*linea alba*)",
+     "ínlemezen át"
+    ]
+   },
+   "hash": "a256c22f3480",
+   "muscle": "m. transversus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 17. tétel",
+   "tips": []
+  },
+  {
+   "id": "transversus-abdominis:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a haránt hasizom?",
+    "hu": "Haránt hasizom",
+    "la": "m. transversus abdominis"
+   },
+   "back": {
+    "items": [
+     "hasfal behúzása",
+     "hasűri nyomás fenntartása („természetes erőemelő öv”, porckorong-tehermentesítés)"
+    ]
+   },
+   "hash": "5c63157e276c",
+   "muscle": "m. transversus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 17. tétel",
+   "tips": []
+  },
+  {
+   "id": "obliquus-internus-abdominis:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a belső ferde hasizom?",
+    "hu": "Belső ferde hasizom",
+    "la": "m. obliquus internus abdominis"
+   },
+   "back": {
+    "items": [
+     "lágyékszalag",
+     "csípőtaraj",
+     "ágyéki-háti pólya"
+    ]
+   },
+   "hash": "55cbe3da021a",
+   "muscle": "m. obliquus internus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 17. tétel",
+   "tips": []
+  },
+  {
+   "id": "obliquus-internus-abdominis:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a belső ferde hasizom!",
+    "hu": "Belső ferde hasizom",
+    "la": "m. obliquus internus abdominis"
+   },
+   "back": {
+    "items": [
+     "lágyékszalag",
+     "csípőtaraj",
+     "ágyéki-háti pólya"
+    ]
+   },
+   "hash": "13d2ca16cfe0",
+   "muscle": "m. obliquus internus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 17. tétel",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "obliquus-internus-abdominis:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a belső ferde hasizom?",
+    "hu": "Belső ferde hasizom",
+    "la": "m. obliquus internus abdominis"
+   },
+   "back": {
+    "items": [
+     "9–12. borda alsó széle",
+     "fehér vonal"
+    ]
+   },
+   "hash": "754ba4bd77ec",
+   "muscle": "m. obliquus internus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 17. tétel",
+   "tips": []
+  },
+  {
+   "id": "obliquus-internus-abdominis:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a belső ferde hasizom?",
+    "hu": "Belső ferde hasizom",
+    "la": "m. obliquus internus abdominis"
+   },
+   "back": {
+    "items": [
+     "azonos oldali fordítás",
+     "oldalhajlítás",
+     "törzshajlítás"
+    ]
+   },
+   "hash": "e1c8ea4a8983",
+   "muscle": "m. obliquus internus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 17. tétel",
+   "tips": []
+  },
+  {
+   "id": "trapezius:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a csuklyásizom?",
+    "hu": "Csuklyásizom",
+    "la": "m. trapezius"
+   },
+   "back": {
+    "items": [
+     "tarkó",
+     "hát középvonala: a csigolyák tövisnyúlványai a 12. hátcsigolyáig"
+    ]
+   },
+   "hash": "3a64124b95dc",
+   "muscle": "m. trapezius",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Rostonként más a szerepe: felső rostok – szinergista vállból nyomásnál (9); középső és alsó rostok – retrakció, depresszió a húzásoknál (3, 4, 12)",
+    "Vízszintes rostjai antagonisták a mellgyakorlatoknál (1, 7, 18)",
+    "Nyújtását nem kell tudni (09.06)"
+   ]
+  },
+  {
+   "id": "trapezius:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a csuklyásizom!",
+    "hu": "Csuklyásizom",
+    "la": "m. trapezius"
+   },
+   "back": {
+    "items": [
+     "tarkó",
+     "hát középvonala: a csigolyák tövisnyúlványai a 12. hátcsigolyáig"
+    ]
+   },
+   "hash": "ac7a6e60ab98",
+   "muscle": "m. trapezius",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Rostonként más a szerepe: felső rostok – szinergista vállból nyomásnál (9); középső és alsó rostok – retrakció, depresszió a húzásoknál (3, 4, 12)",
+    "Vízszintes rostjai antagonisták a mellgyakorlatoknál (1, 7, 18)",
+    "Nyújtását nem kell tudni (09.06)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "trapezius:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a csuklyásizom?",
+    "hu": "Csuklyásizom",
+    "la": "m. trapezius"
+   },
+   "back": {
+    "items": [
+     "lapockacsont",
+     "kulcscsont oldalsó harmada"
+    ]
+   },
+   "hash": "d618e32da5f3",
+   "muscle": "m. trapezius",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Rostonként más a szerepe: felső rostok – szinergista vállból nyomásnál (9); középső és alsó rostok – retrakció, depresszió a húzásoknál (3, 4, 12)",
+    "Vízszintes rostjai antagonisták a mellgyakorlatoknál (1, 7, 18)",
+    "Nyújtását nem kell tudni (09.06)"
+   ]
+  },
+  {
+   "id": "trapezius:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a csuklyásizom?",
+    "hu": "Csuklyásizom",
+    "la": "m. trapezius"
+   },
+   "back": {
+    "items": [
+     "lapocka emelése",
+     "lapocka süllyesztése és rögzítése",
+     "lapocka befelé és kifelé rotációja",
+     "fejfordítás"
+    ]
+   },
+   "hash": "3d271b8a124f",
+   "muscle": "m. trapezius",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Rostonként más a szerepe: felső rostok – szinergista vállból nyomásnál (9); középső és alsó rostok – retrakció, depresszió a húzásoknál (3, 4, 12)",
+    "Vízszintes rostjai antagonisták a mellgyakorlatoknál (1, 7, 18)",
+    "Nyújtását nem kell tudni (09.06)"
+   ]
+  },
+  {
+   "id": "rhomboideus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a rombuszizom?",
+    "hu": "Rombuszizom",
+    "la": "m. rhomboideus"
+   },
+   "back": {
+    "items": [
+     "6–7. nyakcsigolya tövisnyúlványa",
+     "1–4. hátcsigolya tövisnyúlványa"
+    ]
+   },
+   "hash": "358af1cce4ad",
+   "muscle": "m. rhomboideus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Szinergista a hátgyakorlatoknál (3, 4, 12)",
+    "Antagonista a mellgyakorlatoknál (1, 7, 18, 20)",
+    "Plankben stabilizátor, az elülső fűrészizommal egyensúlyban (17)",
+    "Nyújtását nem kell tudni (09.06)"
+   ]
+  },
+  {
+   "id": "rhomboideus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a rombuszizom!",
+    "hu": "Rombuszizom",
+    "la": "m. rhomboideus"
+   },
+   "back": {
+    "items": [
+     "6–7. nyakcsigolya tövisnyúlványa",
+     "1–4. hátcsigolya tövisnyúlványa"
+    ]
+   },
+   "hash": "16bebbc10fd6",
+   "muscle": "m. rhomboideus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Szinergista a hátgyakorlatoknál (3, 4, 12)",
+    "Antagonista a mellgyakorlatoknál (1, 7, 18, 20)",
+    "Plankben stabilizátor, az elülső fűrészizommal egyensúlyban (17)",
+    "Nyújtását nem kell tudni (09.06)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "rhomboideus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a rombuszizom?",
+    "hu": "Rombuszizom",
+    "la": "m. rhomboideus"
+   },
+   "back": {
+    "items": [
+     "lapocka belső éle"
+    ]
+   },
+   "hash": "8b79ae7e2c91",
+   "muscle": "m. rhomboideus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Szinergista a hátgyakorlatoknál (3, 4, 12)",
+    "Antagonista a mellgyakorlatoknál (1, 7, 18, 20)",
+    "Plankben stabilizátor, az elülső fűrészizommal egyensúlyban (17)",
+    "Nyújtását nem kell tudni (09.06)"
+   ]
+  },
+  {
+   "id": "rhomboideus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a rombuszizom?",
+    "hu": "Rombuszizom",
+    "la": "m. rhomboideus"
+   },
+   "back": {
+    "items": [
+     "a lapockát hátra és kissé felfelé húzza",
+     "lapockarögzítő"
+    ]
+   },
+   "hash": "656a20b983eb",
+   "muscle": "m. rhomboideus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Szinergista a hátgyakorlatoknál (3, 4, 12)",
+    "Antagonista a mellgyakorlatoknál (1, 7, 18, 20)",
+    "Plankben stabilizátor, az elülső fűrészizommal egyensúlyban (17)",
+    "Nyújtását nem kell tudni (09.06)"
+   ]
+  },
+  {
+   "id": "erector-spinae:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a gerincmerevítő izom?",
+    "hu": "Gerincmerevítő izom",
+    "la": "m. erector spinae"
+   },
+   "back": {
+    "items": [
+     "keresztcsont hátsó felszíne",
+     "gerinc melletti rész (*m. spinalis*): a felső ágyékcsigolyák tövisnyúlványai",
+     "leghosszabb rész (*m. longissimus*): a leghosszabb izom, a spinalis mellett",
+     "csípő-borda rész (*m. iliocostalis*): főleg a keresztcsont"
+    ]
+   },
+   "hash": "d52eb99fe94b",
+   "muscle": "m. erector spinae",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Stabilizátor „kiemelten” (3, 4, 8); antagonista a hasprésnél (10)",
+    "Saját izolációs gyakorlata a hiperextenzió (agonista; a csípőben nincs mozgás) (09.06)",
+    "Kiegészítő izomcsoport → az edzés végére",
+    "Nyújtását mutatták (09.06)"
+   ]
+  },
+  {
+   "id": "erector-spinae:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a gerincmerevítő izom!",
+    "hu": "Gerincmerevítő izom",
+    "la": "m. erector spinae"
+   },
+   "back": {
+    "items": [
+     "keresztcsont hátsó felszíne",
+     "gerinc melletti rész (*m. spinalis*): a felső ágyékcsigolyák tövisnyúlványai",
+     "leghosszabb rész (*m. longissimus*): a leghosszabb izom, a spinalis mellett",
+     "csípő-borda rész (*m. iliocostalis*): főleg a keresztcsont"
+    ]
+   },
+   "hash": "ab7d3576f8ef",
+   "muscle": "m. erector spinae",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Stabilizátor „kiemelten” (3, 4, 8); antagonista a hasprésnél (10)",
+    "Saját izolációs gyakorlata a hiperextenzió (agonista; a csípőben nincs mozgás) (09.06)",
+    "Kiegészítő izomcsoport → az edzés végére",
+    "Nyújtását mutatták (09.06)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "erector-spinae:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a gerincmerevítő izom?",
+    "hu": "Gerincmerevítő izom",
+    "la": "m. erector spinae"
+   },
+   "back": {
+    "items": [
+     "a csigolyák különböző pontjai és a bordák",
+     "*m. spinalis*: tövisnyúlványok az alsó nyakcsigolyákig",
+     "*m. iliocostalis*: bordák"
+    ]
+   },
+   "hash": "5545b5b0d5c8",
+   "muscle": "m. erector spinae",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Stabilizátor „kiemelten” (3, 4, 8); antagonista a hasprésnél (10)",
+    "Saját izolációs gyakorlata a hiperextenzió (agonista; a csípőben nincs mozgás) (09.06)",
+    "Kiegészítő izomcsoport → az edzés végére",
+    "Nyújtását mutatták (09.06)"
+   ]
+  },
+  {
+   "id": "erector-spinae:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a gerincmerevítő izom?",
+    "hu": "Gerincmerevítő izom",
+    "la": "m. erector spinae"
+   },
+   "back": {
+    "items": [
+     "a gerinc legfőbb egyenesen tartója"
+    ]
+   },
+   "hash": "5577bc97d979",
+   "muscle": "m. erector spinae",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Stabilizátor „kiemelten” (3, 4, 8); antagonista a hasprésnél (10)",
+    "Saját izolációs gyakorlata a hiperextenzió (agonista; a csípőben nincs mozgás) (09.06)",
+    "Kiegészítő izomcsoport → az edzés végére",
+    "Nyújtását mutatták (09.06)"
+   ]
+  },
+  {
+   "id": "obliquus-externus-abdominis:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a külső ferde hasizom?",
+    "hu": "Külső ferde hasizom",
+    "la": "m. obliquus externus abdominis"
+   },
+   "back": {
+    "items": [
+     "a nyolc alsó borda külső felszíne"
+    ]
+   },
+   "hash": "844fea7676c7",
+   "muscle": "m. obliquus externus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Szinergista a hasprésnél (10)",
+    "Törzsfordításnál az ellentétes oldali külső és az azonos oldali belső ferde dolgozik együtt (balra fordulás: jobb külső + bal belső) (09.06)"
+   ]
+  },
+  {
+   "id": "obliquus-externus-abdominis:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a külső ferde hasizom!",
+    "hu": "Külső ferde hasizom",
+    "la": "m. obliquus externus abdominis"
+   },
+   "back": {
+    "items": [
+     "a nyolc alsó borda külső felszíne"
+    ]
+   },
+   "hash": "7199e4d05132",
+   "muscle": "m. obliquus externus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Szinergista a hasprésnél (10)",
+    "Törzsfordításnál az ellentétes oldali külső és az azonos oldali belső ferde dolgozik együtt (balra fordulás: jobb külső + bal belső) (09.06)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "obliquus-externus-abdominis:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a külső ferde hasizom?",
+    "hu": "Külső ferde hasizom",
+    "la": "m. obliquus externus abdominis"
+   },
+   "back": {
+    "items": [
+     "hátsó-alsó rostok: a csípőlapát külső-elülső része",
+     "többi rost: ínlemezen át a fehér vonal (*linea alba*) és a csípőcsont"
+    ]
+   },
+   "hash": "da34db6f7f0d",
+   "muscle": "m. obliquus externus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Szinergista a hasprésnél (10)",
+    "Törzsfordításnál az ellentétes oldali külső és az azonos oldali belső ferde dolgozik együtt (balra fordulás: jobb külső + bal belső) (09.06)"
+   ]
+  },
+  {
+   "id": "obliquus-externus-abdominis:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a külső ferde hasizom?",
+    "hu": "Külső ferde hasizom",
+    "la": "m. obliquus externus abdominis"
+   },
+   "back": {
+    "items": [
+     "törzsfordítás az ellenkező oldalra",
+     "törzshajlítás (gerinc flexió, oldalra hajlítás)",
+     "hasprés"
+    ]
+   },
+   "hash": "27919ce15922",
+   "muscle": "m. obliquus externus abdominis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Szinergista a hasprésnél (10)",
+    "Törzsfordításnál az ellentétes oldali külső és az azonos oldali belső ferde dolgozik együtt (balra fordulás: jobb külső + bal belső) (09.06)"
+   ]
+  },
+  {
+   "id": "supraspinatus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a tövis feletti izom?",
+    "hu": "Tövis feletti izom",
+    "la": "m. supraspinatus"
+   },
+   "back": {
+    "items": [
+     "lapocka tövis feletti mélyedése"
+    ]
+   },
+   "hash": "8075e0c6a1c4",
+   "muscle": "m. supraspinatus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A rotátorköpeny 4 izma (103. dia): a váll rögzítése, mozgatása, helyben tartása és védelme; „bemelegítése, edzése nagyon fontos” (09.26). Előkerül: 9. tétel (rögzíti a felkarfejet), 3. bemelegítő blokk",
+    "Az abdukció első 30°-át végzi, utána a deltaizom veszi át (09.26)",
+    "Az oktató szerint a vizsgára a jegyzet szerint tanuljatok, az eltérések megjegyezhetők"
+   ]
+  },
+  {
+   "id": "supraspinatus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a tövis feletti izom!",
+    "hu": "Tövis feletti izom",
+    "la": "m. supraspinatus"
+   },
+   "back": {
+    "items": [
+     "lapocka tövis feletti mélyedése"
+    ]
+   },
+   "hash": "54b795484dbd",
+   "muscle": "m. supraspinatus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A rotátorköpeny 4 izma (103. dia): a váll rögzítése, mozgatása, helyben tartása és védelme; „bemelegítése, edzése nagyon fontos” (09.26). Előkerül: 9. tétel (rögzíti a felkarfejet), 3. bemelegítő blokk",
+    "Az abdukció első 30°-át végzi, utána a deltaizom veszi át (09.26)",
+    "Az oktató szerint a vizsgára a jegyzet szerint tanuljatok, az eltérések megjegyezhetők"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "supraspinatus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a tövis feletti izom?",
+    "hu": "Tövis feletti izom",
+    "la": "m. supraspinatus"
+   },
+   "back": {
+    "items": [
+     "felkarcsont"
+    ]
+   },
+   "hash": "a51f95516cda",
+   "muscle": "m. supraspinatus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A rotátorköpeny 4 izma (103. dia): a váll rögzítése, mozgatása, helyben tartása és védelme; „bemelegítése, edzése nagyon fontos” (09.26). Előkerül: 9. tétel (rögzíti a felkarfejet), 3. bemelegítő blokk",
+    "Az abdukció első 30°-át végzi, utána a deltaizom veszi át (09.26)",
+    "Az oktató szerint a vizsgára a jegyzet szerint tanuljatok, az eltérések megjegyezhetők"
+   ]
+  },
+  {
+   "id": "supraspinatus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a tövis feletti izom?",
+    "hu": "Tövis feletti izom",
+    "la": "m. supraspinatus"
+   },
+   "back": {
+    "items": [
+     "a kar távolítása (abdukció)",
+     "kifelé rotáció"
+    ]
+   },
+   "hash": "6d9e78a41f4c",
+   "muscle": "m. supraspinatus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A rotátorköpeny 4 izma (103. dia): a váll rögzítése, mozgatása, helyben tartása és védelme; „bemelegítése, edzése nagyon fontos” (09.26). Előkerül: 9. tétel (rögzíti a felkarfejet), 3. bemelegítő blokk",
+    "Az abdukció első 30°-át végzi, utána a deltaizom veszi át (09.26)",
+    "Az oktató szerint a vizsgára a jegyzet szerint tanuljatok, az eltérések megjegyezhetők"
+   ]
+  },
+  {
+   "id": "infraspinatus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a tövis alatti izom?",
+    "hu": "Tövis alatti izom",
+    "la": "m. infraspinatus"
+   },
+   "back": {
+    "items": [
+     "lapocka tövis alatti mélyedése"
+    ]
+   },
+   "hash": "0bbcdbcd7bb8",
+   "muscle": "m. infraspinatus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  },
+  {
+   "id": "infraspinatus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a tövis alatti izom!",
+    "hu": "Tövis alatti izom",
+    "la": "m. infraspinatus"
+   },
+   "back": {
+    "items": [
+     "lapocka tövis alatti mélyedése"
+    ]
+   },
+   "hash": "5f60bbb20a4e",
+   "muscle": "m. infraspinatus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "infraspinatus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a tövis alatti izom?",
+    "hu": "Tövis alatti izom",
+    "la": "m. infraspinatus"
+   },
+   "back": {
+    "items": [
+     "felkarcsont"
+    ]
+   },
+   "hash": "e9224a6c33cd",
+   "muscle": "m. infraspinatus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  },
+  {
+   "id": "infraspinatus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a tövis alatti izom?",
+    "hu": "Tövis alatti izom",
+    "la": "m. infraspinatus"
+   },
+   "back": {
+    "items": [
+     "a kar közelítése (addukció)",
+     "kifelé rotáció"
+    ]
+   },
+   "hash": "14db9a3a753b",
+   "muscle": "m. infraspinatus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  },
+  {
+   "id": "teres-minor:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a kis görgetegizom?",
+    "hu": "Kis görgetegizom",
+    "la": "m. teres minor"
+   },
+   "back": {
+    "items": [
+     "lapocka oldalsó éle"
+    ]
+   },
+   "hash": "14a1314ec8dc",
+   "muscle": "m. teres minor",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  },
+  {
+   "id": "teres-minor:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a kis görgetegizom!",
+    "hu": "Kis görgetegizom",
+    "la": "m. teres minor"
+   },
+   "back": {
+    "items": [
+     "lapocka oldalsó éle"
+    ]
+   },
+   "hash": "aec8b76fcbd8",
+   "muscle": "m. teres minor",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "teres-minor:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a kis görgetegizom?",
+    "hu": "Kis görgetegizom",
+    "la": "m. teres minor"
+   },
+   "back": {
+    "items": [
+     "felkarcsont"
+    ]
+   },
+   "hash": "4312d64b1d87",
+   "muscle": "m. teres minor",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  },
+  {
+   "id": "teres-minor:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a kis görgetegizom?",
+    "hu": "Kis görgetegizom",
+    "la": "m. teres minor"
+   },
+   "back": {
+    "items": [
+     "kifelé rotáció",
+     "közelítés"
+    ]
+   },
+   "hash": "c79a2c661293",
+   "muscle": "m. teres minor",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  },
+  {
+   "id": "subscapularis:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a lapocka alatti izom?",
+    "hu": "Lapocka alatti izom",
+    "la": "m. subscapularis"
+   },
+   "back": {
+    "items": [
+     "lapocka elülső felszíne"
+    ]
+   },
+   "hash": "559ef12b8c22",
+   "muscle": "m. subscapularis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  },
+  {
+   "id": "subscapularis:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a lapocka alatti izom!",
+    "hu": "Lapocka alatti izom",
+    "la": "m. subscapularis"
+   },
+   "back": {
+    "items": [
+     "lapocka elülső felszíne"
+    ]
+   },
+   "hash": "fe1f36e239a8",
+   "muscle": "m. subscapularis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "subscapularis:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a lapocka alatti izom?",
+    "hu": "Lapocka alatti izom",
+    "la": "m. subscapularis"
+   },
+   "back": {
+    "items": [
+     "felkarcsont"
+    ]
+   },
+   "hash": "9aae7acb94fe",
+   "muscle": "m. subscapularis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  },
+  {
+   "id": "subscapularis:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a lapocka alatti izom?",
+    "hu": "Lapocka alatti izom",
+    "la": "m. subscapularis"
+   },
+   "back": {
+    "items": [
+     "befelé rotáció",
+     "segíti a távolított kar közelítését"
+    ]
+   },
+   "hash": "8393613b8058",
+   "muscle": "m. subscapularis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  },
+  {
+   "id": "brachialis:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a karizom?",
+    "hu": "Karizom",
+    "la": "m. brachialis"
+   },
+   "back": {
+    "items": [
+     "szélesen a felkarcsont elülső felszínén"
+    ]
+   },
+   "hash": "0c27569d1bfd",
+   "muscle": "m. brachialis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "„Magyarul kell tudni a szinergistaként” – az oktató eredést és tapadást is diktált (09.26)",
+    "Szinergista: 6, 13",
+    "Kalapácsfogású karhajlításnál a karorsóizommal együtt a fő mozgató"
+   ]
+  },
+  {
+   "id": "brachialis:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a karizom!",
+    "hu": "Karizom",
+    "la": "m. brachialis"
+   },
+   "back": {
+    "items": [
+     "szélesen a felkarcsont elülső felszínén"
+    ]
+   },
+   "hash": "5ec7ac0b6724",
+   "muscle": "m. brachialis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "„Magyarul kell tudni a szinergistaként” – az oktató eredést és tapadást is diktált (09.26)",
+    "Szinergista: 6, 13",
+    "Kalapácsfogású karhajlításnál a karorsóizommal együtt a fő mozgató"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "brachialis:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a karizom?",
+    "hu": "Karizom",
+    "la": "m. brachialis"
+   },
+   "back": {
+    "items": [
+     "singcsont (*ulna*)"
+    ]
+   },
+   "hash": "4b7809e6d87a",
+   "muscle": "m. brachialis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "„Magyarul kell tudni a szinergistaként” – az oktató eredést és tapadást is diktált (09.26)",
+    "Szinergista: 6, 13",
+    "Kalapácsfogású karhajlításnál a karorsóizommal együtt a fő mozgató"
+   ]
+  },
+  {
+   "id": "brachialis:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a karizom?",
+    "hu": "Karizom",
+    "la": "m. brachialis"
+   },
+   "back": {
+    "items": [
+     "tiszta könyökhajlító"
+    ]
+   },
+   "hash": "17d4943be409",
+   "muscle": "m. brachialis",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "„Magyarul kell tudni a szinergistaként” – az oktató eredést és tapadást is diktált (09.26)",
+    "Szinergista: 6, 13",
+    "Kalapácsfogású karhajlításnál a karorsóizommal együtt a fő mozgató"
+   ]
+  },
+  {
+   "id": "iliopsoas:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a csípő-horpaszizom?",
+    "hu": "Csípő-horpaszizom",
+    "la": "m. iliopsoas"
+   },
+   "back": {
+    "items": [
+     "a 12. hátcsigolya és az 1–4. ágyékcsigolya teste és bordanyúlványa"
+    ]
+   },
+   "hash": "7a27313fd04d",
+   "muscle": "m. iliopsoas",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Az oktató maga tette be a diába (10.10)",
+    "Az alsótestes gyakorlatoknál ez a „jó válasz” antagonistának: 2, 8, 15, 16, 19 (10.18)"
+   ]
+  },
+  {
+   "id": "iliopsoas:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a csípő-horpaszizom!",
+    "hu": "Csípő-horpaszizom",
+    "la": "m. iliopsoas"
+   },
+   "back": {
+    "items": [
+     "a 12. hátcsigolya és az 1–4. ágyékcsigolya teste és bordanyúlványa"
+    ]
+   },
+   "hash": "6e673ef8dc37",
+   "muscle": "m. iliopsoas",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Az oktató maga tette be a diába (10.10)",
+    "Az alsótestes gyakorlatoknál ez a „jó válasz” antagonistának: 2, 8, 15, 16, 19 (10.18)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "iliopsoas:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a csípő-horpaszizom?",
+    "hu": "Csípő-horpaszizom",
+    "la": "m. iliopsoas"
+   },
+   "back": {
+    "items": [
+     "combcsont kistompora (*trochanter minor*)"
+    ]
+   },
+   "hash": "d0abe19c56e7",
+   "muscle": "m. iliopsoas",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Az oktató maga tette be a diába (10.10)",
+    "Az alsótestes gyakorlatoknál ez a „jó válasz” antagonistának: 2, 8, 15, 16, 19 (10.18)"
+   ]
+  },
+  {
+   "id": "iliopsoas:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a csípő-horpaszizom?",
+    "hu": "Csípő-horpaszizom",
+    "la": "m. iliopsoas"
+   },
+   "back": {
+    "items": [
+     "a csípőízület egyetlen igazi hajlítója (flexor)",
+     "rögzített alsó végtag mellett a törzset előrehajlítja"
+    ]
+   },
+   "hash": "81b6d7fc5b20",
+   "muscle": "m. iliopsoas",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Az oktató maga tette be a diába (10.10)",
+    "Az alsótestes gyakorlatoknál ez a „jó válasz” antagonistának: 2, 8, 15, 16, 19 (10.18)"
+   ]
+  },
+  {
+   "id": "semitendinosus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a féligínas izom?",
+    "hu": "Féligínas izom",
+    "la": "m. semitendinosus"
+   },
+   "back": {
+    "items": [
+     "ülőcsont"
+    ]
+   },
+   "hash": "061a1e6053e0",
+   "muscle": "m. semitendinosus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A térdhajlítók (hamstring) szinergisták: 2, 8, 15, 16, 19 (10.10, 10.18)",
+    "Az ülőcsontról eredő térdhajlítók a csípőt és a térdet is áthidalják (10.10)",
+    "Közös tapadás (*pes anserinus*): szabóizom + karcsú izom + féligínas izom – „esetleg megkérdezhetik” (10.10)"
+   ]
+  },
+  {
+   "id": "semitendinosus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a féligínas izom!",
+    "hu": "Féligínas izom",
+    "la": "m. semitendinosus"
+   },
+   "back": {
+    "items": [
+     "ülőcsont"
+    ]
+   },
+   "hash": "3c92f367b1a5",
+   "muscle": "m. semitendinosus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A térdhajlítók (hamstring) szinergisták: 2, 8, 15, 16, 19 (10.10, 10.18)",
+    "Az ülőcsontról eredő térdhajlítók a csípőt és a térdet is áthidalják (10.10)",
+    "Közös tapadás (*pes anserinus*): szabóizom + karcsú izom + féligínas izom – „esetleg megkérdezhetik” (10.10)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "semitendinosus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a féligínas izom?",
+    "hu": "Féligínas izom",
+    "la": "m. semitendinosus"
+   },
+   "back": {
+    "items": [
+     "sípcsonti érdesség (háromosztatú ín)"
+    ]
+   },
+   "hash": "531bad95c70f",
+   "muscle": "m. semitendinosus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A térdhajlítók (hamstring) szinergisták: 2, 8, 15, 16, 19 (10.10, 10.18)",
+    "Az ülőcsontról eredő térdhajlítók a csípőt és a térdet is áthidalják (10.10)",
+    "Közös tapadás (*pes anserinus*): szabóizom + karcsú izom + féligínas izom – „esetleg megkérdezhetik” (10.10)"
+   ]
+  },
+  {
+   "id": "semitendinosus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a féligínas izom?",
+    "hu": "Féligínas izom",
+    "la": "m. semitendinosus"
+   },
+   "back": {
+    "items": [
+     "térdhajlítás",
+     "hajlított térdnél a lábszár befelé forgatása"
+    ]
+   },
+   "hash": "12d1fb13552f",
+   "muscle": "m. semitendinosus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A térdhajlítók (hamstring) szinergisták: 2, 8, 15, 16, 19 (10.10, 10.18)",
+    "Az ülőcsontról eredő térdhajlítók a csípőt és a térdet is áthidalják (10.10)",
+    "Közös tapadás (*pes anserinus*): szabóizom + karcsú izom + féligínas izom – „esetleg megkérdezhetik” (10.10)"
+   ]
+  },
+  {
+   "id": "semimembranosus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a félighártyás izom?",
+    "hu": "Félighártyás izom",
+    "la": "m. semimembranosus"
+   },
+   "back": {
+    "items": [
+     "ülőcsont"
+    ]
+   },
+   "hash": "4a8cd1f40cda",
+   "muscle": "m. semimembranosus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Lásd a féligínas izomnál"
+   ]
+  },
+  {
+   "id": "semimembranosus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a félighártyás izom!",
+    "hu": "Félighártyás izom",
+    "la": "m. semimembranosus"
+   },
+   "back": {
+    "items": [
+     "ülőcsont"
+    ]
+   },
+   "hash": "93a80100cfe4",
+   "muscle": "m. semimembranosus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Lásd a féligínas izomnál"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "semimembranosus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a félighártyás izom?",
+    "hu": "Félighártyás izom",
+    "la": "m. semimembranosus"
+   },
+   "back": {
+    "items": [
+     "sípcsont belső ízületi vége"
+    ]
+   },
+   "hash": "bb69ce6fd2db",
+   "muscle": "m. semimembranosus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Lásd a féligínas izomnál"
+   ]
+  },
+  {
+   "id": "semimembranosus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a félighártyás izom?",
+    "hu": "Félighártyás izom",
+    "la": "m. semimembranosus"
+   },
+   "back": {
+    "items": [
+     "térdhajlítás",
+     "hajlított térdnél a lábszár befelé forgatása",
+     "rögzített térd mellett csípőfeszítés"
+    ]
+   },
+   "hash": "a347d719d997",
+   "muscle": "m. semimembranosus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "Lásd a féligínas izomnál"
+   ]
+  },
+  {
+   "id": "biceps-femoris:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a kétfejű combizom?",
+    "hu": "Kétfejű combizom",
+    "la": "m. biceps femoris"
+   },
+   "back": {
+    "items": [
+     "hosszú fej: ülőcsont",
+     "rövid fej: combcsont"
+    ]
+   },
+   "hash": "95eb7e307f07",
+   "muscle": "m. biceps femoris",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A rövid fej a combcsontról ered, csak a térdet hidalja át, a csípőre nincs hatása (10.10)",
+    "Ezért TRX-guggolásnál (15) a rövid fej nem szinergista (10.18)"
+   ]
+  },
+  {
+   "id": "biceps-femoris:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a kétfejű combizom!",
+    "hu": "Kétfejű combizom",
+    "la": "m. biceps femoris"
+   },
+   "back": {
+    "items": [
+     "hosszú fej: ülőcsont",
+     "rövid fej: combcsont"
+    ]
+   },
+   "hash": "094e25c9ffed",
+   "muscle": "m. biceps femoris",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A rövid fej a combcsontról ered, csak a térdet hidalja át, a csípőre nincs hatása (10.10)",
+    "Ezért TRX-guggolásnál (15) a rövid fej nem szinergista (10.18)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "biceps-femoris:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a kétfejű combizom?",
+    "hu": "Kétfejű combizom",
+    "la": "m. biceps femoris"
+   },
+   "back": {
+    "items": [
+     "szárkapocscsont feje"
+    ]
+   },
+   "hash": "5c96528624bf",
+   "muscle": "m. biceps femoris",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A rövid fej a combcsontról ered, csak a térdet hidalja át, a csípőre nincs hatása (10.10)",
+    "Ezért TRX-guggolásnál (15) a rövid fej nem szinergista (10.18)"
+   ]
+  },
+  {
+   "id": "biceps-femoris:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a kétfejű combizom?",
+    "hu": "Kétfejű combizom",
+    "la": "m. biceps femoris"
+   },
+   "back": {
+    "items": [
+     "térdhajlítás",
+     "hajlított térdnél a lábszár kifelé (!) forgatása"
+    ]
+   },
+   "hash": "b709dd34bd9d",
+   "muscle": "m. biceps femoris",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A rövid fej a combcsontról ered, csak a térdet hidalja át, a csípőre nincs hatása (10.10)",
+    "Ezért TRX-guggolásnál (15) a rövid fej nem szinergista (10.18)"
+   ]
+  },
+  {
+   "id": "triceps-surae:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a háromfejű lábikraizom?",
+    "hu": "Háromfejű lábikraizom",
+    "la": "m. triceps surae"
+   },
+   "back": {
+    "items": [
+     "belső lábikraizom: combcsont belső ízületi vége",
+     "oldalsó lábikraizom: combcsont oldalsó ízületi vége",
+     "gázlóizom: sípcsont és szárkapocscsont"
+    ]
+   },
+   "hash": "a5f7a688ae99",
+   "muscle": "m. triceps surae",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A kétfejű lábikraizom a térdet is áthidalja és hajlítja, a gázlóizom nem (09.26)",
+    "Feszített térd → kétfejű lábikraizom; hajlított térd (ülő vádli) → gázlóizom",
+    "Szinergista: 2, 8, 16"
+   ]
+  },
+  {
+   "id": "triceps-surae:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a háromfejű lábikraizom!",
+    "hu": "Háromfejű lábikraizom",
+    "la": "m. triceps surae"
+   },
+   "back": {
+    "items": [
+     "belső lábikraizom: combcsont belső ízületi vége",
+     "oldalsó lábikraizom: combcsont oldalsó ízületi vége",
+     "gázlóizom: sípcsont és szárkapocscsont"
+    ]
+   },
+   "hash": "76c911ab20c9",
+   "muscle": "m. triceps surae",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A kétfejű lábikraizom a térdet is áthidalja és hajlítja, a gázlóizom nem (09.26)",
+    "Feszített térd → kétfejű lábikraizom; hajlított térd (ülő vádli) → gázlóizom",
+    "Szinergista: 2, 8, 16"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "triceps-surae:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a háromfejű lábikraizom?",
+    "hu": "Háromfejű lábikraizom",
+    "la": "m. triceps surae"
+   },
+   "back": {
+    "items": [
+     "a három fej együtt, az Achilles-ínnal a sarokcsont gumóján"
+    ]
+   },
+   "hash": "fa7da28c983e",
+   "muscle": "m. triceps surae",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A kétfejű lábikraizom a térdet is áthidalja és hajlítja, a gázlóizom nem (09.26)",
+    "Feszített térd → kétfejű lábikraizom; hajlított térd (ülő vádli) → gázlóizom",
+    "Szinergista: 2, 8, 16"
+   ]
+  },
+  {
+   "id": "triceps-surae:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a háromfejű lábikraizom?",
+    "hu": "Háromfejű lábikraizom",
+    "la": "m. triceps surae"
+   },
+   "back": {
+    "items": [
+     "a lábfej talp felé hajlítása (plantárflexió)",
+     "hanyintás (szupináció)"
+    ]
+   },
+   "hash": "46f2287d346e",
+   "muscle": "m. triceps surae",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Mindenképp tanuld meg",
+   "tips": [
+    "A kétfejű lábikraizom a térdet is áthidalja és hajlítja, a gázlóizom nem (09.26)",
+    "Feszített térd → kétfejű lábikraizom; hajlított térd (ülő vádli) → gázlóizom",
+    "Szinergista: 2, 8, 16"
+   ]
+  },
+  {
+   "id": "levator-scapulae:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a lapockaemelő izom?",
+    "hu": "Lapockaemelő izom",
+    "la": "m. levator scapulae"
+   },
+   "back": {
+    "items": [
+     "felső 4 nyakcsigolya harántnyúlványa"
+    ]
+   },
+   "hash": "15e5fdc5d5e8",
+   "muscle": "m. levator scapulae",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Hátizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "levator-scapulae:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a lapockaemelő izom!",
+    "hu": "Lapockaemelő izom",
+    "la": "m. levator scapulae"
+   },
+   "back": {
+    "items": [
+     "felső 4 nyakcsigolya harántnyúlványa"
+    ]
+   },
+   "hash": "3b0eac9b39d5",
+   "muscle": "m. levator scapulae",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Hátizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "levator-scapulae:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a lapockaemelő izom?",
+    "hu": "Lapockaemelő izom",
+    "la": "m. levator scapulae"
+   },
+   "back": {
+    "items": [
+     "lapocka felső szöglete"
+    ]
+   },
+   "hash": "d4cfffcf42d4",
+   "muscle": "m. levator scapulae",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Hátizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "levator-scapulae:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a lapockaemelő izom?",
+    "hu": "Lapockaemelő izom",
+    "la": "m. levator scapulae"
+   },
+   "back": {
+    "items": [
+     "a lapocka emelése („kelletlen belenyugvást jelző vállmozdulat”)"
+    ]
+   },
+   "hash": "bbcaa7ee4352",
+   "muscle": "m. levator scapulae",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Hátizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "quadratus-lumborum:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a négyszögletű ágyéki izom?",
+    "hu": "Négyszögletű ágyéki izom",
+    "la": "m. quadratus lumborum"
+   },
+   "back": {
+    "items": [
+     "12. borda"
+    ]
+   },
+   "hash": "4d65ea366dbe",
+   "muscle": "m. quadratus lumborum",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Hasizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "quadratus-lumborum:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a négyszögletű ágyéki izom!",
+    "hu": "Négyszögletű ágyéki izom",
+    "la": "m. quadratus lumborum"
+   },
+   "back": {
+    "items": [
+     "12. borda"
+    ]
+   },
+   "hash": "96b5c402ec56",
+   "muscle": "m. quadratus lumborum",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Hasizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "quadratus-lumborum:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a négyszögletű ágyéki izom?",
+    "hu": "Négyszögletű ágyéki izom",
+    "la": "m. quadratus lumborum"
+   },
+   "back": {
+    "items": [
+     "csípőtaraj hátsó éle"
+    ]
+   },
+   "hash": "6c3a4b2d6e5d",
+   "muscle": "m. quadratus lumborum",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Hasizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "quadratus-lumborum:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a négyszögletű ágyéki izom?",
+    "hu": "Négyszögletű ágyéki izom",
+    "la": "m. quadratus lumborum"
+   },
+   "back": {
+    "items": [
+     "a törzs hajlítása azonos oldalra"
+    ]
+   },
+   "hash": "cb5d290fc399",
+   "muscle": "m. quadratus lumborum",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Hasizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "pectoralis-minor:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a kis mellizom?",
+    "hu": "Kis mellizom",
+    "la": "m. pectoralis minor"
+   },
+   "back": {
+    "items": [
+     "3–5. borda elülső vége"
+    ]
+   },
+   "hash": "97e3b9bf10f8",
+   "muscle": "m. pectoralis minor",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Anatómiáját nem kell, mert nem agonista (09.06)"
+   ]
+  },
+  {
+   "id": "pectoralis-minor:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a kis mellizom!",
+    "hu": "Kis mellizom",
+    "la": "m. pectoralis minor"
+   },
+   "back": {
+    "items": [
+     "3–5. borda elülső vége"
+    ]
+   },
+   "hash": "845584231205",
+   "muscle": "m. pectoralis minor",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Anatómiáját nem kell, mert nem agonista (09.06)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "pectoralis-minor:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a kis mellizom?",
+    "hu": "Kis mellizom",
+    "la": "m. pectoralis minor"
+   },
+   "back": {
+    "items": [
+     "lapocka hollócsőrnyúlványa"
+    ]
+   },
+   "hash": "32e0aea8957f",
+   "muscle": "m. pectoralis minor",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Anatómiáját nem kell, mert nem agonista (09.06)"
+   ]
+  },
+  {
+   "id": "pectoralis-minor:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a kis mellizom?",
+    "hu": "Kis mellizom",
+    "la": "m. pectoralis minor"
+   },
+   "back": {
+    "items": [
+     "rögzíti a lapockát",
+     "előre és lefelé húzza a lapockát"
+    ]
+   },
+   "hash": "84cb4edd17a2",
+   "muscle": "m. pectoralis minor",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Anatómiáját nem kell, mert nem agonista (09.06)"
+   ]
+  },
+  {
+   "id": "subclavius:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a kulcscsont alatti izom?",
+    "hu": "Kulcscsont alatti izom",
+    "la": "m. subclavius"
+   },
+   "back": {
+    "items": [
+     "1. borda belső vége"
+    ]
+   },
+   "hash": "1c0f7746c2f1",
+   "muscle": "m. subclavius",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "subclavius:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a kulcscsont alatti izom!",
+    "hu": "Kulcscsont alatti izom",
+    "la": "m. subclavius"
+   },
+   "back": {
+    "items": [
+     "1. borda belső vége"
+    ]
+   },
+   "hash": "0a33633e51a1",
+   "muscle": "m. subclavius",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "subclavius:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a kulcscsont alatti izom?",
+    "hu": "Kulcscsont alatti izom",
+    "la": "m. subclavius"
+   },
+   "back": {
+    "items": [
+     "kulcscsont oldalsó része, alul"
+    ]
+   },
+   "hash": "cc1be9c9b3e3",
+   "muscle": "m. subclavius",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "subclavius:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a kulcscsont alatti izom?",
+    "hu": "Kulcscsont alatti izom",
+    "la": "m. subclavius"
+   },
+   "back": {
+    "items": [
+     "a kulcscsont rögzítése",
+     "a kulcscsontot lefelé és a középvonal felé húzza"
+    ]
+   },
+   "hash": "07ec40449b18",
+   "muscle": "m. subclavius",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "serratus-anterior:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered az elülső fűrészizom?",
+    "hu": "Elülső fűrészizom",
+    "la": "m. serratus anterior"
+   },
+   "back": {
+    "items": [
+     "1–9. borda"
+    ]
+   },
+   "hash": "1948bce7e33c",
+   "muscle": "m. serratus anterior",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Szinergista: 1, 7, 9, 11, 20",
+    "A plank fő stabilizátoraként emelte ki, a rombuszizommal egyensúlyban (17)",
+    "Anatómiáját „nem kell mélyen” (09.06)"
+   ]
+  },
+  {
+   "id": "serratus-anterior:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered az elülső fűrészizom!",
+    "hu": "Elülső fűrészizom",
+    "la": "m. serratus anterior"
+   },
+   "back": {
+    "items": [
+     "1–9. borda"
+    ]
+   },
+   "hash": "f6d75a3c9252",
+   "muscle": "m. serratus anterior",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Szinergista: 1, 7, 9, 11, 20",
+    "A plank fő stabilizátoraként emelte ki, a rombuszizommal egyensúlyban (17)",
+    "Anatómiáját „nem kell mélyen” (09.06)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "serratus-anterior:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad az elülső fűrészizom?",
+    "hu": "Elülső fűrészizom",
+    "la": "m. serratus anterior"
+   },
+   "back": {
+    "items": [
+     "lapocka belső éle"
+    ]
+   },
+   "hash": "54ed50c1178b",
+   "muscle": "m. serratus anterior",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Szinergista: 1, 7, 9, 11, 20",
+    "A plank fő stabilizátoraként emelte ki, a rombuszizommal egyensúlyban (17)",
+    "Anatómiáját „nem kell mélyen” (09.06)"
+   ]
+  },
+  {
+   "id": "serratus-anterior:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál az elülső fűrészizom?",
+    "hu": "Elülső fűrészizom",
+    "la": "m. serratus anterior"
+   },
+   "back": {
+    "items": [
+     "a lapocka alsó szögletét előre húzza a kar vízszintes fölé emeléséhez",
+     "lapockarögzítő"
+    ]
+   },
+   "hash": "a298496390ec",
+   "muscle": "m. serratus anterior",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Mellizomzat",
+   "tips": [
+    "Szinergista: 1, 7, 9, 11, 20",
+    "A plank fő stabilizátoraként emelte ki, a rombuszizommal egyensúlyban (17)",
+    "Anatómiáját „nem kell mélyen” (09.06)"
+   ]
+  },
+  {
+   "id": "teres-major:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a nagy görgetegizom?",
+    "hu": "Nagy görgetegizom",
+    "la": "m. teres major"
+   },
+   "back": {
+    "items": [
+     "lapocka alsó szöglete"
+    ]
+   },
+   "hash": "97bc15db6609",
+   "muscle": "m. teres major",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Vállizomzat",
+   "tips": [
+    "A széles hátizom szinergistája (3, 4, 12)"
+   ]
+  },
+  {
+   "id": "teres-major:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a nagy görgetegizom!",
+    "hu": "Nagy görgetegizom",
+    "la": "m. teres major"
+   },
+   "back": {
+    "items": [
+     "lapocka alsó szöglete"
+    ]
+   },
+   "hash": "2a3c74670e3d",
+   "muscle": "m. teres major",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Vállizomzat",
+   "tips": [
+    "A széles hátizom szinergistája (3, 4, 12)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "teres-major:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a nagy görgetegizom?",
+    "hu": "Nagy görgetegizom",
+    "la": "m. teres major"
+   },
+   "back": {
+    "items": [
+     "felkarcsont"
+    ]
+   },
+   "hash": "94dd8c50b22d",
+   "muscle": "m. teres major",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Vállizomzat",
+   "tips": [
+    "A széles hátizom szinergistája (3, 4, 12)"
+   ]
+  },
+  {
+   "id": "teres-major:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a nagy görgetegizom?",
+    "hu": "Nagy görgetegizom",
+    "la": "m. teres major"
+   },
+   "back": {
+    "items": [
+     "befelé rotáció",
+     "közelítés",
+     "hátrahúzás"
+    ]
+   },
+   "hash": "8895cd434d66",
+   "muscle": "m. teres major",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Vállizomzat",
+   "tips": [
+    "A széles hátizom szinergistája (3, 4, 12)"
+   ]
+  },
+  {
+   "id": "coracobrachialis:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a hollócsőr-karizom?",
+    "hu": "Hollócsőr-karizom",
+    "la": "m. coracobrachialis"
+   },
+   "back": {
+    "items": [
+     "lapocka hollócsőrnyúlványa"
+    ]
+   },
+   "hash": "cae22004b5e8",
+   "muscle": "m. coracobrachialis",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Karizmok",
+   "tips": [
+    "Csak az előreemelésnél említették szinergistaként (09.26)"
+   ]
+  },
+  {
+   "id": "coracobrachialis:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a hollócsőr-karizom!",
+    "hu": "Hollócsőr-karizom",
+    "la": "m. coracobrachialis"
+   },
+   "back": {
+    "items": [
+     "lapocka hollócsőrnyúlványa"
+    ]
+   },
+   "hash": "0bacc4e100e8",
+   "muscle": "m. coracobrachialis",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Karizmok",
+   "tips": [
+    "Csak az előreemelésnél említették szinergistaként (09.26)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "coracobrachialis:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a hollócsőr-karizom?",
+    "hu": "Hollócsőr-karizom",
+    "la": "m. coracobrachialis"
+   },
+   "back": {
+    "items": [
+     "felkarcsont belső éle"
+    ]
+   },
+   "hash": "1f07ff9fc77d",
+   "muscle": "m. coracobrachialis",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Karizmok",
+   "tips": [
+    "Csak az előreemelésnél említették szinergistaként (09.26)"
+   ]
+  },
+  {
+   "id": "coracobrachialis:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a hollócsőr-karizom?",
+    "hu": "Hollócsőr-karizom",
+    "la": "m. coracobrachialis"
+   },
+   "back": {
+    "items": [
+     "vállízület: előreemelés (anteflexió)",
+     "befelé rotáció",
+     "közelítés"
+    ]
+   },
+   "hash": "735485fbabd1",
+   "muscle": "m. coracobrachialis",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Karizmok",
+   "tips": [
+    "Csak az előreemelésnél említették szinergistaként (09.26)"
+   ]
+  },
+  {
+   "id": "gluteus-medius:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a középső farizom?",
+    "hu": "Középső farizom",
+    "la": "m. gluteus medius"
+   },
+   "back": {
+    "items": [
+     "csípőlapát külső felszíne"
+    ]
+   },
+   "hash": "caf483029618",
+   "muscle": "m. gluteus medius",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Fő működés a csípőtávolítás; combtávolító gépen agonista (10.10)",
+    "Fellépésnél stabilizátor (19)"
+   ]
+  },
+  {
+   "id": "gluteus-medius:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a középső farizom!",
+    "hu": "Középső farizom",
+    "la": "m. gluteus medius"
+   },
+   "back": {
+    "items": [
+     "csípőlapát külső felszíne"
+    ]
+   },
+   "hash": "5b97d3bbdc4f",
+   "muscle": "m. gluteus medius",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Fő működés a csípőtávolítás; combtávolító gépen agonista (10.10)",
+    "Fellépésnél stabilizátor (19)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "gluteus-medius:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a középső farizom?",
+    "hu": "Középső farizom",
+    "la": "m. gluteus medius"
+   },
+   "back": {
+    "items": [
+     "combcsont nagytompora (*trochanter major*)"
+    ]
+   },
+   "hash": "db9a9b2b1ce5",
+   "muscle": "m. gluteus medius",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Fő működés a csípőtávolítás; combtávolító gépen agonista (10.10)",
+    "Fellépésnél stabilizátor (19)"
+   ]
+  },
+  {
+   "id": "gluteus-medius:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a középső farizom?",
+    "hu": "Középső farizom",
+    "la": "m. gluteus medius"
+   },
+   "back": {
+    "items": [
+     "combtávolítás (abdukció)",
+     "a comb befelé forgatása"
+    ]
+   },
+   "hash": "1cf1891e9504",
+   "muscle": "m. gluteus medius",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Fő működés a csípőtávolítás; combtávolító gépen agonista (10.10)",
+    "Fellépésnél stabilizátor (19)"
+   ]
+  },
+  {
+   "id": "gluteus-minimus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a kis farizom?",
+    "hu": "Kis farizom",
+    "la": "m. gluteus minimus"
+   },
+   "back": {
+    "items": [
+     "csípőlapát külső felszíne"
+    ]
+   },
+   "hash": "9f24d0439cc6",
+   "muscle": "m. gluteus minimus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Combtávolításnál szinergista (10.10)"
+   ]
+  },
+  {
+   "id": "gluteus-minimus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a kis farizom!",
+    "hu": "Kis farizom",
+    "la": "m. gluteus minimus"
+   },
+   "back": {
+    "items": [
+     "csípőlapát külső felszíne"
+    ]
+   },
+   "hash": "7755b769389d",
+   "muscle": "m. gluteus minimus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Combtávolításnál szinergista (10.10)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "gluteus-minimus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a kis farizom?",
+    "hu": "Kis farizom",
+    "la": "m. gluteus minimus"
+   },
+   "back": {
+    "items": [
+     "combcsont nagytompora (*trochanter major*)"
+    ]
+   },
+   "hash": "193a987b670e",
+   "muscle": "m. gluteus minimus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Combtávolításnál szinergista (10.10)"
+   ]
+  },
+  {
+   "id": "gluteus-minimus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a kis farizom?",
+    "hu": "Kis farizom",
+    "la": "m. gluteus minimus"
+   },
+   "back": {
+    "items": [
+     "combtávolítás (abdukció)",
+     "a comb befelé forgatása"
+    ]
+   },
+   "hash": "aa88e21bf3c5",
+   "muscle": "m. gluteus minimus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Combtávolításnál szinergista (10.10)"
+   ]
+  },
+  {
+   "id": "tensor-fasciae-latae:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a combpólyafeszítő izom?",
+    "hu": "Combpólyafeszítő izom",
+    "la": "m. tensor fasciae latae"
+   },
+   "back": {
+    "items": [
+     "elülső felső csípőtövis"
+    ]
+   },
+   "hash": "5325ec6b9c3e",
+   "muscle": "m. tensor fasciae latae",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Combtávolításnál szinergista (10.10)"
+   ]
+  },
+  {
+   "id": "tensor-fasciae-latae:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a combpólyafeszítő izom!",
+    "hu": "Combpólyafeszítő izom",
+    "la": "m. tensor fasciae latae"
+   },
+   "back": {
+    "items": [
+     "elülső felső csípőtövis"
+    ]
+   },
+   "hash": "93a1238917a5",
+   "muscle": "m. tensor fasciae latae",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Combtávolításnál szinergista (10.10)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "tensor-fasciae-latae:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a combpólyafeszítő izom?",
+    "hu": "Combpólyafeszítő izom",
+    "la": "m. tensor fasciae latae"
+   },
+   "back": {
+    "items": [
+     "a comb oldalsó inas megerősödése",
+     "sípcsont felső-oldalsó ízületi vége"
+    ]
+   },
+   "hash": "954477db22a7",
+   "muscle": "m. tensor fasciae latae",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Combtávolításnál szinergista (10.10)"
+   ]
+  },
+  {
+   "id": "tensor-fasciae-latae:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a combpólyafeszítő izom?",
+    "hu": "Combpólyafeszítő izom",
+    "la": "m. tensor fasciae latae"
+   },
+   "back": {
+    "items": [
+     "csípőhajlítás",
+     "segíti a térdfeszítést",
+     "combtávolítás",
+     "a comb kifelé forgatása"
+    ]
+   },
+   "hash": "3cf109cfa405",
+   "muscle": "m. tensor fasciae latae",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Combtávolításnál szinergista (10.10)"
+   ]
+  },
+  {
+   "id": "kis-csipokoruli-izmok:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan erednek a kis csípőkörüli izmok?",
+    "hu": "Kis csípőkörüli izmok",
+    "la": "kis-csipokoruli-izmok"
+   },
+   "back": {
+    "items": [
+     "a medence csontjai"
+    ]
+   },
+   "hash": "e4d908b95872",
+   "muscle": "kis-csipokoruli-izmok",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "kis-csipokoruli-izmok:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol erednek a kis csípőkörüli izmok!",
+    "hu": "Kis csípőkörüli izmok",
+    "la": "kis-csipokoruli-izmok"
+   },
+   "back": {
+    "items": [
+     "a medence csontjai"
+    ]
+   },
+   "hash": "a7ceef64fb63",
+   "muscle": "kis-csipokoruli-izmok",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Az órákon nem került elő"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "kis-csipokoruli-izmok:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapadnak a kis csípőkörüli izmok?",
+    "hu": "Kis csípőkörüli izmok",
+    "la": "kis-csipokoruli-izmok"
+   },
+   "back": {
+    "items": [
+     "combcsont"
+    ]
+   },
+   "hash": "a80a09bb5da7",
+   "muscle": "kis-csipokoruli-izmok",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "kis-csipokoruli-izmok:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinálnak a kis csípőkörüli izmok?",
+    "hu": "Kis csípőkörüli izmok",
+    "la": "kis-csipokoruli-izmok"
+   },
+   "back": {
+    "items": [
+     "a comb kifelé forgatása",
+     "a csípőízület rögzítése"
+    ]
+   },
+   "hash": "44b7f5aa1e23",
+   "muscle": "kis-csipokoruli-izmok",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Farizmok",
+   "tips": [
+    "Az órákon nem került elő"
+   ]
+  },
+  {
+   "id": "pectineus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a fésűizom?",
+    "hu": "Fésűizom",
+    "la": "m. pectineus"
+   },
+   "back": {
+    "items": [
+     "szeméremcsont"
+    ]
+   },
+   "hash": "de0f3b571609",
+   "muscle": "m. pectineus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "A combközelítők mind a szeméremcsontról erednek; anatómiájukat 10.10-én végigvették",
+    "Lábtolásnál széles lábtartással jobban dolgoznak (16)"
+   ]
+  },
+  {
+   "id": "pectineus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a fésűizom!",
+    "hu": "Fésűizom",
+    "la": "m. pectineus"
+   },
+   "back": {
+    "items": [
+     "szeméremcsont"
+    ]
+   },
+   "hash": "04ecbe547e1f",
+   "muscle": "m. pectineus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "A combközelítők mind a szeméremcsontról erednek; anatómiájukat 10.10-én végigvették",
+    "Lábtolásnál széles lábtartással jobban dolgoznak (16)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "pectineus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a fésűizom?",
+    "hu": "Fésűizom",
+    "la": "m. pectineus"
+   },
+   "back": {
+    "items": [
+     "combcsont"
+    ]
+   },
+   "hash": "5ebed3eca37d",
+   "muscle": "m. pectineus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "A combközelítők mind a szeméremcsontról erednek; anatómiájukat 10.10-én végigvették",
+    "Lábtolásnál széles lábtartással jobban dolgoznak (16)"
+   ]
+  },
+  {
+   "id": "pectineus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a fésűizom?",
+    "hu": "Fésűizom",
+    "la": "m. pectineus"
+   },
+   "back": {
+    "items": [
+     "gyenge combközelítő"
+    ]
+   },
+   "hash": "e4d0ec2f3b79",
+   "muscle": "m. pectineus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "A combközelítők mind a szeméremcsontról erednek; anatómiájukat 10.10-én végigvették",
+    "Lábtolásnál széles lábtartással jobban dolgoznak (16)"
+   ]
+  },
+  {
+   "id": "adductor-longus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a hosszú combközelítő izom?",
+    "hu": "Hosszú combközelítő izom",
+    "la": "m. adductor longus"
+   },
+   "back": {
+    "items": [
+     "szeméremcsont"
+    ]
+   },
+   "hash": "5b263e74ee48",
+   "muscle": "m. adductor longus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": []
+  },
+  {
+   "id": "adductor-longus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a hosszú combközelítő izom!",
+    "hu": "Hosszú combközelítő izom",
+    "la": "m. adductor longus"
+   },
+   "back": {
+    "items": [
+     "szeméremcsont"
+    ]
+   },
+   "hash": "dd4fbdc360de",
+   "muscle": "m. adductor longus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "adductor-longus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a hosszú combközelítő izom?",
+    "hu": "Hosszú combközelítő izom",
+    "la": "m. adductor longus"
+   },
+   "back": {
+    "items": [
+     "combcsont középső harmada"
+    ]
+   },
+   "hash": "1df8b3955e63",
+   "muscle": "m. adductor longus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": []
+  },
+  {
+   "id": "adductor-longus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a hosszú combközelítő izom?",
+    "hu": "Hosszú combközelítő izom",
+    "la": "m. adductor longus"
+   },
+   "back": {
+    "items": [
+     "combközelítés",
+     "hajlít",
+     "kissé kifelé forgat"
+    ]
+   },
+   "hash": "f20fe1a488ca",
+   "muscle": "m. adductor longus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": []
+  },
+  {
+   "id": "adductor-brevis:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a rövid combközelítő izom?",
+    "hu": "Rövid combközelítő izom",
+    "la": "m. adductor brevis"
+   },
+   "back": {
+    "items": [
+     "szeméremcsont"
+    ]
+   },
+   "hash": "03a413e6db14",
+   "muscle": "m. adductor brevis",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": []
+  },
+  {
+   "id": "adductor-brevis:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a rövid combközelítő izom!",
+    "hu": "Rövid combközelítő izom",
+    "la": "m. adductor brevis"
+   },
+   "back": {
+    "items": [
+     "szeméremcsont"
+    ]
+   },
+   "hash": "42404ff23383",
+   "muscle": "m. adductor brevis",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [],
+   "needs_figure": true
+  },
+  {
+   "id": "adductor-brevis:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a rövid combközelítő izom?",
+    "hu": "Rövid combközelítő izom",
+    "la": "m. adductor brevis"
+   },
+   "back": {
+    "items": [
+     "combcsont felső harmada"
+    ]
+   },
+   "hash": "12136302a104",
+   "muscle": "m. adductor brevis",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": []
+  },
+  {
+   "id": "adductor-brevis:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a rövid combközelítő izom?",
+    "hu": "Rövid combközelítő izom",
+    "la": "m. adductor brevis"
+   },
+   "back": {
+    "items": [
+     "combközelítés",
+     "kissé kifelé forgat"
+    ]
+   },
+   "hash": "c4709ee74c1e",
+   "muscle": "m. adductor brevis",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": []
+  },
+  {
+   "id": "adductor-magnus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a nagy combközelítő izom?",
+    "hu": "Nagy combközelítő izom",
+    "la": "m. adductor magnus"
+   },
+   "back": {
+    "items": [
+     "ülőcsont",
+     "szeméremcsont"
+    ]
+   },
+   "hash": "3a89b05fde62",
+   "muscle": "m. adductor magnus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "„A vizsgára a fő feladat (combközelítés) kell” (10.10)",
+    "Széles terpeszű guggolásnál, szumó felhúzásnál szinergista (2, 16)"
+   ]
+  },
+  {
+   "id": "adductor-magnus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a nagy combközelítő izom!",
+    "hu": "Nagy combközelítő izom",
+    "la": "m. adductor magnus"
+   },
+   "back": {
+    "items": [
+     "ülőcsont",
+     "szeméremcsont"
+    ]
+   },
+   "hash": "3bb5bb782298",
+   "muscle": "m. adductor magnus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "„A vizsgára a fő feladat (combközelítés) kell” (10.10)",
+    "Széles terpeszű guggolásnál, szumó felhúzásnál szinergista (2, 16)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "adductor-magnus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a nagy combközelítő izom?",
+    "hu": "Nagy combközelítő izom",
+    "la": "m. adductor magnus"
+   },
+   "back": {
+    "items": [
+     "combcsont"
+    ]
+   },
+   "hash": "ae18c0b57c47",
+   "muscle": "m. adductor magnus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "„A vizsgára a fő feladat (combközelítés) kell” (10.10)",
+    "Széles terpeszű guggolásnál, szumó felhúzásnál szinergista (2, 16)"
+   ]
+  },
+  {
+   "id": "adductor-magnus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a nagy combközelítő izom?",
+    "hu": "Nagy combközelítő izom",
+    "la": "m. adductor magnus"
+   },
+   "back": {
+    "items": [
+     "a comb legerősebb közelítője",
+     "kifelé forgat"
+    ]
+   },
+   "hash": "444567b13429",
+   "muscle": "m. adductor magnus",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "„A vizsgára a fő feladat (combközelítés) kell” (10.10)",
+    "Széles terpeszű guggolásnál, szumó felhúzásnál szinergista (2, 16)"
+   ]
+  },
+  {
+   "id": "gracilis:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a karcsú izom?",
+    "hu": "Karcsú izom",
+    "la": "m. gracilis"
+   },
+   "back": {
+    "items": [
+     "szeméremcsont"
+    ]
+   },
+   "hash": "98f8a3bed557",
+   "muscle": "m. gracilis",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "A *pes anserinus* része (szabóizom + karcsú izom + féligínas izom) – „esetleg megkérdezhetik” (10.10)"
+   ]
+  },
+  {
+   "id": "gracilis:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a karcsú izom!",
+    "hu": "Karcsú izom",
+    "la": "m. gracilis"
+   },
+   "back": {
+    "items": [
+     "szeméremcsont"
+    ]
+   },
+   "hash": "9aa709a945b8",
+   "muscle": "m. gracilis",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "A *pes anserinus* része (szabóizom + karcsú izom + féligínas izom) – „esetleg megkérdezhetik” (10.10)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "gracilis:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a karcsú izom?",
+    "hu": "Karcsú izom",
+    "la": "m. gracilis"
+   },
+   "back": {
+    "items": [
+     "háromosztatú ín, sípcsonti érdesség"
+    ]
+   },
+   "hash": "71b9482b01cf",
+   "muscle": "m. gracilis",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "A *pes anserinus* része (szabóizom + karcsú izom + féligínas izom) – „esetleg megkérdezhetik” (10.10)"
+   ]
+  },
+  {
+   "id": "gracilis:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a karcsú izom?",
+    "hu": "Karcsú izom",
+    "la": "m. gracilis"
+   },
+   "back": {
+    "items": [
+     "combközelítés"
+    ]
+   },
+   "hash": "13a89f755080",
+   "muscle": "m. gracilis",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők (139. dia)",
+   "tips": [
+    "A *pes anserinus* része (szabóizom + karcsú izom + féligínas izom) – „esetleg megkérdezhetik” (10.10)"
+   ]
+  },
+  {
+   "id": "sartorius:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a szabóizom?",
+    "hu": "Szabóizom",
+    "la": "m. sartorius"
+   },
+   "back": {
+    "items": [
+     "elülső felső csípőtövis"
+    ]
+   },
+   "hash": "1988906d17c1",
+   "muscle": "m. sartorius",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Combizmok",
+   "tips": [
+    "Csak a *pes anserinus* kapcsán került elő (10.10)"
+   ]
+  },
+  {
+   "id": "sartorius:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a szabóizom!",
+    "hu": "Szabóizom",
+    "la": "m. sartorius"
+   },
+   "back": {
+    "items": [
+     "elülső felső csípőtövis"
+    ]
+   },
+   "hash": "9cb6891c14de",
+   "muscle": "m. sartorius",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Combizmok",
+   "tips": [
+    "Csak a *pes anserinus* kapcsán került elő (10.10)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "sartorius:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a szabóizom?",
+    "hu": "Szabóizom",
+    "la": "m. sartorius"
+   },
+   "back": {
+    "items": [
+     "háromosztatú ín, sípcsonti érdesség"
+    ]
+   },
+   "hash": "b5f1e9d358fe",
+   "muscle": "m. sartorius",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Combizmok",
+   "tips": [
+    "Csak a *pes anserinus* kapcsán került elő (10.10)"
+   ]
+  },
+  {
+   "id": "sartorius:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a szabóizom?",
+    "hu": "Szabóizom",
+    "la": "m. sartorius"
+   },
+   "back": {
+    "items": [
+     "a csípőt és a térdet kissé hajlítja",
+     "járáskor az előrelendülő végtag függesztője"
+    ]
+   },
+   "hash": "cc48819ba960",
+   "muscle": "m. sartorius",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Combizmok",
+   "tips": [
+    "Csak a *pes anserinus* kapcsán került elő (10.10)"
+   ]
+  },
+  {
+   "id": "tibialis-anterior:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered az elülső sípcsonti izom?",
+    "hu": "Elülső sípcsonti izom",
+    "la": "m. tibialis anterior"
+   },
+   "back": {
+    "items": [
+     "sípcsont oldalsó ízületi vége"
+    ]
+   },
+   "hash": "e0b8f350acbb",
+   "muscle": "m. tibialis anterior",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "Ülő vádlinál antagonista; saját gyakorlata a tibialis-emelés steppadon (09.26)"
+   ]
+  },
+  {
+   "id": "tibialis-anterior:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered az elülső sípcsonti izom!",
+    "hu": "Elülső sípcsonti izom",
+    "la": "m. tibialis anterior"
+   },
+   "back": {
+    "items": [
+     "sípcsont oldalsó ízületi vége"
+    ]
+   },
+   "hash": "da4b6b78c6ab",
+   "muscle": "m. tibialis anterior",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "Ülő vádlinál antagonista; saját gyakorlata a tibialis-emelés steppadon (09.26)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "tibialis-anterior:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad az elülső sípcsonti izom?",
+    "hu": "Elülső sípcsonti izom",
+    "la": "m. tibialis anterior"
+   },
+   "back": {
+    "items": [
+     "belső ékcsont",
+     "I. lábközépcsont"
+    ]
+   },
+   "hash": "68bd77348ecb",
+   "muscle": "m. tibialis anterior",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "Ülő vádlinál antagonista; saját gyakorlata a tibialis-emelés steppadon (09.26)"
+   ]
+  },
+  {
+   "id": "tibialis-anterior:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál az elülső sípcsonti izom?",
+    "hu": "Elülső sípcsonti izom",
+    "la": "m. tibialis anterior"
+   },
+   "back": {
+    "items": [
+     "a lábfej hátrahajlítása (dorzálflexió)",
+     "hanyintás (szupináció)"
+    ]
+   },
+   "hash": "65f0309e1c74",
+   "muscle": "m. tibialis anterior",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "Ülő vádlinál antagonista; saját gyakorlata a tibialis-emelés steppadon (09.26)"
+   ]
+  },
+  {
+   "id": "peroneus-longus:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a hosszú szárkapocsizom?",
+    "hu": "Hosszú szárkapocsizom",
+    "la": "m. peroneus longus"
+   },
+   "back": {
+    "items": [
+     "szárkapocscsont feje"
+    ]
+   },
+   "hash": "8e565ebe9584",
+   "muscle": "m. peroneus longus",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "„Személyi edzői szint”, nem kell (10.26)"
+   ]
+  },
+  {
+   "id": "peroneus-longus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a hosszú szárkapocsizom!",
+    "hu": "Hosszú szárkapocsizom",
+    "la": "m. peroneus longus"
+   },
+   "back": {
+    "items": [
+     "szárkapocscsont feje"
+    ]
+   },
+   "hash": "b28af37d101c",
+   "muscle": "m. peroneus longus",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "„Személyi edzői szint”, nem kell (10.26)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "peroneus-longus:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a hosszú szárkapocsizom?",
+    "hu": "Hosszú szárkapocsizom",
+    "la": "m. peroneus longus"
+   },
+   "back": {
+    "items": [
+     "belső ékcsont",
+     "I. lábközépcsont"
+    ]
+   },
+   "hash": "29e64edd961b",
+   "muscle": "m. peroneus longus",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "„Személyi edzői szint”, nem kell (10.26)"
+   ]
+  },
+  {
+   "id": "peroneus-longus:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a hosszú szárkapocsizom?",
+    "hu": "Hosszú szárkapocsizom",
+    "la": "m. peroneus longus"
+   },
+   "back": {
+    "items": [
+     "a lábfej talp felé hajlítása",
+     "borintás (pronáció)"
+    ]
+   },
+   "hash": "478635842979",
+   "muscle": "m. peroneus longus",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "„Személyi edzői szint”, nem kell (10.26)"
+   ]
+  },
+  {
+   "id": "peroneus-brevis:origin",
+   "type": "origin",
+   "front": {
+    "q": "Honnan ered a rövid szárkapocsizom?",
+    "hu": "Rövid szárkapocsizom",
+    "la": "m. peroneus brevis"
+   },
+   "back": {
+    "items": [
+     "szárkapocscsont"
+    ]
+   },
+   "hash": "394f57f8d966",
+   "muscle": "m. peroneus brevis",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "„Személyi edzői szint”, nem kell (10.26)"
+   ]
+  },
+  {
+   "id": "peroneus-brevis:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a rövid szárkapocsizom!",
+    "hu": "Rövid szárkapocsizom",
+    "la": "m. peroneus brevis"
+   },
+   "back": {
+    "items": [
+     "szárkapocscsont"
+    ]
+   },
+   "hash": "bde5e5f18b01",
+   "muscle": "m. peroneus brevis",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "„Személyi edzői szint”, nem kell (10.26)"
+   ],
+   "needs_figure": true
+  },
+  {
+   "id": "peroneus-brevis:insertion",
+   "type": "insertion",
+   "front": {
+    "q": "Hova tapad a rövid szárkapocsizom?",
+    "hu": "Rövid szárkapocsizom",
+    "la": "m. peroneus brevis"
+   },
+   "back": {
+    "items": [
+     "V. lábközépcsont"
+    ]
+   },
+   "hash": "6d823289007e",
+   "muscle": "m. peroneus brevis",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "„Személyi edzői szint”, nem kell (10.26)"
+   ]
+  },
+  {
+   "id": "peroneus-brevis:function",
+   "type": "function",
+   "front": {
+    "q": "Mit csinál a rövid szárkapocsizom?",
+    "hu": "Rövid szárkapocsizom",
+    "la": "m. peroneus brevis"
+   },
+   "back": {
+    "items": [
+     "a lábfej talp felé hajlítása",
+     "borintás (pronáció)"
+    ]
+   },
+   "hash": "e5a12b2c8fb8",
+   "muscle": "m. peroneus brevis",
+   "level": "low",
+   "weight": 0.25,
+   "source": "A többi izom – Lábszárizmok",
+   "tips": [
+    "„Személyi edzői szint”, nem kell (10.26)"
+   ]
+  },
+  {
+   "id": "list:local-stabilizers",
+   "type": "list",
+   "front": {
+    "q": "Sorold fel a helyi stabilizátorokat (17. tétel)!"
+   },
+   "back": {
+    "items": [
+     "Sokbahasadt izom , medencefenék izmai, rekeszizom (diaphragma)"
+    ]
+   },
+   "hash": "4e07ba1398f5",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Core",
+   "tips": []
+  },
+  {
+   "id": "tetel:01",
+   "type": "tetel",
+   "front": {
+    "q": "1. tétel – Fekvenyomás vízszintes padon, rúddal"
+   },
+   "back": {
+    "agonists": "Nagy mellizom (m. pectoralis major)",
+    "synergists": [
+     "háromfejű karizom",
+     "deltaizom elülső rostjai",
+     "elülső fűrészizom"
+    ],
+    "antagonists": [
+     "széles hátizom",
+     "csuklyásizom vízszintes rostjai",
+     "rombuszizmok"
+    ]
+   },
+   "hash": "114e9ab2e54a",
+   "tetel": 1,
+   "muscles": [
+    "m. pectoralis major"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 1. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:02",
+   "type": "tetel",
+   "front": {
+    "q": "2. tétel – Guggolás rúddal (back squat)"
+   },
+   "back": {
+    "agonists": "Négyfejű combizom (m. quadriceps femoris)",
+    "synergists": [
+     "térdhajlítók összessége (hamstring)",
+     "háromfejű lábikraizom (plantárflexió)",
+     "nagy combközelítő"
+    ],
+    "antagonists": [
+     "csípő-horpaszizom (*m. iliopsoas*) / csípőhajlítók"
+    ]
+   },
+   "hash": "016bf95d7727",
+   "tetel": 2,
+   "muscles": [
+    "m. quadriceps femoris"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 2. tétel",
+   "tips": [
+    "⚠ a videó nem mondja, de mondd"
+   ]
+  },
+  {
+   "id": "tetel:03",
+   "type": "tetel",
+   "front": {
+    "q": "3. tétel – Evezés döntött törzzsel, rúddal"
+   },
+   "back": {
+    "agonists": "Széles hátizom (m. latissimus dorsi)",
+    "synergists": [
+     "csuklyásizom középső és alsó rostjai",
+     "rombuszizmok",
+     "deltaizom hátsó rostjai",
+     "nagy görgetegizom",
+     "karhajlítók"
+    ],
+    "antagonists": [
+     "nagy mellizom",
+     "deltaizom elülső rostjai"
+    ]
+   },
+   "hash": "5a8db2ef2a66",
+   "tetel": 3,
+   "muscles": [
+    "m. latissimus dorsi"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 3. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:04",
+   "type": "tetel",
+   "front": {
+    "q": "4. tétel – Egykaros evezés kézisúlyzóval (fűrészelés)"
+   },
+   "back": {
+    "agonists": "Széles hátizom (m. latissimus dorsi)",
+    "synergists": [
+     "csuklyásizom középső rostjai",
+     "rombuszizmok",
+     "deltaizom hátsó rostja",
+     "nagy görgetegizom",
+     "karhajlítók"
+    ],
+    "antagonists": [
+     "nagy mellizom",
+     "deltaizom elülső rostja"
+    ]
+   },
+   "hash": "44481d2d2667",
+   "tetel": 4,
+   "muscles": [
+    "m. latissimus dorsi"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 4. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:05",
+   "type": "tetel",
+   "front": {
+    "q": "5. tétel – Homlokra engedés (francia) rúddal"
+   },
+   "back": {
+    "agonists": "Háromfejű karizom (m. triceps brachii)",
+    "synergists": [
+     "kampóizom (*m. anconeus*)"
+    ],
+    "antagonists": [
+     "kétfejű karizom (karhajlítók)"
+    ]
+   },
+   "hash": "7e6522ead498",
+   "tetel": 5,
+   "muscles": [
+    "m. triceps brachii"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 5. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:06",
+   "type": "tetel",
+   "front": {
+    "q": "6. tétel – Karhajlítás rúddal, állva"
+   },
+   "back": {
+    "agonists": "Kétfejű karizom (m. biceps brachii)",
+    "synergists": [
+     "karizom (*m. brachialis*)",
+     "karorsói izom (*m. brachioradialis*)"
+    ],
+    "antagonists": [
+     "háromfejű karizom"
+    ]
+   },
+   "hash": "220a2f5bfad2",
+   "tetel": 6,
+   "muscles": [
+    "m. biceps brachii"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 6. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:07",
+   "type": "tetel",
+   "front": {
+    "q": "7. tétel – Fekvenyomás kézisúlyzóval 30°-os padon"
+   },
+   "back": {
+    "agonists": "Nagy mellizom (m. pectoralis major), kulcscsonti rész hangsúlyos",
+    "synergists": [
+     "deltaizom elülső része (itt hangsúlyosabb)",
+     "háromfejű karizom",
+     "elülső fűrészizom"
+    ],
+    "antagonists": [
+     "széles hátizom",
+     "csuklyásizom vízszintes rostjai",
+     "rombuszizmok"
+    ]
+   },
+   "hash": "eba9ea984e7e",
+   "tetel": 7,
+   "muscles": [
+    "m. pectoralis major"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 7. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:08",
+   "type": "tetel",
+   "front": {
+    "q": "8. tétel – Felhúzás, talajról indított klasszikus"
+   },
+   "back": {
+    "agonists": "Négyfejű combizom (m. quadriceps femoris) + nagy farizom (m. gluteus maximus)",
+    "synergists": [
+     "térdhajlítók (kétfejű combizom, féligínas, félighártyás)",
+     "háromfejű lábikraizom"
+    ],
+    "antagonists": [
+     "csípőhajlítók (csípő-horpaszizom)"
+    ]
+   },
+   "hash": "89b50cfc5852",
+   "tetel": 8,
+   "muscles": [
+    "m. quadriceps femoris",
+    "m. gluteus maximus"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 8. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:09",
+   "type": "tetel",
+   "front": {
+    "q": "9. tétel – Vállból nyomás kézisúlyzóval, ülve"
+   },
+   "back": {
+    "agonists": "Deltaizom (m. deltoideus), elülső és oldalsó rostok",
+    "synergists": [
+     "csuklyásizom felső része",
+     "elülső fűrészizom",
+     "háromfejű karizom"
+    ],
+    "antagonists": [
+     "széles hátizom"
+    ]
+   },
+   "hash": "c64c6de7cc91",
+   "tetel": 9,
+   "muscles": [
+    "m. deltoideus"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 9. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:10",
+   "type": "tetel",
+   "front": {
+    "q": "10. tétel – Hasizom, csípőhajlítás nélkül:Hasprés talajon"
+   },
+   "back": {
+    "agonists": "Egyenes hasizom (m. rectus abdominis), felső rostok",
+    "synergists": [
+     "külső és belső ferde hasizom"
+    ],
+    "antagonists": [
+     "gerincmerevítő izom (*m. erector spinae*)"
+    ]
+   },
+   "hash": "ee1c80bef0be",
+   "tetel": 10,
+   "muscles": [
+    "m. rectus abdominis"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 10. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:11",
+   "type": "tetel",
+   "front": {
+    "q": "11. tétel – Mellizmokra ható gyakorlatot felfüggesztéses edzéseszközzel: Fekvőtámaszban karhajlítás-nyújtás TRX-en"
+   },
+   "back": {
+    "agonists": "Nagy mellizom (m. pectoralis major)",
+    "synergists": [
+     "deltaizom elülső rostja",
+     "elülső fűrészizom",
+     "háromfejű karizom"
+    ],
+    "antagonists": [
+     "széles hátizom",
+     "deltaizom hátsó rostja",
+     "középső csuklyásizom",
+     "rombuszizmok (+ biceps, ha tricepszet mondtál)"
+    ]
+   },
+   "hash": "ced137702243",
+   "tetel": 11,
+   "muscles": [
+    "m. pectoralis major"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 11. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:12",
+   "type": "tetel",
+   "front": {
+    "q": "12. tétel – Hátizmokra ható gyakorlatot felfüggesztéses edzéseszközzel: Evezés szűken TRX-en"
+   },
+   "back": {
+    "agonists": "Széles hátizom (m. latissimus dorsi)",
+    "synergists": [
+     "deltaizom hátsó rostja",
+     "kétfejű karizom",
+     "karizom",
+     "rombuszizmok",
+     "középső-alsó csuklyásizom"
+    ],
+    "antagonists": [
+     "nagy mellizom",
+     "háromfejű karizom (deltaizom elülső rostja)"
+    ]
+   },
+   "hash": "2b7c3c4ed46d",
+   "tetel": 12,
+   "muscles": [
+    "m. latissimus dorsi"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 12. tétel",
+   "tips": [
+    "⚠⚠ Az egyenes hasizom nem antagonista – az oktató ezt javította"
+   ]
+  },
+  {
+   "id": "tetel:13",
+   "type": "tetel",
+   "front": {
+    "q": "13. tétel – Karhajlító izmokra ható gyakorlatot felfüggesztéses edzéseszközzel: Karhajlítás TRX-en"
+   },
+   "back": {
+    "agonists": "Kétfejű karizom (m. biceps brachii)",
+    "synergists": [
+     "karizom (*m. brachialis*)"
+    ],
+    "antagonists": [
+     "háromfejű karizom"
+    ]
+   },
+   "hash": "bea430655929",
+   "tetel": 13,
+   "muscles": [
+    "m. biceps brachii"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 13. tétel",
+   "tips": [
+    "★ a videó csak ezt mondja"
+   ]
+  },
+  {
+   "id": "tetel:15",
+   "type": "tetel",
+   "front": {
+    "q": "15. tétel – Alsó végtagra ható gyakorlatot felfüggesztéses edzéseszközzel:Guggolás TRX-en"
+   },
+   "back": {
+    "agonists": "Négyfejű combizom (m. quadriceps femoris) + nagy farizom (m. gluteus maximus)",
+    "synergists": [
+     "térdhajlítók – féligínas, félighártyás, a kétfejű combizom hosszú feje (a rövid fej nem)"
+    ],
+    "antagonists": [
+     "csípőhajlítók (csípő-horpaszizom)"
+    ]
+   },
+   "hash": "cf74aae47f34",
+   "tetel": 15,
+   "muscles": [
+    "m. quadriceps femoris",
+    "m. gluteus maximus"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 15. tétel",
+   "tips": [
+    "★★",
+    "⚠⚠ A térdhajlító nem antagonista"
+   ]
+  },
+  {
+   "id": "tetel:17",
+   "type": "tetel",
+   "front": {
+    "q": "17. tétel – Mellső alkartámasz (plank) fitballon"
+   },
+   "back": {
+    "agonists": "Nincs agonista. Helyi stabilizátor anatómiája: haránt hasizom (m. transversus abdominis) vagy belső ferde hasizom (m. obliquus internus abdominis)",
+    "synergists": [
+     "nincs kiemelhető szinergista – minden izom részt vesz. Kiemelendő: lapocka-stabilizálók (elülső fűrészizom, rombuszizmok), core, nagy farizom, négyfejű combizom"
+    ],
+    "antagonists": [
+     "nincs"
+    ]
+   },
+   "hash": "2fa09453acfc",
+   "tetel": 17,
+   "muscles": [
+    "m. transversus abdominis",
+    "m. obliquus internus abdominis"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 17. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:18",
+   "type": "tetel",
+   "front": {
+    "q": "18. tétel – Fekvenyomás kézisúlyzóval fitballon"
+   },
+   "back": {
+    "agonists": "Nagy mellizom (m. pectoralis major)",
+    "synergists": [
+     "deltaizom elülső rostja",
+     "háromfejű karizom. Külön kiemelendő: a nagy farizom folyamatos feszessége"
+    ],
+    "antagonists": [
+     "széles hátizom",
+     "csuklyásizom vízszintes rostjai",
+     "rombuszizmok"
+    ]
+   },
+   "hash": "dba0b3eb20b1",
+   "tetel": 18,
+   "muscles": [
+    "m. pectoralis major"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 18. tétel",
+   "tips": [
+    "★ – ez tartja a csípőt"
+   ]
+  },
+  {
+   "id": "tetel:19",
+   "type": "tetel",
+   "front": {
+    "q": "19. tétel – Fellépés padra"
+   },
+   "back": {
+    "agonists": "Négyfejű combizom (m. quadriceps femoris) + nagy farizom (m. gluteus maximus)",
+    "synergists": [
+     "térdhajlítók",
+     "háromfejű lábikraizom"
+    ],
+    "antagonists": [
+     "csípőhajlítók (csípő-horpaszizom)"
+    ]
+   },
+   "hash": "f8d33335edb3",
+   "tetel": 19,
+   "muscles": [
+    "m. quadriceps femoris",
+    "m. gluteus maximus"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 19. tétel",
+   "tips": []
+  },
+  {
+   "id": "tetel:20",
+   "type": "tetel",
+   "front": {
+    "q": "20. tétel – Fekvőtámaszban karhajlítás-nyújtás padon"
+   },
+   "back": {
+    "agonists": "Nagy mellizom (m. pectoralis major)",
+    "synergists": [
+     "deltaizom elülső rostja",
+     "háromfejű karizom",
+     "elülső fűrészizom"
+    ],
+    "antagonists": [
+     "széles hátizom",
+     "csuklyásizom vízszintes rostjai",
+     "rombuszizmok; a biceps is mondható"
+    ]
+   },
+   "hash": "140845b9fc1f",
+   "tetel": 20,
+   "muscles": [
+    "m. pectoralis major"
+   ],
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 20. tétel",
+   "tips": [
+    "★★ (fő)",
+    "★"
+   ]
+  },
+  {
+   "id": "rev:supraglenoidale",
+   "type": "reverse",
+   "front": {
+    "q": "Melyik izom ered a vállízületi árok felett (tuberculum supraglenoidale)?"
+   },
+   "back": {
+    "items": [
+     "a kétfejű karizom hosszú feje"
+    ]
+   },
+   "hash": "27a9f234b324",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "Összesítő, 6. tétel",
+   "tips": [
+    "Párja: a vállízületi árok alatt a háromfejű karizom hosszú feje ered."
+   ]
+  },
+  {
+   "id": "rev:infraglenoidale",
+   "type": "reverse",
+   "front": {
+    "q": "Melyik izom ered a vállízületi árok alatt (tuberculum infraglenoidale)?"
+   },
+   "back": {
+    "items": [
+     "a háromfejű karizom hosszú feje"
+    ]
+   },
+   "hash": "4a4000b3d267",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "Összesítő, 5. tétel",
+   "tips": [
+    "Párja: a vállízületi árok felett a kétfejű karizom hosszú feje ered."
+   ]
+  },
+  {
+   "id": "rev:coracoideus",
+   "type": "reverse",
+   "front": {
+    "q": "Mely izmok kapcsolódnak a lapocka hollócsőrnyúlványához (processus coracoideus)?"
+   },
+   "back": {
+    "items": [
+     "ered: a kétfejű karizom rövid feje",
+     "ered: a hollócsőr-karizom",
+     "tapad: a kis mellizom"
+    ]
+   },
+   "hash": "f596779876a9",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "Összesítő 6. tétel; A többi izom",
+   "tips": []
+  },
+  {
+   "id": "rev:bicepsz-arok",
+   "type": "reverse",
+   "front": {
+    "q": "Mi tapad a bicepszín-árok külső, és mi a belső szélén?"
+   },
+   "back": {
+    "items": [
+     "külső szél (crista tuberculi majoris): a nagy mellizom",
+     "belső szél (crista tuberculi minoris): a széles hátizom"
+    ]
+   },
+   "hash": "f2caf108550c",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "Összesítő, 1. és 3. tétel",
+   "tips": []
+  },
+  {
+   "id": "rev:ulocsont",
+   "type": "reverse",
+   "front": {
+    "q": "Mely izmok erednek az ülőcsontról?"
+   },
+   "back": {
+    "items": [
+     "féligínas izom",
+     "félighártyás izom",
+     "a kétfejű combizom hosszú feje",
+     "nagy combközelítő izom"
+    ]
+   },
+   "hash": "9b52048debf2",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "Mindenképp tanuld meg; A többi izom",
+   "tips": [
+    "A kétfejű combizom rövid feje a combcsontról ered, ezért csak a térdet hidalja át."
+   ]
+  },
+  {
+   "id": "rev:szeremcsont",
+   "type": "reverse",
+   "front": {
+    "q": "Mely izmok erednek a szeméremcsontról?"
+   },
+   "back": {
+    "items": [
+     "a combközelítők: fésűizom, hosszú, rövid és nagy combközelítő izom, karcsú izom"
+    ]
+   },
+   "hash": "f1600cb3f2f9",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Combközelítők",
+   "tips": []
+  },
+  {
+   "id": "rev:nagytompor",
+   "type": "reverse",
+   "front": {
+    "q": "Mely izmok tapadnak a combcsont nagytomporán (trochanter major)?"
+   },
+   "back": {
+    "items": [
+     "középső farizom",
+     "kis farizom"
+    ]
+   },
+   "hash": "4ca7efcbbc53",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "A többi izom – Farizmok",
+   "tips": []
+  },
+  {
+   "id": "rev:kistompor",
+   "type": "reverse",
+   "front": {
+    "q": "Melyik izom tapad a combcsont kistomporán (trochanter minor)?"
+   },
+   "back": {
+    "items": [
+     "a csípő-horpaszizom"
+    ]
+   },
+   "hash": "bc1c48b4c92f",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  },
+  {
+   "id": "rev:sipcsont-erdesseg",
+   "type": "reverse",
+   "front": {
+    "q": "Mely izmok tapadnak a sípcsont érdességén vagy mellette?"
+   },
+   "back": {
+    "items": [
+     "a négyfejű combizom (a térdkalácson és a térdkalácsszalagon át)",
+     "a háromosztatú ín (pes anserinus): szabóizom, karcsú izom, féligínas izom"
+    ]
+   },
+   "hash": "a003e3dd7241",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "Összesítő 2. tétel; A többi izom",
+   "tips": []
+  },
+  {
+   "id": "rev:sarokgumo",
+   "type": "reverse",
+   "front": {
+    "q": "Melyik izom tapad az Achilles-ínnal a sarokcsont gumóján?"
+   },
+   "back": {
+    "items": [
+     "a háromfejű lábikraizom (két lábikrafej + gázlóizom)"
+    ]
+   },
+   "hash": "36b754f8740d",
+   "level": "mid",
+   "weight": 0.5,
+   "source": "Mindenképp tanuld meg",
+   "tips": []
+  }
+ ]
+}
