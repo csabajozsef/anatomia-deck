@@ -225,6 +225,8 @@ def test_minden_3d_abra_feliratai_elfernek(browser, url):
         p = ctx.new_page()
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
+        # szélesebb betűvel is férjen el (a gépek alapbetűje eltér)
+        p.add_init_script("addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '.ov text{letter-spacing:.06em}'; document.head.append(s); })")
         p.goto(url + "labor/abrak.html")
         p.wait_for_selector("[data-ready]")
         assert p.locator(".row").count() == len(json.loads((ROOT / "site/frames/index.json").read_text()))

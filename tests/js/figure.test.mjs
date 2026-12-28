@@ -20,11 +20,14 @@ test("mozgás közben a felirat a jelölt ponttal együtt mozog, nem ugrál", ()
   assert.deepEqual([c.x0 - a.x0, c.y0 - a.y0], [10, 5]);
 });
 
-test("a hosszú felirat két sorba törik", () => {
+test("a hosszú felirat több sorba törik", () => {
   assert.deepEqual(wrap("rövid"), ["rövid"]);
   const w = wrap("keresztcsont, ágyékcsigolyák");
   assert.equal(w.length, 2);
   assert.equal(w.join(" "), "keresztcsont, ágyékcsigolyák");
+  const l = wrap("belső ékcsont, I. lábközépcsont (a talp alatt, takarásban)");
+  assert.equal(l.length, 3);
+  assert.ok(l.every((x) => x.length <= 26), l.join("|"));
 });
 
 test("a kis figura ugyanazt a mozgást végzi", () => {

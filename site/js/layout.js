@@ -1,12 +1,17 @@
 // Feliratok elhelyezése a 3D-s ábrán: minden szöveg szabad helyre kerül, a jelölőkre és egymásra nem lóg rá.
 export const over = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
 
-// hosszú felirat két sorba: a középhez legközelebbi szóköznél törik
+// hosszú felirat több, nagyjából egyforma sorba (sorokként legfeljebb kb. `max` betű)
 export function wrap(s, max = 24) {
-  if (s.length <= max) return [s];
-  let best = -1;
-  for (let i = s.indexOf(" "); i >= 0; i = s.indexOf(" ", i + 1)) if (best < 0 || Math.abs(i - s.length / 2) < Math.abs(best - s.length / 2)) best = i;
-  return best < 0 ? [s] : [s.slice(0, best), s.slice(best + 1)];
+  const n = Math.ceil(s.length / max);
+  if (n < 2) return [s];
+  const goal = s.length / n, out = [""];
+  for (const w of s.split(" ")) {
+    const cur = out[out.length - 1], next = cur ? cur + " " + w : w;
+    if (cur && out.length < n && Math.abs(next.length - goal) > Math.abs(cur.length - goal)) out.push(w);
+    else out[out.length - 1] = next;
+  }
+  return out;
 }
 
 const RINGS = [];
