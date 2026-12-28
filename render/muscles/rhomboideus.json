@@ -1,0 +1,68 @@
+{
+ "muscle": "m. rhomboideus",
+ "hu": "Rombuszizom",
+ "motion_hu": "a lapocka hátrahúzása",
+ "motion": {
+  "scap_pro": [
+   14,
+   -10
+  ],
+  "scap_elev": [
+   -4,
+   6
+  ]
+ },
+ "pose": {
+  "scap_only": 1
+ },
+ "bones": [
+  "C",
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "nagy rombuszizom",
+   "la": "m. rhomboideus major",
+   "models": [
+    "FMA13381"
+   ],
+   "origin": [
+    "T"
+   ],
+   "insertion": [
+    "sca"
+   ],
+   "org_hu": "1–4. hátcsigolya",
+   "org_la": "processus spinosi",
+   "ins_hu": "a lapocka belső éle",
+   "ins_la": "margo medialis scapulae"
+  },
+  {
+   "hu": "kis rombuszizom",
+   "la": "m. rhomboideus minor",
+   "models": [
+    "FMA13383"
+   ],
+   "origin": [
+    "C",
+    "t1"
+   ],
+   "insertion": [
+    "sca"
+   ],
+   "org_hu": "6–7. nyakcsigolya",
+   "org_la": "processus spinosi",
+   "ins_hu": "a lapocka belső éle",
+   "ins_la": "margo medialis scapulae"
+  }
+ ],
+ "camera": {
+  "az": 165,
+  "el": 10,
+  "name": "3/4-es nézet hátulról",
+  "fill": 0.5
+ },
+ "mini_on": "scapula"
+}

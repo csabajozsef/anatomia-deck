@@ -1,0 +1,195 @@
+{
+ "muscle": "m. erector spinae",
+ "hu": "Gerincmerevítő izom",
+ "motion_hu": "a törzs felegyenesítése (extensio)",
+ "motion": {
+  "spine_flex": [
+   45,
+   0
+  ]
+ },
+ "bones": [
+  "occ",
+  "C",
+  "thorax",
+  "L",
+  "sac",
+  "hip"
+ ],
+ "heads": [
+  {
+   "hu": "csípő-borda rész",
+   "la": "m. iliocostalis",
+   "models": [
+    "FMA22740"
+   ],
+   "origin": [
+    "sac",
+    "hip"
+   ],
+   "insertion": [
+    "ribs"
+   ],
+   "org_hu": "keresztcsont, csípőtaraj",
+   "org_la": "os sacrum",
+   "ins_hu": "bordák",
+   "ins_la": "costae"
+  },
+  {
+   "hu": "leghosszabb rész",
+   "la": "m. longissimus",
+   "models": [
+    "FMA22751"
+   ],
+   "origin": [
+    "sac",
+    "L"
+   ],
+   "insertion": [
+    "ribs",
+    "T"
+   ],
+   "org_hu": "keresztcsont, ágyékcsigolyák",
+   "org_la": "os sacrum",
+   "ins_hu": "bordák, hátcsigolyák",
+   "ins_la": "costae, processus transversi"
+  },
+  {
+   "hu": "gerinc melletti rész",
+   "la": "m. spinalis",
+   "models": [
+    "FMA22779"
+   ],
+   "origin": [
+    "L",
+    "t11",
+    "t12"
+   ],
+   "insertion": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "t7",
+    "t8"
+   ],
+   "org_hu": "felső ágyékcsigolyák",
+   "org_la": "processus spinosi",
+   "ins_hu": "tövisnyúlványok",
+   "ins_la": "processus spinosi",
+   "tol": 6
+  },
+  {
+   "hu": "-",
+   "la": "-",
+   "models": [
+    "FMA22742"
+   ],
+   "origin": [
+    "r6",
+    "r7",
+    "r8",
+    "r9",
+    "r10",
+    "r11"
+   ],
+   "insertion": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "org_hu": "",
+   "org_la": "",
+   "ins_hu": "",
+   "ins_la": "",
+   "marker": false
+  },
+  {
+   "hu": "-",
+   "la": "-",
+   "models": [
+    "FMA22744"
+   ],
+   "origin": [
+    "r3",
+    "r4",
+    "r5",
+    "r6"
+   ],
+   "insertion": [
+    "C"
+   ],
+   "org_hu": "",
+   "org_la": "",
+   "ins_hu": "",
+   "ins_la": "",
+   "marker": false
+  },
+  {
+   "hu": "-",
+   "la": "-",
+   "models": [
+    "FMA22754"
+   ],
+   "origin": [
+    "T"
+   ],
+   "insertion": [
+    "C"
+   ],
+   "org_hu": "",
+   "org_la": "",
+   "ins_hu": "",
+   "ins_la": "",
+   "marker": false
+  },
+  {
+   "hu": "-",
+   "la": "-",
+   "models": [
+    "FMA22757"
+   ],
+   "origin": [
+    "T"
+   ],
+   "insertion": [
+    "C"
+   ],
+   "org_hu": "",
+   "org_la": "",
+   "ins_hu": "",
+   "ins_la": "",
+   "marker": false
+  },
+  {
+   "hu": "-",
+   "la": "-",
+   "models": [
+    "FMA22781"
+   ],
+   "origin": [
+    "T",
+    "c7"
+   ],
+   "insertion": [
+    "c2",
+    "c3"
+   ],
+   "org_hu": "",
+   "org_la": "",
+   "ins_hu": "",
+   "ins_la": "",
+   "tol": 8,
+   "marker": false
+  }
+ ],
+ "camera": {
+  "az": 140,
+  "el": 8,
+  "name": "3/4-es nézet hátulról"
+ },
+ "mini_on": "spine"
+}

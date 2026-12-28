@@ -1,0 +1,55 @@
+{
+ "muscle": "m. gluteus maximus",
+ "hu": "Nagy farizom",
+ "motion_hu": "csípőfeszítés (extensio)",
+ "motion": {
+  "hip_flex": [
+   80,
+   0
+  ],
+  "knee": [
+   80,
+   0
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "nagy farizom",
+   "la": "m. gluteus maximus",
+   "models": [
+    "FMA22328"
+   ],
+   "origin": [
+    "sac",
+    "hip"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "csípőlapát, keresztcsont",
+   "org_la": "ala ossis ilii, os sacrum",
+   "ins_hu": "combcsont farizomi érdessége",
+   "ins_la": "tuberositas glutea",
+   "tol": 5
+  }
+ ],
+ "camera": {
+  "az": 125,
+  "el": 10,
+  "name": "3/4-es nézet hátulról",
+  "focus": [
+   "fem"
+  ],
+  "fill": 0.7
+ },
+ "mini_on": "hip"
+}

@@ -1,0 +1,51 @@
+{
+ "muscle": "m. brachialis",
+ "hu": "Karizom",
+ "motion_hu": "könyökhajlítás (flexio)",
+ "motion": {
+  "elbow": [
+   0,
+   80
+  ]
+ },
+ "bones": [
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "karizom",
+   "la": "m. brachialis",
+   "models": [
+    "FMA37668"
+   ],
+   "origin": [
+    "hum"
+   ],
+   "insertion": [
+    "uln"
+   ],
+   "org_hu": "a felkarcsont elülső felszíne",
+   "org_la": "humerus",
+   "ins_hu": "singcsont",
+   "ins_la": "tuberositas ulnae",
+   "limits": {
+    "origin_z": [
+     1068,
+     1400
+    ]
+   },
+   "tendon": [
+    0,
+    0.9
+   ]
+  }
+ ],
+ "camera": {
+  "az": 50,
+  "el": 10,
+  "name": "3/4-es nézet elölről"
+ },
+ "mini_on": "upperarm"
+}

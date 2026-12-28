@@ -1,0 +1,46 @@
+{
+ "muscle": "m. gluteus medius",
+ "hu": "Középső farizom",
+ "motion_hu": "combtávolítás (abdukció)",
+ "motion": {
+  "hip_abd": [
+   0,
+   38
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "középső farizom",
+   "la": "m. gluteus medius",
+   "models": [
+    "FMA22330"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "a csípőlapát külső felszíne",
+   "org_la": "ala ossis ilii",
+   "ins_hu": "nagytompor",
+   "ins_la": "trochanter major"
+  }
+ ],
+ "camera": {
+  "az": 145,
+  "el": 8,
+  "name": "3/4-es nézet hátulról",
+  "fill": 0.5
+ },
+ "mini_on": "hip"
+}

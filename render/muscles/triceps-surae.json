@@ -1,0 +1,91 @@
+{
+ "muscle": "m. triceps surae",
+ "hu": "Háromfejű lábikraizom",
+ "motion_hu": "talp felé hajlítás (plantárflexió)",
+ "motion": {
+  "plantar": [
+   -15,
+   40
+  ]
+ },
+ "bones": [
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "gázlóizom",
+   "la": "m. soleus",
+   "models": [
+    "FMA22558",
+    "FMA258847"
+   ],
+   "origin": [
+    "tib",
+    "fib"
+   ],
+   "insertion": [
+    "cal"
+   ],
+   "org_hu": "sípcsont és szárkapocscsont",
+   "org_la": "tibia, fibula",
+   "ins_hu": "sarokcsont gumója (Achilles-ín)",
+   "ins_la": "tuber calcanei",
+   "tendon_models": [
+    "FMA258847"
+   ],
+   "limits": {
+    "origin_z": [
+     265,
+     400
+    ]
+   }
+  },
+  {
+   "hu": "belső lábikraizom",
+   "la": "m. gastrocnemius, caput mediale",
+   "models": [
+    "FMA45957"
+   ],
+   "origin": [
+    "fem"
+   ],
+   "insertion": [
+    "@low:cal~"
+   ],
+   "org_hu": "combcsont belső ízületi vége",
+   "org_la": "condylus medialis femoris",
+   "ins_hu": "sarokcsont gumója (Achilles-ín)",
+   "ins_la": "tuber calcanei"
+  },
+  {
+   "hu": "oldalsó lábikraizom",
+   "la": "m. gastrocnemius, caput laterale",
+   "models": [
+    "FMA45960"
+   ],
+   "origin": [
+    "fem"
+   ],
+   "insertion": [
+    "@low:cal~"
+   ],
+   "org_hu": "combcsont oldalsó ízületi vége",
+   "org_la": "condylus lateralis femoris",
+   "ins_hu": "sarokcsont gumója (Achilles-ín)",
+   "ins_la": "tuber calcanei"
+  }
+ ],
+ "camera": {
+  "az": 140,
+  "el": 6,
+  "name": "3/4-es nézet hátulról",
+  "focus": [
+   "cal",
+   "mts"
+  ]
+ },
+ "mini_on": "shank"
+}

@@ -1,0 +1,56 @@
+{
+ "muscle": "m. tibialis anterior",
+ "hu": "Elülső sípcsonti izom",
+ "motion_hu": "a lábfej hátrahajlítása (dorzálflexió)",
+ "motion": {
+  "plantar": [
+   30,
+   -15
+  ]
+ },
+ "bones": [
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "elülső sípcsonti izom",
+   "la": "m. tibialis anterior",
+   "models": [
+    "FMA22544"
+   ],
+   "origin": [
+    "tib"
+   ],
+   "insertion": [
+    "cun1",
+    "mt1"
+   ],
+   "org_hu": "sípcsont oldalsó ízületi vége",
+   "org_la": "condylus lateralis tibiae",
+   "ins_hu": "belső ékcsont, I. lábközépcsont",
+   "ins_la": "os cuneiforme mediale",
+   "limits": {
+    "origin_z": [
+     170,
+     400
+    ]
+   },
+   "tendon": [
+    0,
+    0.62
+   ]
+  }
+ ],
+ "camera": {
+  "az": 35,
+  "el": 10,
+  "name": "3/4-es nézet elölről",
+  "focus": [
+   "mts"
+  ]
+ },
+ "mini_on": "shank"
+}

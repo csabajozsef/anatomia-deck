@@ -1,0 +1,44 @@
+{
+ "muscle": "m. quadratus lumborum",
+ "hu": "Négyszögletű ágyéki izom",
+ "motion_hu": "törzshajlítás azonos oldalra",
+ "motion": {
+  "spine_lat": [
+   0,
+   24
+  ]
+ },
+ "bones": [
+  "thorax",
+  "L",
+  "sac",
+  "hip"
+ ],
+ "heads": [
+  {
+   "hu": "négyszögletű ágyéki izom",
+   "la": "m. quadratus lumborum",
+   "models": [
+    "FMA22348"
+   ],
+   "origin": [
+    "r12"
+   ],
+   "insertion": [
+    "hip"
+   ],
+   "org_hu": "12. borda",
+   "org_la": "costa XII",
+   "ins_hu": "csípőtaraj hátsó éle",
+   "ins_la": "crista iliaca",
+   "tol": 8
+  }
+ ],
+ "camera": {
+  "az": 165,
+  "el": 8,
+  "name": "3/4-es nézet hátulról",
+  "fill": 0.5
+ },
+ "mini_on": "belly"
+}

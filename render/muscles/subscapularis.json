@@ -1,0 +1,44 @@
+{
+ "muscle": "m. subscapularis",
+ "hu": "Lapocka alatti izom",
+ "motion_hu": "befelé forgatás (rotatio)",
+ "motion": {
+  "sh_ext": [
+   40,
+   -22
+  ]
+ },
+ "pose": {
+  "elbow": 90
+ },
+ "bones": [
+  "girdle",
+  "arm"
+ ],
+ "heads": [
+  {
+   "hu": "lapocka alatti izom",
+   "la": "m. subscapularis",
+   "models": [
+    "FMA13414"
+   ],
+   "origin": [
+    "sca"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "a lapocka elülső felszíne",
+   "org_la": "fossa subscapularis",
+   "ins_hu": "felkarcsont kis gumója",
+   "ins_la": "tuberculum minus"
+  }
+ ],
+ "camera": {
+  "az": 5,
+  "el": 14,
+  "name": "3/4-es nézet elölről",
+  "fill": 0.45
+ },
+ "mini_on": "shoulder"
+}

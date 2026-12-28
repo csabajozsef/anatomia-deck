@@ -1,0 +1,115 @@
+{
+ "muscle": "kis csípőkörüli izmok",
+ "hu": "Kis csípőkörüli izmok",
+ "motion_hu": "",
+ "static": true,
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "körte alakú izom",
+   "la": "m. piriformis",
+   "models": [
+    "FMA22340"
+   ],
+   "origin": [
+    "sac",
+    "hip"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "a medence csontjai",
+   "org_la": "os coxae, os sacrum",
+   "ins_hu": "combcsont",
+   "ins_la": "femur",
+   "tol": 8
+  },
+  {
+   "hu": "belső elfedő izom",
+   "la": "m. obturator internus",
+   "models": [
+    "FMA22324"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "a medence csontjai",
+   "org_la": "os coxae, os sacrum",
+   "ins_hu": "combcsont",
+   "ins_la": "femur",
+   "tol": 8
+  },
+  {
+   "hu": "felső ikerizom",
+   "la": "m. gemellus superior",
+   "models": [
+    "FMA22334"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "a medence csontjai",
+   "org_la": "os coxae, os sacrum",
+   "ins_hu": "combcsont",
+   "ins_la": "femur",
+   "tol": 8
+  },
+  {
+   "hu": "alsó ikerizom",
+   "la": "m. gemellus inferior",
+   "models": [
+    "FMA22336"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "a medence csontjai",
+   "org_la": "os coxae, os sacrum",
+   "ins_hu": "combcsont",
+   "ins_la": "femur",
+   "tol": 8
+  },
+  {
+   "hu": "négyszögű combizom",
+   "la": "m. quadratus femoris",
+   "models": [
+    "FMA22338"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "a medence csontjai",
+   "org_la": "os coxae, os sacrum",
+   "ins_hu": "combcsont",
+   "ins_la": "femur",
+   "tol": 8
+  }
+ ],
+ "camera": {
+  "az": 165,
+  "el": 6,
+  "name": "3/4-es nézet hátulról",
+  "fill": 0.55
+ },
+ "mini_on": "hip"
+}

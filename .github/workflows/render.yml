@@ -1,0 +1,60 @@
+name: 3D-s ábrák
+
+# Csak azt az izmot rendereli újra, amelynek a beállítófájlja eltér a kész ábrától (render/stale.py),
+# ezért a saját commitja nem indít újabb kört.
+on:
+  push:
+    branches: [lab]
+    paths: ["render/muscles/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: lab
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - id: stale
+        run: |
+          python render/stale.py | tee /tmp/stale
+          echo "n=$(grep -c . /tmp/stale || true)" >> "$GITHUB_OUTPUT"
+      - if: steps.stale.outputs.n != '0'
+        uses: actions/cache@v4
+        with:
+          path: render/bodyparts3d
+          key: bp3d-${{ hashFiles('render/skeleton.py', 'render/muscles/*.json') }}
+          restore-keys: bp3d-
+      - if: steps.stale.outputs.n != '0'
+        name: Renderelés
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
+          pip install -q bpy==5.1.2 --extra-index-url https://download.blender.org/pypi/
+          pip install -q numpy scipy pillow
+          python render/fetch_models.py
+          while read -r s; do python render/scene.py "render/muscles/$s.json"; done < /tmp/stale
+          python render/stale.py --stamp
+      - if: steps.stale.outputs.n != '0'
+        name: Kész képek a lab ágra
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/frames
+          git diff --cached --quiet && exit 0
+          git commit -m "3D-s ábrák: $(paste -sd' ' /tmp/stale)"
+          git pull --rebase origin lab && git push origin lab
+          gh workflow run pages.yml --ref lab

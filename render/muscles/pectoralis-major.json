@@ -1,0 +1,81 @@
+{
+ "muscle": "m. pectoralis major",
+ "hu": "Nagy mellizom",
+ "motion_hu": "vízszintes közelítés (addukció)",
+ "motion": {
+  "sh_hor": [
+   -5,
+   75
+  ]
+ },
+ "pose": {
+  "sh_abd": 62,
+  "scap_up": 15
+ },
+ "bones": [
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "kulcscsonti rész",
+   "la": "pars clavicularis",
+   "models": [
+    "FMA34690"
+   ],
+   "origin": [
+    "cla"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "kulcscsont belső fele",
+   "org_la": "clavicula",
+   "ins_hu": "bicepszín-árok külső széle",
+   "ins_la": "crista tuberculi majoris"
+  },
+  {
+   "hu": "szegycsonti-bordai rész",
+   "la": "pars sternocostalis",
+   "models": [
+    "FMA79979"
+   ],
+   "origin": [
+    "ste",
+    "man",
+    "ribs"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "szegycsont, bordaporcok",
+   "org_la": "sternum",
+   "ins_hu": "bicepszín-árok külső széle",
+   "ins_la": "crista tuberculi majoris"
+  },
+  {
+   "hu": "hasi rész",
+   "la": "pars abdominalis",
+   "models": [
+    "FMA45874"
+   ],
+   "origin": [
+    "@low:t10"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "egyenes hasizom hüvelye",
+   "org_la": "vagina m. recti abdominis",
+   "ins_hu": "bicepszín-árok külső széle",
+   "ins_la": "crista tuberculi majoris"
+  }
+ ],
+ "camera": {
+  "az": 20,
+  "el": 18,
+  "name": "3/4-es nézet elölről"
+ },
+ "mini_on": "chest"
+}

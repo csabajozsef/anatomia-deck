@@ -1,0 +1,46 @@
+{
+ "muscle": "m. adductor brevis",
+ "hu": "Rövid combközelítő izom",
+ "motion_hu": "combközelítés (addukció)",
+ "motion": {
+  "hip_abd": [
+   32,
+   -4
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "rövid combközelítő izom",
+   "la": "m. adductor brevis",
+   "models": [
+    "FMA22452"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "szeméremcsont",
+   "org_la": "os pubis",
+   "ins_hu": "combcsont felső harmada",
+   "ins_la": "linea aspera"
+  }
+ ],
+ "camera": {
+  "az": 5,
+  "el": 6,
+  "name": "3/4-es nézet elölről",
+  "fill": 0.5
+ },
+ "mini_on": "thigh"
+}

@@ -188,7 +188,7 @@ def test_tetel_kartya_antagonistaval(browser, url):
 
 
 OVERLAP = """() => {
-  const b = [...document.querySelectorAll('#fig .lb text, #fig .pl')].filter(e => e.getClientRects().length && e.closest('[style*="none"]') === null)
+  const b = [...document.querySelectorAll('#fig .lb text, #fig .tx text, #fig .pl')].filter(e => e.getClientRects().length && e.closest('[style*="none"]') === null)
     .map(e => [e.textContent, e.getBoundingClientRect()]);
   const out = [];
   for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) {
@@ -216,3 +216,25 @@ def test_ertekelo_gombok_gorgetes_nelkul_latszanak(browser, url):
             p.click("#flip")
             box = p.locator(".rate").bounding_box()
             assert box["y"] + box["height"] <= size["viewport"]["height"] + 1
+
+
+def test_minden_3d_abra_feliratai_elfernek(browser, url):
+    """Az átnéző lapon minden izom látszik; a szövegek nem fedik egymást, és nem lógnak ki. Telefonon is."""
+    for size in SIZES.values():
+        ctx = browser.new_context(**size)
+        p = ctx.new_page()
+        errors = []
+        p.on("pageerror", lambda e: errors.append(str(e)))
+        p.goto(url + "labor/abrak.html")
+        p.wait_for_selector("[data-ready]")
+        assert p.locator(".row").count() == len(json.loads((ROOT / "site/frames/index.json").read_text()))
+        bad = p.evaluate("""() => [...document.querySelectorAll('.row')].flatMap(r => [...r.querySelectorAll('.fg')].flatMap(f => {
+          const v = f.querySelector('svg').getBoundingClientRect(), out = [];
+          const b = [...f.querySelectorAll('.tx text')].filter(e => e.getClientRects().length).map(e => [e.textContent, e.getBoundingClientRect()]);
+          b.forEach(([t, x], i) => {
+            if (x.left < v.left - 2 || x.right > v.right + 2 || x.top < v.top - 2 || x.bottom > v.bottom + 2) out.push(r.id + ': kilóg: ' + t);
+            b.slice(i + 1).forEach(([u, y]) => { if (Math.min(x.right, y.right) - Math.max(x.left, y.left) > 3 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 3) out.push(r.id + ': ' + t + ' × ' + u); });
+          });
+          return out; }))""")
+        assert bad == [] and errors == []
+        ctx.close()

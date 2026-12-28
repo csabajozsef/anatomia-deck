@@ -1,0 +1,167 @@
+{
+ "muscle": "m. quadriceps femoris",
+ "hu": "Négyfejű combizom",
+ "motion_hu": "térdfeszítés (extensio)",
+ "motion": {
+  "knee": [
+   90,
+   0
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "egyenes combizom",
+   "la": "m. rectus femoris",
+   "models": [
+    "FMA38928"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "pat",
+    "tib"
+   ],
+   "org_hu": "elülső alsó csípőtövis",
+   "org_la": "spina iliaca anterior inferior",
+   "ins_hu": "sípcsont érdessége",
+   "ins_la": "tuberositas tibiae",
+   "insertion_mark": [
+    "tib"
+   ],
+   "tendon": [
+    0.04,
+    0.93
+   ],
+   "limits": {
+    "insertion_z": [
+     0,
+     445
+    ]
+   }
+  },
+  {
+   "hu": "külső vaskos izom",
+   "la": "m. vastus lateralis",
+   "models": [
+    "FMA38930"
+   ],
+   "origin": [
+    "fem"
+   ],
+   "insertion": [
+    "pat",
+    "tib"
+   ],
+   "org_hu": "combcsont külső felszíne",
+   "org_la": "femur",
+   "ins_hu": "sípcsont érdessége",
+   "ins_la": "tuberositas tibiae",
+   "limits": {
+    "origin_z": [
+     445,
+     900
+    ],
+    "insertion_z": [
+     0,
+     445
+    ]
+   },
+   "tendon": [
+    0,
+    0.93
+   ],
+   "insertion_mark": [
+    "tib"
+   ]
+  },
+  {
+   "hu": "belső vaskos izom",
+   "la": "m. vastus medialis",
+   "models": [
+    "FMA38932"
+   ],
+   "origin": [
+    "fem"
+   ],
+   "insertion": [
+    "pat",
+    "tib"
+   ],
+   "org_hu": "combcsont belső felszíne",
+   "org_la": "femur",
+   "ins_hu": "sípcsont érdessége",
+   "ins_la": "tuberositas tibiae",
+   "limits": {
+    "origin_z": [
+     445,
+     900
+    ],
+    "insertion_z": [
+     0,
+     445
+    ]
+   },
+   "tendon": [
+    0,
+    0.93
+   ],
+   "insertion_mark": [
+    "tib"
+   ]
+  },
+  {
+   "hu": "középső vaskos izom",
+   "la": "m. vastus intermedius",
+   "models": [
+    "FMA38934"
+   ],
+   "origin": [
+    "fem"
+   ],
+   "insertion": [
+    "pat",
+    "tib"
+   ],
+   "org_hu": "combcsont elülső felszíne",
+   "org_la": "femur",
+   "ins_hu": "sípcsont érdessége",
+   "ins_la": "tuberositas tibiae",
+   "limits": {
+    "origin_z": [
+     445,
+     900
+    ],
+    "insertion_z": [
+     0,
+     445
+    ]
+   },
+   "tendon": [
+    0,
+    0.93
+   ],
+   "insertion_mark": [
+    "tib"
+   ]
+  }
+ ],
+ "camera": {
+  "az": 32,
+  "el": 8,
+  "name": "3/4-es nézet elölről",
+  "focus": [
+   "pat"
+  ]
+ },
+ "mini_on": "thigh"
+}

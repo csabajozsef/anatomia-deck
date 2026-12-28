@@ -1,0 +1,56 @@
+{
+ "muscle": "m. peroneus longus",
+ "hu": "Hosszú szárkapocsizom",
+ "motion_hu": "talp felé hajlítás (plantárflexió)",
+ "motion": {
+  "plantar": [
+   -15,
+   35
+  ]
+ },
+ "bones": [
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "hosszú szárkapocsizom",
+   "la": "m. peroneus longus",
+   "models": [
+    "FMA22552"
+   ],
+   "origin": [
+    "fib"
+   ],
+   "insertion": [
+    "cun1",
+    "mt1"
+   ],
+   "org_hu": "szárkapocscsont feje",
+   "org_la": "caput fibulae",
+   "ins_hu": "belső ékcsont, I. lábközépcsont (a talp alatt, takarásban)",
+   "ins_la": "os cuneiforme mediale",
+   "limits": {
+    "origin_z": [
+     200,
+     400
+    ]
+   },
+   "tendon": [
+    0,
+    0.5
+   ]
+  }
+ ],
+ "camera": {
+  "az": 100,
+  "el": 5,
+  "name": "oldalnézet",
+  "focus": [
+   "mts"
+  ]
+ },
+ "mini_on": "shank"
+}

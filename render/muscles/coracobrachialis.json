@@ -1,0 +1,42 @@
+{
+ "muscle": "m. coracobrachialis",
+ "hu": "Hollócsőr-karizom",
+ "motion_hu": "a kar előreemelése (anteflexió)",
+ "motion": {
+  "sh_flex": [
+   0,
+   65
+  ]
+ },
+ "bones": [
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "hollócsőr-karizom",
+   "la": "m. coracobrachialis",
+   "models": [
+    "FMA37665"
+   ],
+   "origin": [
+    "sca"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "hollócsőrnyúlvány",
+   "org_la": "processus coracoideus",
+   "ins_hu": "a felkarcsont belső éle",
+   "ins_la": "humerus"
+  }
+ ],
+ "camera": {
+  "az": 35,
+  "el": 10,
+  "name": "3/4-es nézet elölről",
+  "fill": 0.5
+ },
+ "mini_on": "upperarm"
+}

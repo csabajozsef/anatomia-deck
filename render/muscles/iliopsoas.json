@@ -1,0 +1,74 @@
+{
+ "muscle": "m. iliopsoas",
+ "hu": "Csípő-horpaszizom",
+ "motion_hu": "csípőhajlítás (flexio)",
+ "motion": {
+  "hip_flex": [
+   0,
+   38
+  ],
+  "knee": [
+   0,
+   38
+  ]
+ },
+ "bones": [
+  "t12",
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "nagy horpaszizom",
+   "la": "m. psoas major",
+   "models": [
+    "FMA22342"
+   ],
+   "origin": [
+    "L",
+    "t12"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "12. hátcsigolya, 1–4. ágyékcsigolya",
+   "org_la": "T12–L4",
+   "ins_hu": "combcsont kistompora",
+   "ins_la": "trochanter minor"
+  },
+  {
+   "hu": "csípőizom",
+   "la": "m. iliacus",
+   "models": [
+    "FMA22322"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "fem"
+   ],
+   "org_hu": "csípőárok",
+   "org_la": "fossa iliaca",
+   "ins_hu": "combcsont kistompora",
+   "ins_la": "trochanter minor",
+   "limits": {
+    "insertion_z": [
+     0,
+     795
+    ]
+   }
+  }
+ ],
+ "camera": {
+  "az": 40,
+  "el": 10,
+  "name": "3/4-es nézet elölről"
+ },
+ "mini_on": "hip"
+}

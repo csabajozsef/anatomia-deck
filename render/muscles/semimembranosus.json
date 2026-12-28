@@ -1,0 +1,55 @@
+{
+ "muscle": "m. semimembranosus",
+ "hu": "Félighártyás izom",
+ "motion_hu": "térdhajlítás (flexio)",
+ "motion": {
+  "knee": [
+   0,
+   95
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "félighártyás izom",
+   "la": "m. semimembranosus",
+   "models": [
+    "FMA22448"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "tib"
+   ],
+   "org_hu": "ülőcsont",
+   "org_la": "tuber ischiadicum",
+   "ins_hu": "sípcsont belső ízületi vége",
+   "ins_la": "condylus medialis tibiae",
+   "tendon": [
+    0.12,
+    0.93
+   ],
+   "limits": {
+    "insertion_z": [
+     0,
+     395
+    ]
+   }
+  }
+ ],
+ "camera": {
+  "az": 150,
+  "el": 8,
+  "name": "3/4-es nézet hátulról"
+ },
+ "mini_on": "thigh"
+}

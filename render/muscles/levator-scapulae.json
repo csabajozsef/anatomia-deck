@@ -1,0 +1,50 @@
+{
+ "muscle": "m. levator scapulae",
+ "hu": "Lapockaemelő izom",
+ "motion_hu": "a lapocka emelése",
+ "motion": {
+  "scap_elev": [
+   0,
+   28
+  ]
+ },
+ "pose": {
+  "scap_only": 1
+ },
+ "bones": [
+  "occ",
+  "C",
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "lapockaemelő izom",
+   "la": "m. levator scapulae",
+   "models": [
+    "FMA32540"
+   ],
+   "origin": [
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "insertion": [
+    "sca"
+   ],
+   "org_hu": "1–4. nyakcsigolya",
+   "org_la": "processus transversi",
+   "ins_hu": "a lapocka felső szöglete",
+   "ins_la": "angulus superior scapulae"
+  }
+ ],
+ "camera": {
+  "az": 150,
+  "el": 12,
+  "name": "3/4-es nézet hátulról",
+  "fill": 0.55
+ },
+ "mini_on": "neck"
+}

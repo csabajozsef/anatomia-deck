@@ -1,0 +1,45 @@
+{
+ "muscle": "m. rectus abdominis",
+ "hu": "Egyenes hasizom",
+ "motion_hu": "törzshajlítás (flexio)",
+ "motion": {
+  "spine_flex": [
+   0,
+   42
+  ]
+ },
+ "bones": [
+  "thorax",
+  "L",
+  "sac",
+  "hip"
+ ],
+ "heads": [
+  {
+   "hu": "egyenes hasizom",
+   "la": "m. rectus abdominis",
+   "models": [
+    "FMA13377"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "cc",
+    "xip",
+    "ribs"
+   ],
+   "org_hu": "szeméremcsont",
+   "org_la": "os pubis",
+   "ins_hu": "5–7. bordaporc, kardnyúlvány",
+   "ins_la": "processus xiphoideus",
+   "tol": 6
+  }
+ ],
+ "camera": {
+  "az": 55,
+  "el": 8,
+  "name": "3/4-es nézet elölről"
+ },
+ "mini_on": "belly"
+}

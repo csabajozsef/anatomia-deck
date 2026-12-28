@@ -1,0 +1,45 @@
+{
+ "muscle": "m. infraspinatus",
+ "hu": "Tövis alatti izom",
+ "motion_hu": "kifelé forgatás (rotatio)",
+ "motion": {
+  "sh_ext": [
+   -45,
+   40
+  ]
+ },
+ "pose": {
+  "elbow": 90
+ },
+ "bones": [
+  "girdle",
+  "arm",
+  "thorax"
+ ],
+ "heads": [
+  {
+   "hu": "tövis alatti izom",
+   "la": "m. infraspinatus",
+   "models": [
+    "FMA32547"
+   ],
+   "origin": [
+    "sca"
+   ],
+   "insertion": [
+    "hum"
+   ],
+   "org_hu": "tövis alatti mélyedés",
+   "org_la": "fossa infraspinata",
+   "ins_hu": "felkarcsont nagy gumója",
+   "ins_la": "tuberculum majus"
+  }
+ ],
+ "camera": {
+  "az": 150,
+  "el": 20,
+  "name": "3/4-es nézet hátulról",
+  "fill": 0.42
+ },
+ "mini_on": "shoulder"
+}

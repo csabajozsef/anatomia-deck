@@ -1,0 +1,76 @@
+{
+ "muscle": "m. biceps femoris",
+ "hu": "Kétfejű combizom",
+ "motion_hu": "térdhajlítás (flexio)",
+ "motion": {
+  "knee": [
+   0,
+   95
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "hosszú fej",
+   "la": "caput longum",
+   "models": [
+    "FMA45888"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "fib"
+   ],
+   "org_hu": "ülőcsont",
+   "org_la": "tuber ischiadicum",
+   "ins_hu": "szárkapocscsont feje",
+   "ins_la": "caput fibulae",
+   "tendon": [
+    0,
+    0.9
+   ]
+  },
+  {
+   "hu": "rövid fej",
+   "la": "caput breve",
+   "models": [
+    "FMA45891"
+   ],
+   "origin": [
+    "fem"
+   ],
+   "insertion": [
+    "fib"
+   ],
+   "org_hu": "combcsont hátsó felszíne",
+   "org_la": "linea aspera",
+   "ins_hu": "szárkapocscsont feje",
+   "ins_la": "caput fibulae",
+   "limits": {
+    "origin_z": [
+     450,
+     900
+    ]
+   },
+   "tendon": [
+    0,
+    0.92
+   ]
+  }
+ ],
+ "camera": {
+  "az": 130,
+  "el": 8,
+  "name": "3/4-es nézet hátulról"
+ },
+ "mini_on": "thigh"
+}

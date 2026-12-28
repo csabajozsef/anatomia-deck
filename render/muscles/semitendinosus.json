@@ -1,0 +1,55 @@
+{
+ "muscle": "m. semitendinosus",
+ "hu": "Féligínas izom",
+ "motion_hu": "térdhajlítás (flexio)",
+ "motion": {
+  "knee": [
+   0,
+   95
+  ]
+ },
+ "bones": [
+  "L",
+  "sac",
+  "hip",
+  "fem",
+  "pat",
+  "shank",
+  "allfoot"
+ ],
+ "heads": [
+  {
+   "hu": "féligínas izom",
+   "la": "m. semitendinosus",
+   "models": [
+    "FMA22358"
+   ],
+   "origin": [
+    "hip"
+   ],
+   "insertion": [
+    "tib"
+   ],
+   "org_hu": "ülőcsont",
+   "org_la": "tuber ischiadicum",
+   "ins_hu": "sípcsonti érdesség (háromosztatú ín)",
+   "ins_la": "pes anserinus",
+   "tendon": [
+    0,
+    0.68
+   ],
+   "limits": {
+    "insertion_z": [
+     0,
+     385
+    ]
+   }
+  }
+ ],
+ "camera": {
+  "az": 150,
+  "el": 8,
+  "name": "3/4-es nézet hátulról"
+ },
+ "mini_on": "thigh"
+}
