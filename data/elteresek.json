@@ -1,0 +1,7 @@
+[
+ {"kod": "D2", "muscle": "m. pectoralis major", "field": "function", "tankonyv": "Az extensio nem a hasi rész külön feladata: a szegycsonti-bordai rész a már előreemelt kart húzza vissza (extensio hajlított helyzetből).", "forras": "Kenhub: Pectoralis major muscle", "url": "https://www.kenhub.com/en/library/anatomy/major-pectoralis-muscle"},
+ {"kod": "D3", "muscle": "m. biceps brachii", "field": "function", "tankonyv": "A váll befelé forgatása nem fő funkció. Fő funkciók: könyökhajlítás és szupináció, a vállban gyenge hajlítás.", "forras": "Kenhub: Biceps brachii muscle", "url": "https://www.kenhub.com/en/library/anatomy/biceps-brachii-muscle"},
+ {"kod": "D7", "muscle": "m. quadratus lumborum", "field": "origin", "tankonyv": "Fordított irány: a csípőtaraj hátsó részéről ered.", "forras": "Elsevier Complete Anatomy: Quadratus lumborum", "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-abdomen/quadratus-lumborum-muscle/22760"},
+ {"kod": "D7", "muscle": "m. quadratus lumborum", "field": "insertion", "tankonyv": "Fordított irány: a 12. bordán és az 1–4. ágyékcsigolya harántnyúlványain tapad.", "forras": "Elsevier Complete Anatomy: Quadratus lumborum", "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-abdomen/quadratus-lumborum-muscle/22760"},
+ {"kod": "D8", "muscle": "m. tensor fasciae latae", "field": "function", "tankonyv": "A combot befelé forgatja, nem kifelé.", "forras": "Kenhub: Tensor fasciae latae muscle", "url": "https://www.kenhub.com/en/library/anatomy/tensor-fasciae-latae-muscle"}
+]

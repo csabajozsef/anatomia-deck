@@ -5,7 +5,9 @@ Tanulókártya-pakli Csaba IWI Fitness Instruktor vizsgájához (gyakorlati vizs
 ## Felépítés
 
 - `pipeline/` – a doksi feldolgozása: `fetch_doc.py` (Drive-letöltés szolgáltatásfiókkal) → `parse_tables.py` (a három tábla) → `validate.py` (hibák) → `build_cards.py` (`data/cards.json`, `data/validation.json`). Egységes nevek: `names.py`.
-- `site/` – a statikus oldal (GitHub Pages). `index.html` = deck, `labor/` = kártyalabor (rajzstílusok és új funkciók kipróbálása), `status/` = generált állapotoldal, `js/srs.js` = ismétlési algoritmus.
+- `site/` – a statikus oldal (GitHub Pages). `index.html` = deck, `labor/` = kártyalabor (rajzstílusok és új funkciók kipróbálása), `status/` = generált állapotoldal, `js/srs.js` = ismétlési algoritmus, `js/deck.js` = napi sor és szűrők, `js/store.js` = mentés és átvitel, `js/figure.js` = ábramotor, `js/app.js` = képernyők.
+- `site/frames/<izom>/` – kész 3D-s ábra: `f00…f16.webp`, `bare.webp`, `figure.json` (jelölők, feliratok); a kész izmok listája a `site/frames/index.json`. A deck innen magától átveszi az új izmot.
+- `data/elteresek.json` – tankönyvi eltérések forrással; a kártyán „Ellenőrizendő” címkével jelennek meg.
 - `render/` – 3D-s ábrák: `scene.py` (Blender/bpy, BodyParts3D-modellek), `muscles/<izom>.json` beállítások.
 - `status/` – az állapotoldal (`build_status.py`), a futás-összefoglaló és a doksihiba-jegy.
 - `tests/` – `test_pipeline.py` (mintadoksin: `fixtures/mini_doc.md`), `test_real_doc.py` (csak ha `.cache/doc.md` megvan), `js/` (node:test), `e2e/` (Playwright).
@@ -19,6 +21,12 @@ node --test "tests/js/*.test.mjs"                          # ismétlési algorit
 python -m pytest tests/e2e                     # böngészős tesztek (telefon + asztali)
 python status/build_status.py                  # site/status/index.html
 python pipeline/build_cards.py --doc .cache/doc.md --out data/cards.json --report data/validation.json
+```
+
+Helyi megnyitás: a decknek webszerver és `data/cards.json` kell az oldal mellé (a Pages-telepítés és a `tests/e2e/test_deck.py` így állítja össze):
+
+```bash
+rm -rf _site && cp -r site _site && mkdir -p _site/data && cp data/cards.json _site/data/ && python -m http.server -d _site 8000
 ```
 
 ## Szabályok

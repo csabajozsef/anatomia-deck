@@ -62,6 +62,7 @@ export function rate(state, rating, today, exam, weight = 1, hash = null) {
   s.ivl = ivl;
   s.due = addDays(today, ivl);
   s.last = today;
+  if (isExamMode(today, exam)) s.examSeen = exam; // a vizsga előtti teljes körben már sorra került
   if (hash) s.hash = hash;
   return s;
 }

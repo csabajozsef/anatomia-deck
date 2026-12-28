@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T18:28:08+00:00",
+ "generated_at": "2026-12-28T18:43:07+00:00",
  "count": 197,
  "cards": [
   {
@@ -89,7 +89,12 @@
    "level": "core",
    "weight": 1.0,
    "source": "Összesítő, 1. tétel",
-   "tips": []
+   "tips": [],
+   "deviation": {
+    "text": "Az extensio nem a hasi rész külön feladata: a szegycsonti-bordai rész a már előreemelt kart húzza vissza (extensio hajlított helyzetből).",
+    "source": "Kenhub: Pectoralis major muscle",
+    "url": "https://www.kenhub.com/en/library/anatomy/major-pectoralis-muscle"
+   }
   },
   {
    "id": "quadriceps-femoris:origin",
@@ -112,7 +117,10 @@
    "level": "core",
    "weight": 1.0,
    "source": "Összesítő, 2. tétel",
-   "tips": []
+   "tips": [],
+   "check": [
+    "Kérdőjel a szövegben: „egyenes combizom (*m. rectus femoris*) – elülső alsó csípőtö”."
+   ]
   },
   {
    "id": "quadriceps-femoris:tap",
@@ -136,7 +144,10 @@
    "weight": 1.0,
    "source": "Összesítő, 2. tétel",
    "tips": [],
-   "needs_figure": true
+   "needs_figure": true,
+   "check": [
+    "Kérdőjel a szövegben: „egyenes combizom (*m. rectus femoris*) – elülső alsó csípőtö”."
+   ]
   },
   {
    "id": "quadriceps-femoris:insertion",
@@ -203,7 +214,10 @@
    "level": "core",
    "weight": 1.0,
    "source": "Összesítő, 3. tétel",
-   "tips": []
+   "tips": [],
+   "check": [
+    "„3/4 borda”: háromnegyednek is olvasható, javasolt „3–4.”."
+   ]
   },
   {
    "id": "latissimus-dorsi:tap",
@@ -229,7 +243,10 @@
    "weight": 1.0,
    "source": "Összesítő, 3. tétel",
    "tips": [],
-   "needs_figure": true
+   "needs_figure": true,
+   "check": [
+    "„3/4 borda”: háromnegyednek is olvasható, javasolt „3–4.”."
+   ]
   },
   {
    "id": "latissimus-dorsi:insertion",
@@ -293,7 +310,10 @@
    "level": "core",
    "weight": 1.0,
    "source": "Összesítő, 5. tétel",
-   "tips": []
+   "tips": [],
+   "check": [
+    "Elírás: „)j:”."
+   ]
   },
   {
    "id": "triceps-brachii:tap",
@@ -316,7 +336,10 @@
    "weight": 1.0,
    "source": "Összesítő, 5. tétel",
    "tips": [],
-   "needs_figure": true
+   "needs_figure": true,
+   "check": [
+    "Elírás: „)j:”."
+   ]
   },
   {
    "id": "triceps-brachii:insertion",
@@ -443,14 +466,19 @@
    "level": "core",
    "weight": 1.0,
    "source": "Összesítő, 6. tétel",
-   "tips": []
+   "tips": [],
+   "deviation": {
+    "text": "A váll befelé forgatása nem fő funkció. Fő funkciók: könyökhajlítás és szupináció, a vállban gyenge hajlítás.",
+    "source": "Kenhub: Biceps brachii muscle",
+    "url": "https://www.kenhub.com/en/library/anatomy/biceps-brachii-muscle"
+   }
   },
   {
    "id": "deltoideus:origin",
    "type": "origin",
    "front": {
-    "q": "Honnan ered a deltaizom , elülső és oldalsó rostok?",
-    "hu": "Deltaizom , elülső és oldalsó rostok",
+    "q": "Honnan ered a deltaizom?",
+    "hu": "Deltaizom",
     "la": "m. deltoideus"
    },
    "back": {
@@ -460,42 +488,44 @@
      "hátsó: lapockatövis"
     ]
    },
-   "hash": "0d3f9cbd295b",
-   "muscle": "m. deltoideus",
-   "level": "core",
-   "weight": 1.0,
-   "source": "Összesítő, 9. tétel",
-   "tips": []
-  },
-  {
-   "id": "deltoideus:tap",
-   "type": "tap",
-   "front": {
-    "q": "Mutasd meg, hol ered a deltaizom , elülső és oldalsó rostok!",
-    "hu": "Deltaizom , elülső és oldalsó rostok",
-    "la": "m. deltoideus"
-   },
-   "back": {
-    "items": [
-     "Elülső rész: kulcscsont laterális harmada",
-     "oldalsó: vállcsúcs (*acromion*)",
-     "hátsó: lapockatövis"
-    ]
-   },
-   "hash": "305e4772d57d",
+   "hash": "3e5c0be14072",
    "muscle": "m. deltoideus",
    "level": "core",
    "weight": 1.0,
    "source": "Összesítő, 9. tétel",
    "tips": [],
-   "needs_figure": true
+   "changed_at": "2026-12-28T18:43:07+00:00"
+  },
+  {
+   "id": "deltoideus:tap",
+   "type": "tap",
+   "front": {
+    "q": "Mutasd meg, hol ered a deltaizom!",
+    "hu": "Deltaizom",
+    "la": "m. deltoideus"
+   },
+   "back": {
+    "items": [
+     "Elülső rész: kulcscsont laterális harmada",
+     "oldalsó: vállcsúcs (*acromion*)",
+     "hátsó: lapockatövis"
+    ]
+   },
+   "hash": "c2c6c40283a0",
+   "muscle": "m. deltoideus",
+   "level": "core",
+   "weight": 1.0,
+   "source": "Összesítő, 9. tétel",
+   "tips": [],
+   "needs_figure": true,
+   "changed_at": "2026-12-28T18:43:07+00:00"
   },
   {
    "id": "deltoideus:insertion",
    "type": "insertion",
    "front": {
-    "q": "Hova tapad a deltaizom , elülső és oldalsó rostok?",
-    "hu": "Deltaizom , elülső és oldalsó rostok",
+    "q": "Hova tapad a deltaizom?",
+    "hu": "Deltaizom",
     "la": "m. deltoideus"
    },
    "back": {
@@ -503,19 +533,20 @@
      "Felkarcsont deltaizom-érdessége (*tuberositas deltoidea*)"
     ]
    },
-   "hash": "2aa9885ee7eb",
+   "hash": "655b3f4d9232",
    "muscle": "m. deltoideus",
    "level": "core",
    "weight": 1.0,
    "source": "Összesítő, 9. tétel",
-   "tips": []
+   "tips": [],
+   "changed_at": "2026-12-28T18:43:07+00:00"
   },
   {
    "id": "deltoideus:function",
    "type": "function",
    "front": {
-    "q": "Mit csinál a deltaizom , elülső és oldalsó rostok?",
-    "hu": "Deltaizom , elülső és oldalsó rostok",
+    "q": "Mit csinál a deltaizom?",
+    "hu": "Deltaizom",
     "la": "m. deltoideus"
    },
    "back": {
@@ -525,12 +556,16 @@
      "hátsó: feszítés extensio, vízszintes távolítás, kifelé forgatás"
     ]
    },
-   "hash": "1e9f5b388ba4",
+   "hash": "84b08507dab5",
    "muscle": "m. deltoideus",
    "level": "core",
    "weight": 1.0,
    "source": "Összesítő, 9. tétel",
-   "tips": []
+   "tips": [],
+   "check": [
+    "Elírás: „abduckió”."
+   ],
+   "changed_at": "2026-12-28T18:43:07+00:00"
   },
   {
    "id": "transversus-abdominis:origin",
@@ -1192,6 +1227,9 @@
     "A rotátorköpeny 4 izma (103. dia): a váll rögzítése, mozgatása, helyben tartása és védelme; „bemelegítése, edzése nagyon fontos” (09.26). Előkerül: 9. tétel (rögzíti a felkarfejet), 3. bemelegítő blokk",
     "Az abdukció első 30°-át végzi, utána a deltaizom veszi át (09.26)",
     "Az oktató szerint a vizsgára a jegyzet szerint tanuljatok, az eltérések megjegyezhetők"
+   ],
+   "check": [
+    "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
    ]
   },
   {
@@ -1278,7 +1316,10 @@
    "level": "core",
    "weight": 1.0,
    "source": "Mindenképp tanuld meg",
-   "tips": []
+   "tips": [],
+   "check": [
+    "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   ]
   },
   {
    "id": "infraspinatus:function",
@@ -1360,7 +1401,10 @@
    "level": "core",
    "weight": 1.0,
    "source": "Mindenképp tanuld meg",
-   "tips": []
+   "tips": [],
+   "check": [
+    "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   ]
   },
   {
    "id": "teres-minor:function",
@@ -1442,7 +1486,10 @@
    "level": "core",
    "weight": 1.0,
    "source": "Mindenképp tanuld meg",
-   "tips": []
+   "tips": [],
+   "check": [
+    "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
+   ]
   },
   {
    "id": "subscapularis:function",
@@ -2152,7 +2199,12 @@
    "source": "A többi izom – Hasizomzat",
    "tips": [
     "Az órákon nem került elő"
-   ]
+   ],
+   "deviation": {
+    "text": "Fordított irány: a csípőtaraj hátsó részéről ered.",
+    "source": "Elsevier Complete Anatomy: Quadratus lumborum",
+    "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-abdomen/quadratus-lumborum-muscle/22760"
+   }
   },
   {
    "id": "quadratus-lumborum:tap",
@@ -2175,7 +2227,12 @@
    "tips": [
     "Az órákon nem került elő"
    ],
-   "needs_figure": true
+   "needs_figure": true,
+   "deviation": {
+    "text": "Fordított irány: a csípőtaraj hátsó részéről ered.",
+    "source": "Elsevier Complete Anatomy: Quadratus lumborum",
+    "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-abdomen/quadratus-lumborum-muscle/22760"
+   }
   },
   {
    "id": "quadratus-lumborum:insertion",
@@ -2197,7 +2254,12 @@
    "source": "A többi izom – Hasizomzat",
    "tips": [
     "Az órákon nem került elő"
-   ]
+   ],
+   "deviation": {
+    "text": "Fordított irány: a 12. bordán és az 1–4. ágyékcsigolya harántnyúlványain tapad.",
+    "source": "Elsevier Complete Anatomy: Quadratus lumborum",
+    "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-abdomen/quadratus-lumborum-muscle/22760"
+   }
   },
   {
    "id": "quadratus-lumborum:function",
@@ -2564,6 +2626,9 @@
    "source": "A többi izom – Vállizomzat",
    "tips": [
     "A széles hátizom szinergistája (3, 4, 12)"
+   ],
+   "check": [
+    "A tapadás csak „karcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
    ]
   },
   {
@@ -2956,7 +3021,12 @@
    "source": "A többi izom – Farizmok",
    "tips": [
     "Combtávolításnál szinergista (10.10)"
-   ]
+   ],
+   "deviation": {
+    "text": "A combot befelé forgatja, nem kifelé.",
+    "source": "Kenhub: Tensor fasciae latae muscle",
+    "url": "https://www.kenhub.com/en/library/anatomy/tensor-fasciae-latae-muscle"
+   }
   },
   {
    "id": "kis-csipokoruli-izmok:origin",
@@ -3116,6 +3186,9 @@
    "tips": [
     "A combközelítők mind a szeméremcsontról erednek; anatómiájukat 10.10-én végigvették",
     "Lábtolásnál széles lábtartással jobban dolgoznak (16)"
+   ],
+   "check": [
+    "A tapadás csak „combcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
    ]
   },
   {
@@ -3376,6 +3449,9 @@
    "tips": [
     "„A vizsgára a fő feladat (combközelítés) kell” (10.10)",
     "Széles terpeszű guggolásnál, szumó felhúzásnál szinergista (2, 16)"
+   ],
+   "check": [
+    "A tapadás csak „combcsont”: pontos csontpont kell a tapadás-kártyához és a 3D-s jelöléshez."
    ]
   },
   {
@@ -3861,14 +3937,17 @@
    },
    "back": {
     "items": [
-     "Sokbahasadt izom , medencefenék izmai, rekeszizom (diaphragma)"
+     "Sokbahasadt izom",
+     "medencefenék izmai",
+     "rekeszizom (diaphragma)"
     ]
    },
-   "hash": "4e07ba1398f5",
+   "hash": "69519cff7930",
    "level": "mid",
    "weight": 0.5,
    "source": "A többi izom – Core",
-   "tips": []
+   "tips": [],
+   "changed_at": "2026-12-28T18:43:07+00:00"
   },
   {
    "id": "tetel:01",
